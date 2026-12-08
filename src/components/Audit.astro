@@ -1,0 +1,47 @@
+---
+import PageHero from './PageHero.astro';
+import { copy, href, type Lang } from '../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].audit;
+---
+<PageHero eyebrow={copy[lang].hero.eyebrow} title={t.title} lede={t.lede}>
+  <div class="facts">
+    <div><span class="k">€</span><strong>{t.price}</strong></div>
+    <div><span class="k">⏱</span><strong>{t.duration}</strong></div>
+  </div>
+  <div class="actions"><a class="btn primary" href={href(lang, '/contact')}>{t.cta} →</a></div>
+</PageHero>
+
+<section class="section alt"><div class="wrap">
+  <div class="head"><h2>{t.coversTitle}</h2></div>
+  <div class="grid four">{t.covers.map((c) => <div class="card"><h3>{c.h}</h3><p class="muted">{c.p}</p></div>)}</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+  <div><h2>{t.getTitle}</h2><ul class="ticks">{t.get.map((g) => <li>{g}</li>)}</ul></div>
+  <div><h2>{t.stepsTitle}</h2>
+    <ol class="steps">{t.steps.map((s) => <li><h3>{s.h}</h3><p class="muted">{s.p}</p></li>)}</ol>
+  </div>
+</div></section>
+
+<section class="section dark"><div class="wrap narrow">
+  <h2>{t.whyTitle}</h2>
+  <p class="lede muted">{t.why}</p>
+  <div class="actions"><a class="btn primary" href={href(lang, '/contact')}>{t.cta} →</a></div>
+</div></section>
+
+<style>
+  .facts { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0; }
+  .facts div { display: flex; gap: .7rem; align-items: center; border: 1px solid var(--line); background: #faf8f3; padding: .8rem 1.2rem; border-radius: 12px; }
+  .k { width: 1.8rem; height: 1.8rem; display: grid; place-items: center; background: var(--accent); color: #fff; border-radius: 50%; font-size: .85rem; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  @media (max-width: 800px) { .split { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 0 0 1.5rem 3rem; border-left: 1px solid var(--line); margin-left: 1rem; }
+  .steps li:last-child { border-color: transparent; }
+  .steps li::before { content: counter(s); position: absolute; left: -1rem; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-weight: 700; font-size: .9rem; }
+  .steps h3 { margin-bottom: .3rem; padding-top: .25rem; }
+  .narrow { max-width: 52rem; }
+  .narrow .lede { margin-bottom: 2rem; }
+</style>

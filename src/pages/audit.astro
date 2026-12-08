@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Audit from '../components/Audit.astro';
+import { copy } from '../i18n/copy';
+const t = copy.en;
+---
+<Base lang="en" title={t.audit.title}><Audit lang="en" /></Base>

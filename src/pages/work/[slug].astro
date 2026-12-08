@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkDetail from '../../components/WorkDetail.astro';
+import { getWork } from '../../lib/work';
+export async function getStaticPaths() {
+  const items = await getWork('en');
+  return items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<Base lang="en" title={item.title} description={item.summary}><WorkDetail lang="en" item={item} /></Base>

@@ -1,0 +1,52 @@
+---
+import { copy, href, type Lang } from '../i18n/copy';
+interface Props { lang: Lang; altHref: string }
+const { lang, altHref } = Astro.props;
+const t = copy[lang].nav;
+const links = [
+  { label: t.audit, path: '/audit' },
+  { label: t.work, path: '/work' },
+  { label: t.insights, path: '/insights' },
+  { label: t.contact, path: '/contact' },
+];
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href={href(lang, '/')} aria-label="Dash Studios home">
+      <span class="mark" aria-hidden="true"></span>Dash<span class="serif"> Studios</span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu" />
+    <label for="nav-toggle" class="burger" aria-hidden="true"><span></span><span></span></label>
+    <nav aria-label="Main">
+      {links.map((l) => {
+        const h = href(lang, l.path);
+        return <a href={h} aria-current={here.startsWith(h) ? 'page' : undefined}>{l.label}</a>;
+      })}
+      <a class="lang" href={altHref} hreflang={lang === 'en' ? 'fr' : 'en'} lang={lang === 'en' ? 'fr' : 'en'}>
+        {lang === 'en' ? 'FR' : 'EN'}
+      </a>
+      <a class="btn primary small" href={href(lang, '/contact')}>{t.cta}</a>
+    </nav>
+  </div>
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; }
+  .logo { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.2rem; text-decoration: none; letter-spacing: -0.02em; }
+  .logo .serif { font-weight: 400; font-size: 1.3rem; }
+  .mark { width: 1.35rem; height: .5rem; background: var(--accent); border-radius: 99px; position: relative; }
+  .mark::after { content: ''; position: absolute; right: -.6rem; top: 0; width: .5rem; height: .5rem; border-radius: 50%; background: var(--signal); }
+  nav { display: flex; align-items: center; gap: 1.6rem; }
+  nav a { text-decoration: none; font-weight: 500; font-size: .97rem; }
+  nav a[aria-current='page'] { color: var(--accent); }
+  .lang { font-size: .8rem !important; font-weight: 700 !important; border: 1px solid var(--line); padding: .25rem .5rem; border-radius: 6px; }
+  .small { padding: .55rem 1rem; font-size: .92rem; }
+  .nav-toggle, .burger { display: none; }
+  @media (max-width: 860px) {
+    .burger { display: grid; gap: 6px; cursor: pointer; padding: .5rem; }
+    .burger span { width: 22px; height: 2px; background: var(--ink); display: block; }
+    nav { position: absolute; top: 4.25rem; left: 0; right: 0; background: var(--paper); flex-direction: column; align-items: flex-start; padding: 1.25rem; gap: 1rem; border-bottom: 1px solid var(--line); display: none; }
+    .nav-toggle:checked ~ nav { display: flex; }
+  }
+</style>

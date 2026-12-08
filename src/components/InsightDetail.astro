@@ -1,0 +1,28 @@
+---
+import { copy, href, type Lang } from '../i18n/copy';
+import { formatDate, type Post } from '../lib/insights';
+interface Props { lang: Lang; post: Post }
+const { lang, post } = Astro.props;
+const t = copy[lang].insights;
+const Content = post.Content;
+---
+<article>
+  <section class="page-hero"><div class="wrap"><div class="prose">
+    <p class="eyebrow"><a href={href(lang, '/insights')}>{t.title}</a></p>
+    <h1 class="title">{post.title}</h1>
+    <p class="muted"><time datetime={post.date}>{formatDate(post.date, lang)}</time> · Dash Studios</p>
+  </div></div></section>
+  <section class="section"><div class="wrap">
+    <div class="prose"><Content /></div>
+    <div class="card cta">
+      <p><strong>{copy[lang].final.title}</strong></p>
+      <a class="btn primary" href={href(lang, '/audit')}>{copy[lang].hero.primary} →</a>
+    </div>
+    <p style="margin-top:2rem"><a href={href(lang, '/insights')}>← {t.back}</a></p>
+  </div></section>
+</article>
+<style>
+  .title { font-size: clamp(2.1rem, 4.5vw, 3.4rem); }
+  .eyebrow a { text-decoration: none; }
+  .cta { max-width: 42rem; margin-top: 3rem; }
+</style>

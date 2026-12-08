@@ -1,0 +1,42 @@
+---
+import { copy, href, legalSlug, type Lang } from '../i18n/copy';
+import { CONTACT_EMAIL, LINKEDIN_URL, SUBSTACK_URL } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p class="brand">Dash<span class="serif"> Studios</span></p>
+      <p class="muted">{t.footer.tagline}</p>
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href={href(lang, '/audit')}>{t.nav.audit}</a>
+      <a href={href(lang, '/work')}>{t.nav.work}</a>
+      <a href={href(lang, '/insights')}>{t.nav.insights}</a>
+      <a href={href(lang, '/contact')}>{t.nav.contact}</a>
+    </nav>
+    <nav aria-label="Social and legal">
+      {LINKEDIN_URL && <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>}
+      {SUBSTACK_URL && <a href={SUBSTACK_URL} rel="me noopener">Substack</a>}
+      <a href={href(lang, legalSlug[lang].legal)}>{t.footer.legal}</a>
+      <a href={href(lang, legalSlug[lang].privacy)}>{t.footer.privacy}</a>
+    </nav>
+  </div>
+  <div class="wrap base muted">© {year} Dash Studios. {t.footer.rights}</div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: var(--paper); padding: 4rem 0 2rem; }
+  .site-footer .muted { color: #a9a69e; }
+  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+  .brand { font-weight: 700; font-size: 1.5rem; margin-bottom: .3rem; }
+  .brand .serif { font-weight: 400; }
+  nav { display: grid; gap: .55rem; align-content: start; }
+  a { text-decoration: none; }
+  a:hover { color: #9fb0ff; }
+  .base { border-top: 1px solid #33343a; margin-top: 3rem; padding-top: 1.5rem; font-size: .88rem; }
+  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+</style>

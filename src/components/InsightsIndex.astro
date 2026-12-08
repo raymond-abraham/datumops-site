@@ -1,0 +1,34 @@
+---
+import PageHero from './PageHero.astro';
+import { copy, href, type Lang } from '../i18n/copy';
+import { getPosts, formatDate } from '../lib/insights';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].insights;
+const posts = getPosts(lang);
+---
+<PageHero title={t.title} lede={t.lede} />
+<section class="section"><div class="wrap">
+  {posts.length === 0 ? <p class="muted">{t.empty}</p> : (
+    <ul class="list">
+      {posts.map((p) => (
+        <li><a href={href(lang, `/insights/${p.slug}`)}>
+          <time class="muted" datetime={p.date}>{formatDate(p.date, lang)}</time>
+          <h2 class="h3">{p.title}</h2>
+          <p class="muted">{p.description}</p>
+          <span class="read">{t.read} →</span>
+        </a></li>
+      ))}
+    </ul>
+  )}
+</div></section>
+<style>
+  .list { list-style: none; padding: 0; margin: 0; max-width: 50rem; }
+  .list li { border-top: 1px solid var(--line); }
+  .list li:last-child { border-bottom: 1px solid var(--line); }
+  .list a { display: block; padding: 2rem 0; text-decoration: none; }
+  .list a:hover h2 { color: var(--accent); }
+  .h3 { font-size: 1.6rem; margin: .4rem 0 .6rem; }
+  time { font-size: .88rem; }
+  .read { font-weight: 600; color: var(--accent); font-size: .95rem; }
+</style>

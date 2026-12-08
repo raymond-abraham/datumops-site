@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import InsightDetail from '../../../components/InsightDetail.astro';
+import { getPosts } from '../../../lib/insights';
+export function getStaticPaths() {
+  return getPosts('fr').map((post) => ({ params: { slug: post.slug }, props: { post, alt: post.slug } }));
+}
+const { post } = Astro.props;
+---
+<Base lang="fr" title={post.title} description={post.description}><InsightDetail lang="fr" post={post} /></Base>

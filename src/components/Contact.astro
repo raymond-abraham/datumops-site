@@ -1,0 +1,80 @@
+---
+import PageHero from './PageHero.astro';
+import { copy, href, legalSlug, type Lang } from '../i18n/copy';
+import { CONTACT_EMAIL, WEB3FORMS_ACCESS_KEY, CAL_LINK } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].contact;
+const calSrc = CAL_LINK ? `https://cal.com/${CAL_LINK}?embed=true&layout=month_view&theme=light` : '';
+---
+<PageHero title={t.title} lede={t.lede} />
+<section class="section"><div class="wrap cgrid">
+  <div>
+    {WEB3FORMS_ACCESS_KEY ? (
+      <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST"
+        data-sending={t.sending} data-ok={t.ok} data-err={t.err}>
+        <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+        <input type="hidden" name="subject" value={`New enquiry from dash-studios (${lang.toUpperCase()})`} />
+        <input type="hidden" name="from_name" value="Dash Studios website" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+        <label>{t.name}<input name="name" required autocomplete="name" /></label>
+        <label>{t.email}<input name="email" type="email" required autocomplete="email" /></label>
+        <label>{t.company}<input name="company" autocomplete="organization" /></label>
+        <label>{t.message}<textarea name="message" rows="6" required></textarea></label>
+        <p class="small muted">{t.consent} <a href={href(lang, legalSlug[lang].privacy)}>→</a></p>
+        <button class="btn primary" type="submit">{t.send}</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </form>
+    ) : (
+      <div class="card">
+        <p>{t.emailUs}</p>
+        <p><a class="btn primary" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+    )}
+    {WEB3FORMS_ACCESS_KEY && <p class="muted alt-mail">{t.emailUs} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
+  </div>
+  {calSrc && (
+    <div>
+      <h2 class="h3">{t.bookTitle}</h2>
+      <iframe class="cal" src={calSrc} title={t.bookTitle} loading="lazy"></iframe>
+    </div>
+  )}
+</div></section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector('.status') as HTMLElement;
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = form.dataset.sending ?? '…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+        form.reset(); status.textContent = form.dataset.ok ?? 'OK'; status.className = 'status ok';
+      } catch {
+        status.textContent = form.dataset.err ?? 'Error'; status.className = 'status err';
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  }
+</script>
+
+<style>
+  .cgrid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  .cgrid:has(> :only-child) { grid-template-columns: minmax(0, 40rem); }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr; } }
+  .form { display: grid; gap: 1.1rem; }
+  label { display: grid; gap: .4rem; font-weight: 600; font-size: .95rem; }
+  input, textarea { font: inherit; padding: .8rem .95rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .hp { display: none; }
+  .small { font-size: .85rem; margin: 0; }
+  .status.ok { color: #12784a; font-weight: 600; }
+  .status.err { color: #b3261e; font-weight: 600; }
+  .alt-mail { margin-top: 1.5rem; }
+  .h3 { font-size: 1.4rem; }
+  .cal { width: 100%; height: 680px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+</style>

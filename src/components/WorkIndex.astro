@@ -1,0 +1,34 @@
+---
+import PageHero from './PageHero.astro';
+import { copy, href, type Lang } from '../i18n/copy';
+import { getWork } from '../lib/work';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].work;
+const items = await getWork(lang);
+---
+<PageHero title={t.title} lede={t.lede} />
+<section class="section"><div class="wrap">
+  {items.length === 0 ? (
+    <div class="card"><p>{t.empty}</p><a class="btn primary" href={href(lang, '/contact')}>{copy[lang].final.cta} →</a></div>
+  ) : (
+    <div class="grid two">
+      {items.map((w) => (
+        <a class="card wcard" href={href(lang, `/work/${w.slug}`)}>
+          {w.metric && <p class="metric">{w.metric}</p>}
+          <h2 class="h3">{w.title}</h2>
+          <p class="muted">{w.summary}</p>
+          <p class="topics">{[w.language, ...w.topics].filter(Boolean).slice(0, 5).map((x) => <span>{x}</span>)}</p>
+        </a>
+      ))}
+    </div>
+  )}
+</div></section>
+<style>
+  .wcard { text-decoration: none; display: block; transition: border-color .15s, transform .15s; }
+  .wcard:hover { border-color: var(--accent); transform: translateY(-2px); color: inherit; }
+  .metric { font-family: var(--serif); font-style: italic; font-size: 2.2rem; color: var(--accent); line-height: 1.1; margin-bottom: .8rem; }
+  .h3 { font-size: 1.35rem; }
+  .topics { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
+  .topics span { font-size: .78rem; font-weight: 600; background: var(--paper-2); padding: .2rem .55rem; border-radius: 6px; }
+</style>

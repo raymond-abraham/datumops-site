@@ -1,0 +1,28 @@
+---
+import PageHero from './PageHero.astro';
+import { copy, href, type Lang } from '../i18n/copy';
+import type { WorkItem } from '../lib/work';
+import { formatDate } from '../lib/insights';
+interface Props { lang: Lang; item: WorkItem }
+const { lang, item } = Astro.props;
+const t = copy[lang].work;
+const Content = item.Content;
+---
+<PageHero eyebrow={t.title} title={item.title} lede={item.summary}>
+  {item.metric && <p class="metric">{item.metric}</p>}
+  <div class="actions">
+    {item.repoUrl && <a class="btn ghost" href={item.repoUrl} rel="noopener">{t.repo} ↗</a>}
+    {item.homepage && <a class="btn ghost" href={item.homepage} rel="noopener">Demo ↗</a>}
+  </div>
+</PageHero>
+<section class="section"><div class="wrap">
+  <article class="prose">
+    {Content ? <Content /> : <p class="muted">{item.summary}</p>}
+    {item.updated && <p class="muted small">{t.updated} {formatDate(item.updated, lang)}</p>}
+  </article>
+  <p style="margin-top:3rem"><a href={href(lang, '/work')}>← {t.back}</a></p>
+</div></section>
+<style>
+  .metric { font-family: var(--serif); font-style: italic; font-size: 2.6rem; color: var(--accent); margin: 1.5rem 0; }
+  .small { font-size: .88rem; margin-top: 2rem; }
+</style>

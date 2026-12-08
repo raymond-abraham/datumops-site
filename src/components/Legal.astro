@@ -1,0 +1,85 @@
+---
+import PageHero from './PageHero.astro';
+import { LEGAL, CONTACT_EMAIL } from '../config';
+import type { Lang } from '../i18n/copy';
+interface Props { lang: Lang; kind: 'legal' | 'privacy' }
+const { lang, kind } = Astro.props;
+const fr = lang === 'fr';
+const updated = fr ? '8 décembre 2026' : '8 December 2026';
+const missing = fr ? 'à compléter' : 'to be completed';
+---
+{kind === 'legal' ? (
+  <Fragment>
+    <PageHero title={fr ? 'Mentions légales' : 'Legal notice'} />
+    <section class="section"><div class="wrap prose">
+      <h2>{fr ? 'Éditeur du site' : 'Site publisher'}</h2>
+      <p>
+        {LEGAL.publisher}<br />
+        {fr ? 'Statut' : 'Status'} : {fr ? 'Immatriculation en cours (micro-entreprise)' : LEGAL.status}<br />
+        SIREN : {LEGAL.siren || <span class="todo">{missing}</span>}<br />
+        {fr ? 'Adresse' : 'Address'} : {LEGAL.address || <span class="todo">{missing}</span>}<br />
+        Email : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </p>
+      <h2>{fr ? 'Directeur de la publication' : 'Publication director'}</h2>
+      <p>{LEGAL.director}</p>
+      <h2>{fr ? 'Hébergeur' : 'Hosting'}</h2>
+      <p>{LEGAL.host}</p>
+      <h2>{fr ? 'Propriété intellectuelle' : 'Intellectual property'}</h2>
+      <p>{fr
+        ? 'Les textes, visuels et la marque Dash Studios sont protégés. Toute reproduction sans autorisation écrite est interdite. Le code des projets présentés dans « Réalisations » est soumis à la licence indiquée dans chaque dépôt.'
+        : 'The text, visuals and the Dash Studios name are protected. Reproduction without written permission is not allowed. Code shown under “Work” is covered by the licence stated in each repository.'}</p>
+      <h2>{fr ? 'Données personnelles' : 'Personal data'}</h2>
+      <p>{fr ? 'Voir la ' : 'See the '}<a href={fr ? '/fr/confidentialite' : '/privacy'}>{fr ? 'politique de confidentialité' : 'privacy policy'}</a>.</p>
+      <p class="muted">{fr ? 'Dernière mise à jour' : 'Last updated'} : {updated}</p>
+    </div></section>
+  </Fragment>
+) : (
+  <Fragment>
+    <PageHero title={fr ? 'Politique de confidentialité' : 'Privacy policy'} />
+    <section class="section"><div class="wrap prose">
+      {fr ? (
+        <Fragment>
+          <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Nous ne collectons que ce que vous nous envoyez.</p>
+          <h2>Responsable du traitement</h2>
+          <p>{LEGAL.publisher}, Dash Studios. Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <h2>Données collectées et finalités</h2>
+          <ul>
+            <li><strong>Formulaire de contact</strong> : nom, email, entreprise et message, pour répondre à votre demande. Le formulaire est transmis par Web3Forms vers notre boîte email.</li>
+            <li><strong>Prise de rendez-vous</strong> : nom, email et créneau choisi, via Cal.com, pour organiser l’appel.</li>
+            <li><strong>Journaux techniques</strong> : adresse IP et informations du navigateur, traitées par notre hébergeur Cloudflare pour la sécurité et le bon fonctionnement du site.</li>
+          </ul>
+          <h2>Base légale</h2>
+          <p>Mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD) et notre intérêt légitime à répondre aux demandes et à sécuriser le site (art. 6.1.f).</p>
+          <h2>Durée de conservation</h2>
+          <p>Les échanges avec les prospects sont conservés au maximum 3 ans après le dernier contact, puis supprimés. Les données clients sont conservées pendant la durée du contrat et les délais légaux qui suivent.</p>
+          <h2>Destinataires et transferts</h2>
+          <p>Vos données ne sont ni vendues ni louées. Elles sont traitées par nos prestataires (Cloudflare, Web3Forms, Cal.com, Google pour la messagerie), dont certains sont situés hors de l’Union européenne. Ces transferts reposent sur des garanties appropriées (clauses contractuelles types ou Data Privacy Framework).</p>
+          <h2>Vos droits</h2>
+          <p>Vous disposez des droits d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité. Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+          <p class="muted">Dernière mise à jour : {updated}</p>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p>This site sets no advertising or analytics cookies. We only collect what you send us.</p>
+          <h2>Data controller</h2>
+          <p>{LEGAL.publisher}, Dash Studios. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <h2>What we collect and why</h2>
+          <ul>
+            <li><strong>Contact form</strong>: name, email, company and message, to reply to you. The form is delivered to our inbox by Web3Forms.</li>
+            <li><strong>Call booking</strong>: name, email and chosen time, through Cal.com, to set up the call.</li>
+            <li><strong>Technical logs</strong>: IP address and browser details, processed by our host Cloudflare to keep the site secure and running.</li>
+          </ul>
+          <h2>Legal basis</h2>
+          <p>Steps taken at your request before a contract (GDPR art. 6(1)(b)) and our legitimate interest in replying to enquiries and securing the site (art. 6(1)(f)).</p>
+          <h2>How long we keep it</h2>
+          <p>Prospect conversations are kept for at most 3 years after the last contact, then deleted. Client data is kept for the contract and the legal periods that follow it.</p>
+          <h2>Who receives it</h2>
+          <p>We never sell or rent your data. It is processed by our providers (Cloudflare, Web3Forms, Cal.com, and Google for email), some of which are outside the EU. Those transfers rely on appropriate safeguards (standard contractual clauses or the Data Privacy Framework).</p>
+          <h2>Your rights</h2>
+          <p>You can ask to access, correct, erase, restrict or port your data, or object to its use. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. You can also complain to the CNIL (cnil.fr) or your local data protection authority.</p>
+          <p class="muted">Last updated: {updated}</p>
+        </Fragment>
+      )}
+    </div></section>
+  </Fragment>
+)}

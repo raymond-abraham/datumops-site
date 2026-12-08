@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dash-studios.pages.dev/sitemap-index.xml
