@@ -1,0 +1,69 @@
+---
+import { copy, href, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang; showLink?: boolean }
+const { lang, showLink = true } = Astro.props;
+const r = copy[lang].sampleReport;
+const d = r.doc;
+const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 'lo' : 'md');
+---
+<div class="rp">
+  <div class="sheets" aria-label={r.label}>
+    <div class="sheet back" aria-hidden="true"></div>
+    <div class="sheet back2" aria-hidden="true"></div>
+    <article class="sheet front">
+      <header>
+        <span class="k">{d.kicker}</span>
+        <span class="stamp">{r.label}</span>
+      </header>
+      <p class="co">{d.company}</p>
+      <h4>{d.summaryTitle}</h4>
+      <p class="sum">{d.summary}</p>
+      <h4>{d.findingsTitle}</h4>
+      <table>
+        <thead><tr>{d.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+        <tbody>
+          {d.findings.map((f) => (
+            <tr>
+              <td class="area">{f[0]}</td>
+              <td>{f[1]}</td>
+              <td><span class={`lv ${lvl(f[2])}`}>{f[2]}</span></td>
+              <td><span class="lv plain">{f[3]}</span></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <footer>DatumOps · {d.page}</footer>
+    </article>
+  </div>
+  {showLink && <p class="go"><a class="textlink" href={href(lang, '/audit')}>{r.link} →</a></p>}
+</div>
+<style>
+  .sheets { position: relative; padding: 0 18px 18px 0; }
+  .sheet { background: #fff; border: 1px solid var(--color-border); border-radius: 4px; box-shadow: var(--shadow); }
+  .back, .back2 { position: absolute; inset: 18px 0 0 18px; }
+  .back2 { inset: 9px 9px 9px 9px; }
+  .front { position: relative; padding: clamp(18px, 3vw, 36px); color: #1b1c20; font-size: 15px; }
+  header { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; border-bottom: 2px solid #1b1c20; padding-bottom: 10px; margin-bottom: 14px; }
+  .k { font-weight: 700; font-size: 13px; }
+  .stamp { font-size: 12px; font-weight: 700; color: var(--color-error); border: 1.5px solid var(--color-error); padding: 2px 8px; border-radius: 4px; }
+  .co { font-size: 13px; color: #55575f; margin-bottom: 12px; }
+  h4 { font-size: 14px; margin: 16px 0 6px; letter-spacing: 0; }
+  .sum { line-height: 1.55; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 12px; color: #55575f; font-weight: 600; border-bottom: 1px solid #ddd; padding: 6px 8px 6px 0; }
+  td { vertical-align: top; padding: 8px 8px 8px 0; border-bottom: 1px solid #eee; line-height: 1.45; }
+  td.area { font-weight: 600; white-space: nowrap; }
+  .lv { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+  .lv.hi { background: #ffe1d6; color: #8a2a06; }
+  .lv.md { background: #e6e9ff; color: #1f2f9e; }
+  .lv.lo, .lv.plain { background: #eee; color: #333; }
+  footer { margin-top: 14px; font-size: 12px; color: #77787f; text-align: right; }
+  .go { margin-top: var(--s-24); }
+  @media (max-width: 560px) {
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: auto auto 1fr; gap: 4px 8px; padding: 10px 0; border-bottom: 1px solid #eee; }
+    td { border: 0; padding: 0; }
+    td.area { grid-column: 1 / -1; }
+    td:nth-child(2) { grid-column: 1 / -1; }
+  }
+</style>

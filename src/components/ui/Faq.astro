@@ -1,0 +1,24 @@
+---
+// Accordion: native <details> grouped by name → one open at a time, keyboard accessible.
+interface Props { items: { q: string; a: string }[]; group: string }
+const { items, group } = Astro.props;
+---
+<div class="faq">
+  {items.map((f, i) => (
+    <details name={group} open={i === 0}>
+      <summary><span>{f.q}</span><span class="icon" aria-hidden="true"></span></summary>
+      <p class="muted">{f.a}</p>
+    </details>
+  ))}
+</div>
+<style>
+  details { border-bottom: 1px solid var(--color-border); }
+  details:first-child { border-top: 1px solid var(--color-border); }
+  summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--s-16); padding: var(--s-16) 0; min-height: 44px; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  .icon { flex: none; width: 14px; height: 14px; position: relative; }
+  .icon::before, .icon::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: var(--color-primary); transition: transform .2s; }
+  .icon::after { transform: rotate(90deg); }
+  details[open] .icon::after { transform: rotate(0); }
+  details p { margin: 0 0 var(--s-16); max-width: var(--measure); }
+</style>

@@ -5,7 +5,7 @@ import type { Lang } from '../i18n/copy';
 interface Props { lang: Lang; kind: 'legal' | 'privacy' }
 const { lang, kind } = Astro.props;
 const fr = lang === 'fr';
-const updated = fr ? '8 décembre 2026' : '8 December 2026';
+const updated = fr ? '16 décembre 2026' : '16 December 2026';
 const missing = fr ? 'à compléter' : 'to be completed';
 ---
 {kind === 'legal' ? (
@@ -15,7 +15,7 @@ const missing = fr ? 'à compléter' : 'to be completed';
       <h2>{fr ? 'Éditeur du site' : 'Site publisher'}</h2>
       <p>
         {LEGAL.publisher}<br />
-        {fr ? 'Statut' : 'Status'} : {fr ? 'Immatriculation en cours (micro-entreprise)' : LEGAL.status}<br />
+        {fr ? 'Statut' : 'Status'} : <span class="todo">{fr ? 'immatriculation en cours' : 'registration in progress'}</span><br />
         SIREN : {LEGAL.siren || <span class="todo">{missing}</span>}<br />
         {fr ? 'Adresse' : 'Address'} : {LEGAL.address || <span class="todo">{missing}</span>}<br />
         Email : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -26,8 +26,8 @@ const missing = fr ? 'à compléter' : 'to be completed';
       <p>{LEGAL.host}</p>
       <h2>{fr ? 'Propriété intellectuelle' : 'Intellectual property'}</h2>
       <p>{fr
-        ? 'Les textes, visuels et la marque Dash Studios sont protégés. Toute reproduction sans autorisation écrite est interdite. Le code des projets présentés dans « Réalisations » est soumis à la licence indiquée dans chaque dépôt.'
-        : 'The text, visuals and the Dash Studios name are protected. Reproduction without written permission is not allowed. Code shown under “Work” is covered by the licence stated in each repository.'}</p>
+        ? 'Les textes, visuels et la marque DatumOps sont protégés. Toute reproduction sans autorisation écrite est interdite. Le code des projets présentés dans « Réalisations » est soumis à la licence indiquée dans chaque dépôt.'
+        : 'The text, visuals and the DatumOps name are protected. Reproduction without written permission is not allowed. Code shown under “Work” is covered by the licence stated in each repository.'}</p>
       <h2>{fr ? 'Données personnelles' : 'Personal data'}</h2>
       <p>{fr ? 'Voir la ' : 'See the '}<a href={fr ? '/fr/confidentialite' : '/privacy'}>{fr ? 'politique de confidentialité' : 'privacy policy'}</a>.</p>
       <p class="muted">{fr ? 'Dernière mise à jour' : 'Last updated'} : {updated}</p>
@@ -39,13 +39,14 @@ const missing = fr ? 'à compléter' : 'to be completed';
     <section class="section"><div class="wrap prose">
       {fr ? (
         <Fragment>
-          <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Nous ne collectons que ce que vous nous envoyez.</p>
+          <p>Ce site ne dépose aucun cookie, publicitaire ou de mesure d’audience. Nous ne collectons que ce que vous nous envoyez.</p>
           <h2>Responsable du traitement</h2>
-          <p>{LEGAL.publisher}, Dash Studios. Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p>{LEGAL.publisher}, DatumOps. Contact : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           <h2>Données collectées et finalités</h2>
           <ul>
-            <li><strong>Formulaire de contact</strong> : nom, email, entreprise et message, pour répondre à votre demande. Le formulaire est transmis par Web3Forms vers notre boîte email.</li>
+            <li><strong>Formulaire de contact</strong> : nom, email, site et stade de l’entreprise, outils utilisés et message, pour répondre à votre demande. Le formulaire est transmis par Web3Forms vers notre boîte email.</li>
             <li><strong>Prise de rendez-vous</strong> : nom, email et créneau choisi, via Cal.com, pour organiser l’appel.</li>
+            <li><strong>Mesure d’audience</strong> : Cloudflare Web Analytics compte les visites sans cookie ni identifiant personnel.</li>
             <li><strong>Journaux techniques</strong> : adresse IP et informations du navigateur, traitées par notre hébergeur Cloudflare pour la sécurité et le bon fonctionnement du site.</li>
           </ul>
           <h2>Base légale</h2>
@@ -62,11 +63,12 @@ const missing = fr ? 'à compléter' : 'to be completed';
         <Fragment>
           <p>This site sets no advertising or analytics cookies. We only collect what you send us.</p>
           <h2>Data controller</h2>
-          <p>{LEGAL.publisher}, Dash Studios. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p>{LEGAL.publisher}, DatumOps. Contact: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           <h2>What we collect and why</h2>
           <ul>
-            <li><strong>Contact form</strong>: name, email, company and message, to reply to you. The form is delivered to our inbox by Web3Forms.</li>
+            <li><strong>Contact form</strong>: name, email, company website and stage, tools used and message, to reply to you. The form is delivered to our inbox by Web3Forms.</li>
             <li><strong>Call booking</strong>: name, email and chosen time, through Cal.com, to set up the call.</li>
+            <li><strong>Audience measurement</strong>: Cloudflare Web Analytics counts visits without cookies or personal identifiers.</li>
             <li><strong>Technical logs</strong>: IP address and browser details, processed by our host Cloudflare to keep the site secure and running.</li>
           </ul>
           <h2>Legal basis</h2>

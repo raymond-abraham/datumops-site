@@ -1,11 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import WorkDetail from '../../../components/WorkDetail.astro';
+import { copy, href } from '../../../i18n/copy';
 import { getWork } from '../../../lib/work';
 export async function getStaticPaths() {
-  const items = await getWork('fr');
-  return items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+  return (await getWork('fr')).map((item) => ({ params: { slug: item.slug }, props: { item } }));
 }
 const { item } = Astro.props;
+const t = copy.fr;
 ---
-<Base lang="fr" title={item.title} description={item.summary}><WorkDetail lang="fr" item={item} /></Base>
+<Base lang="fr" title={item.title} description={item.summary} crumbs={[{ name: t.work.title, path: href('fr', '/work') }, { name: item.title, path: href('fr', `/work/${item.slug}`) }]}>
+  <WorkDetail lang="fr" item={item} />
+</Base>

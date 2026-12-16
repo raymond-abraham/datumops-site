@@ -1,0 +1,30 @@
+---
+import SystemDiagram from '../ui/SystemDiagram.astro';
+import { copy, href, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+<section class="hero">
+  <div class="wrap grid2">
+    <div class="txt">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1>{t.hero.title}</h1>
+      <p class="lede">{t.hero.sub}</p>
+      <div class="actions">
+        <a class="btn primary" href="#book" data-track="cta_click" data-location="hero">{t.cta.primary}</a>
+        <a class="textlink" href={href(lang, '/audit')}>{t.cta.secondary} →</a>
+      </div>
+      <p class="trust muted">{t.hero.trust}</p>
+    </div>
+    <div class="vis"><SystemDiagram lang={lang} /></div>
+  </div>
+</section>
+<style>
+  .hero { padding-block: var(--s-64) var(--s-96); }
+  .grid2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: var(--s-64); align-items: center; }
+  @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; gap: var(--s-48); } .hero { padding-block: var(--s-48) var(--s-64); } }
+  h1 { max-width: 14ch; }
+  .lede { margin-bottom: var(--s-32); }
+  .trust { margin-top: var(--s-24); font-size: var(--fs-14); font-weight: 500; }
+</style>

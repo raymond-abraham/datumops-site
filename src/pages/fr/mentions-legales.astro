@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Legal from '../../components/Legal.astro';
+import { copy, href, routes } from '../../i18n/copy';
+const t = copy.fr;
 ---
-<Base lang="fr" title="Mentions légales" alt="/legal-notice"><Legal lang="fr" kind="legal" /></Base>
+<Base lang="fr" title={t.legalTitles.legal} crumbs={[{ name: t.legalTitles.legal, path: href('fr', routes.fr.legal) }]}><Legal lang="fr" kind="legal" /></Base>

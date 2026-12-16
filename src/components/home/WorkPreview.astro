@@ -1,0 +1,17 @@
+---
+import WorkCard from '../ui/WorkCard.astro';
+import { copy, href, type Lang } from '../../i18n/copy';
+import type { WorkItem } from '../../lib/work';
+interface Props { lang: Lang; items: WorkItem[] }
+const { lang, items } = Astro.props;
+const t = copy[lang].work;
+---
+<section class="section surface">
+  <div class="wrap">
+    <div class="head row reveal"><h2>{t.previewTitle}</h2><a class="textlink" href={href(lang, '/work')}>{t.seeAll} →</a></div>
+    <div class="grid g3">{items.slice(0, 3).map((w) => <div class="reveal"><WorkCard lang={lang} item={w} /></div>)}</div>
+  </div>
+</section>
+<style>
+  .row { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: var(--s-16); flex-wrap: wrap; }
+</style>

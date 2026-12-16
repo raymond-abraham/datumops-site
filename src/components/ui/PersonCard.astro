@@ -1,0 +1,28 @@
+---
+import { TEAM_LINKS } from '../../config';
+interface Props { person: { key: string; name: string; role: string; bio: string; photo: string }; linkedinLabel: string }
+const { person: p, linkedinLabel } = Astro.props;
+const link = (TEAM_LINKS as Record<string, string>)[p.key];
+const initials = p.name.split(' ').map((w) => w[0]).join('');
+---
+<article class="card person">
+  {p.photo ? (
+    <img src={p.photo} alt={p.name} width="160" height="160" loading="lazy" decoding="async" class="ph" />
+  ) : (
+    <div class="ph ph-empty" role="img" aria-label={p.name}><span aria-hidden="true">{initials}</span></div>
+  )}
+  <div>
+    <h3>{p.name}</h3>
+    <p class="role">{p.role}</p>
+    <p class="muted">{p.bio}</p>
+    {link && <a class="textlink" href={link} rel="noopener">{linkedinLabel} ↗</a>}
+  </div>
+</article>
+<style>
+  .person { display: grid; grid-template-columns: 128px 1fr; gap: var(--s-24); align-items: start; }
+  .ph { width: 128px; height: 128px; border-radius: var(--radius); object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .ph-empty { display: grid; place-items: center; background: var(--color-text); color: var(--color-bg); font-family: var(--font-serif); font-style: italic; font-size: var(--fs-48); }
+  h3 { margin-bottom: var(--s-4); }
+  .role { font-weight: 600; font-size: var(--fs-16); margin-bottom: var(--s-12); }
+  @media (max-width: 520px) { .person { grid-template-columns: 1fr; } .ph { width: 96px; height: 96px; } }
+</style>

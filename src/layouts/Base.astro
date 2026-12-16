@@ -2,50 +2,108 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { copy, altPath, type Lang } from '../i18n/copy';
-import { SITE_URL } from '../config';
+import { copy, altPath, href, type Lang } from '../i18n/copy';
+import { SITE_URL, BRAND, CONTACT_EMAIL, LINKEDIN_URL, SUBSTACK_URL, CF_ANALYTICS_TOKEN } from '../config';
 
-interface Props { lang: Lang; title?: string; description?: string; alt?: string; noindex?: boolean }
-const { lang, title, description, alt, noindex = false } = Astro.props;
+interface Crumb { name: string; path: string }
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alt?: string; // counterpart page path in the other language
+  noindex?: boolean;
+  crumbs?: Crumb[]; // inner pages: BreadcrumbList schema
+  schema?: object[]; // extra JSON-LD (FAQPage, Article…)
+}
+const { lang, title, description, alt, noindex = false, crumbs, schema = [] } = Astro.props;
 const t = copy[lang];
-const pageTitle = title ? `${title} · Dash Studios` : t.meta.title;
+const pageTitle = title ? `${title} · ${BRAND}` : t.meta.title;
 const desc = description ?? t.meta.description;
 const path = Astro.url.pathname;
 const altHref = alt ?? altPath(lang, path);
 const other: Lang = lang === 'en' ? 'fr' : 'en';
-const canonical = new URL(path, SITE_URL).href;
+const abs = (p: string) => new URL(p, SITE_URL).href;
+const canonical = abs(path);
+const enUrl = lang === 'en' ? canonical : abs(altHref);
+const frUrl = lang === 'fr' ? canonical : abs(altHref);
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  name: BRAND,
+  url: SITE_URL,
+  email: CONTACT_EMAIL,
+  description: copy.en.meta.description,
+  areaServed: ['France', 'European Union', 'United Arab Emirates', 'Saudi Arabia', 'Worldwide'],
+  knowsLanguage: ['en', 'fr'],
+  sameAs: [LINKEDIN_URL, SUBSTACK_URL].filter(Boolean),
+};
+const ld: object[] = [org, ...schema];
+if (crumbs?.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: t.crumbs.home, path: href(lang, '/') }, ...crumbs].map((c, i) => ({
+      '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path),
+    })),
+  });
+}
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang={other} href={new URL(altHref, SITE_URL).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL(lang === 'en' ? path : altHref, SITE_URL).href} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', SITE_URL).href} />
+    <meta property="og:image" content={abs('/og.png')} />
     <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'fr_FR'} />
+    <meta property="og:locale:alternate" content={other === 'en' ? 'en_GB' : 'fr_FR'} />
     <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Dash Studios',
-      url: SITE_URL, description: copy.en.meta.description,
-      areaServed: ['France', 'Poland', 'European Union', 'United Arab Emirates', 'Saudi Arabia'],
-      knowsLanguage: ['en', 'fr'],
-    })} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    {CF_ANALYTICS_TOKEN && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_ANALYTICS_TOKEN })}></script>
+    )}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <Header lang={lang} altHref={altHref} />
     <main id="main"><slot /></main>
-    <Footer lang={lang} />
+    <Footer lang={lang} altHref={altHref} />
+    <script>
+      // Analytics events (blueprint §10). Pushes to dataLayer and to Cloudflare Zaraz if enabled.
+      type Props = Record<string, string>;
+      const w = window as any;
+      w.dataLayer = w.dataLayer || [];
+      w.track = (event: string, props: Props = {}) => {
+        w.dataLayer.push({ event, ...props });
+        try { w.zaraz?.track?.(event, props); } catch {}
+      };
+      document.addEventListener('click', (e) => {
+        const el = (e.target as Element).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const props: Props = {};
+        for (const [k, v] of Object.entries(el.dataset)) if (k !== 'track' && v) props[k] = v;
+        w.track(el.dataset.track!, props);
+      });
+
+      // Scroll reveal
+      const io = new IntersectionObserver((entries) => {
+        for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

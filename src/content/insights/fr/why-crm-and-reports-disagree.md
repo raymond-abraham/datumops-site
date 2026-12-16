@@ -1,7 +1,8 @@
 ---
 title: Pourquoi votre CRM et vos reportings ne sont jamais d’accord
 date: 2026-12-08
-description: Quand marketing, ventes et finance comptent les leads chacun à leur façon, le problème vient rarement du tableau de bord, mais des définitions en dessous.
+summary: Quand marketing, ventes et finance comptent les leads chacun à leur façon, le problème vient rarement du tableau de bord, mais des définitions en dessous.
+tags: [crm, reporting]
 ---
 
 Toutes les équipes en croissance finissent par vivre la même réunion. Le marketing annonce 400 leads qualifiés le mois dernier. Les commerciaux en ont reçu 250. La finance a un troisième chiffre. Quelqu’un ouvre un tableur et l’heure suivante sert à réconcilier.

@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import ThanksPage from '../../components/ThanksPage.astro';
+import { copy, href, routes } from '../../i18n/copy';
+const t = copy.fr;
+
+---
+<Base lang="fr" title={t.thanks.title} noindex><ThanksPage lang="fr" /></Base>

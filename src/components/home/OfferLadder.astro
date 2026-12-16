@@ -1,0 +1,57 @@
+---
+import { copy, href, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const o = t.offer;
+---
+<section class="section surface" id="services">
+  <div class="wrap">
+    <div class="head reveal"><h2>{o.title}</h2><p class="lede">{o.lede}</p></div>
+    <ol class="ladder">
+      {o.steps.map((s, i) => (
+        <li class={`step reveal ${i === 0 ? 'first' : ''}`}>
+          <div class="top">
+            <span class="n" aria-hidden="true">{i + 1}</span>
+            {i === 0 && <span class="start">{o.start}</span>}
+          </div>
+          <h3>{i === 0 ? <a href={href(lang, '/audit')}>{s.name}</a> : s.name}</h3>
+          <p class="for"><span class="sr-only">{o.forLabel}: </span>{s.for}</p>
+          <p class="lbl">{o.getLabel}</p>
+          <ul class="ticks">{s.get.map((g) => <li>{g}</li>)}</ul>
+          <p class="len"><span class="lbl">{o.lengthLabel}</span> <strong>{s.length}</strong></p>
+          {i === 0 && <a class="btn primary" href="#book" data-track="cta_click" data-location="offer-audit">{t.cta.primary}</a>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-24); position: relative; }
+  .ladder::before { content: ''; position: absolute; top: 36px; left: 32px; right: 32px; height: 2px; background: var(--color-border); z-index: 0; }
+  .step { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s-8); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--s-24); }
+  .step.first { background: var(--color-inverse-bg); color: var(--color-inverse-text); border-color: var(--color-inverse-bg); box-shadow: var(--shadow); }
+  .step.first .for, .step.first .lbl { color: var(--color-inverse-muted); }
+  .step.first .ticks li::before { border-color: var(--color-accent); }
+  .step.first h3 a { text-decoration: none; }
+  .step.first h3 a:hover { text-decoration: underline; color: inherit; }
+  .top { display: flex; justify-content: space-between; align-items: center; min-height: 26px; margin-bottom: var(--s-8); }
+  .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-14); font-weight: 700; background: var(--color-text); color: var(--color-bg); }
+  .first .n { background: var(--color-accent); color: #fff; }
+  .start { font-size: var(--fs-14); font-weight: 700; background: var(--color-primary); color: #fff; padding: .15rem .65rem; border-radius: 999px; }
+  h3 { margin: 0; }
+  .for { color: var(--color-muted); font-size: var(--fs-16); margin: 0 0 var(--s-8); }
+  .lbl { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); margin: 0; }
+  .ticks { font-size: var(--fs-16); margin-bottom: var(--s-8); }
+  .len { margin: auto 0 0; padding-top: var(--s-12); border-top: 1px solid var(--color-border); font-size: var(--fs-16); display: flex; justify-content: space-between; gap: var(--s-8); flex-wrap: wrap; }
+  .first .len { border-color: #33343a; }
+  .first .btn { margin-top: var(--s-12); }
+  @media (max-width: 1000px) {
+    .ladder { grid-template-columns: 1fr 1fr; }
+    .ladder::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .ladder { grid-template-columns: 1fr; padding-left: var(--s-16); }
+    .ladder::before { display: block; top: 24px; bottom: 24px; left: 0; right: auto; width: 2px; height: auto; }
+  }
+</style>

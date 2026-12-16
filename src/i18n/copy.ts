@@ -1,339 +1,583 @@
-import { AUDIT_PRICE_EUR } from '../config';
+// All visible text, EN + FR (blueprint §6.4).
+// [[Double brackets]] mark placeholder copy still to be written by the founders.
 
 export type Lang = 'en' | 'fr';
 export const LANGS: Lang[] = ['en', 'fr'];
 
-const priceEn = `€${AUDIT_PRICE_EUR.toLocaleString('en-GB')}`;
-const priceFr = `${AUDIT_PRICE_EUR.toLocaleString('fr-FR')} €`;
+const PLATFORMS = ['HubSpot', 'Salesforce', 'Klaviyo', 'Brevo', 'Eloqua', 'Pipedrive', 'Tableau', 'Batch'];
 
-export const copy = {
-  en: {
-    meta: {
-      title: 'Dash Studios: CRM, retention and marketing operations',
-      description:
-        'Dash Studios audits, fixes and runs CRM, retention and marketing-ops systems. Start with a fixed-price CRM audit.',
-    },
-    nav: { audit: 'CRM audit', work: 'Work', insights: 'Insights', contact: 'Contact', cta: 'Book the audit' },
-    hero: {
-      eyebrow: 'CRM · Retention · Marketing operations',
-      title: 'Your CRM should tell you what is working. Most can’t.',
-      lede:
-        'We audit, fix and run the systems behind your leads and customers: CRM, automation, data and reporting. Start with a fixed-price audit and a clear list of what to fix first.',
-      primary: `CRM audit from ${priceEn}`,
-      secondary: 'See how we work',
-    },
-    problem: {
-      title: 'Where it usually breaks',
-      items: [
-        { h: 'Leads go missing between tools', p: 'Forms, CRM and sales disagree on who is a lead, so nobody trusts the funnel numbers.' },
-        { h: 'Automation runs on autopilot', p: 'Flows built years ago still send, and nobody can say which ones earn their keep.' },
-        { h: 'Reports don’t match', p: 'Marketing, sales and finance each have a version of the truth, and meetings go on reconciling them.' },
-        { h: 'Retention is an afterthought', p: 'Budget goes to acquisition while the customers you already have drift away unmeasured.' },
-      ],
-    },
-    ladder: {
-      title: 'One clear way in, then only what you need',
-      lede: 'Most agencies end with “contact us”. We start with a defined, fixed-price first step.',
-      steps: [
-        { n: '01', h: 'Audit', tag: `Fixed price, from ${priceEn}`, p: 'Two weeks inside your CRM, automation, data flows and reporting. You get a written report and a ranked fix list.' },
-        { n: '02', h: 'Retainer', tag: 'Monthly', p: 'We fix what the audit found, in priority order, and report what changed.' },
-        { n: '03', h: 'Rebuild', tag: 'Project', p: 'When patching costs more than replacing, we redesign and rebuild the system.' },
-        { n: '04', h: 'Retainer', tag: 'Monthly', p: 'We run and improve the new system so it keeps paying off after launch.' },
-      ],
-      link: 'What the audit covers',
-    },
-    how: {
-      title: 'How we work',
-      items: [
-        { h: 'A better hire than a hire', p: 'We come in, get the job done and step back. No onboarding months, no unseen costs, no idle days.' },
-        { h: 'Your systems, not your data', p: 'We review how things are set up and connected. We don’t need to export or keep your customer records.' },
-        { h: 'Measured, not assumed', p: 'Every change ties to a number you can check: conversion, attribution, pipeline, revenue.' },
-        { h: 'Bilingual by default', p: 'We work in English and French, with clients in France, Central Europe, the Gulf and worldwide.' },
-      ],
-    },
-    proof: {
-      title: 'Experience from',
-      lede: 'We are a new studio, so instead of client logos, here is where our hands-on experience comes from.',
-      roles: ['cozycozy', 'Bandai Namco', 'BluElement Technologies'],
-      points: [
-        'Mobile attribution validation and Google Ads conversion auditing',
-        'Paid-efficiency diagnosis across channels',
-        'B2B lead-to-won pipelines in Salesforce and Eloqua',
-        'Salesforce CRM for a 4,500+ employee community',
-        'Tableau reporting across web analytics, lead generation and CRM',
-      ],
-      workLink: 'See project write-ups',
-    },
-    team: {
-      title: 'Who you work with',
-      people: [
-        {
-          name: 'Raymond Abraham',
-          role: 'Co-founder · CRM and marketing operations',
-          bio: '4+ years across CRM strategy, marketing automation and B2B/B2C marketing operations. Focused on measurement: attribution, conversion tracking and pipeline reporting.',
-        },
-        {
-          name: 'Ashwini Iangrai',
-          role: 'Co-founder', // TODO: confirm role
-          bio: 'Bio to come.', // TODO: add Ashwini's one-line bio
-        },
-      ],
-    },
-    faq: {
-      title: 'Questions we get',
-      items: [
-        { q: 'Do you need access to our customer data?', a: 'No. The audit looks at how your systems are configured and connected: fields, flows, sync rules, dashboards. Read-only or screen-share access is enough, and we don’t export or keep customer records.' },
-        { q: 'What does the audit cost and how long does it take?', a: `It starts at ${priceEn}, fixed and agreed before we start. It takes about two weeks from kick-off to the walkthrough call.` },
-        { q: 'Which tools do you work with?', a: 'Hands-on: Salesforce, Oracle Eloqua, Pipedrive, Batch, Tableau, Snowflake, Google Analytics and Google Ads. If your stack is different, ask. Most problems sit in the logic between tools, not in one tool.' },
-        { q: 'Do we have to sign a retainer after the audit?', a: 'No. The report is yours to act on, with us or without us.' },
-        { q: 'Where are you based?', a: 'France. We work remotely with clients in France, Central Europe, the UAE and Saudi Arabia, and worldwide.' },
-      ],
-    },
-    final: {
-      title: 'Find out what your CRM is hiding',
-      p: 'Book a short call. If an audit is the right first step, you get a fixed quote the same week.',
-      cta: 'Book a call',
-      alt: 'or email us',
-    },
-    footer: {
-      tagline: 'CRM, retention and marketing operations.',
-      legal: 'Legal notice',
-      privacy: 'Privacy policy',
-      rights: 'All rights reserved.',
-    },
-    audit: {
-      title: 'The CRM audit',
-      lede: 'A fixed-price review of the systems behind your leads and customers, with a ranked list of what to fix first.',
-      price: `From ${priceEn}, fixed price`,
-      duration: 'About two weeks',
-      coversTitle: 'What we look at',
-      covers: [
-        { h: 'CRM', p: 'Objects, fields, lifecycle stages, ownership rules, duplicates and data hygiene.' },
-        { h: 'Automation', p: 'Email and lifecycle flows, triggers, suppression logic, and which flows earn their keep.' },
-        { h: 'Data flows', p: 'How forms, ads, product and sales tools sync, and where records get lost or mislabelled.' },
-        { h: 'Reporting', p: 'Whether dashboards agree with the source systems, and whether attribution can be trusted.' },
-      ],
-      getTitle: 'What you get',
-      get: [
-        'A written report: what is set up, what is broken, what it costs you',
-        'A ranked fix list, sized by effort and impact',
-        'A walkthrough call with your team',
-        'A quote for fixing it, which you are free to ignore',
-      ],
-      stepsTitle: 'How it runs',
-      steps: [
-        { h: 'Day 1: Kick-off', p: 'A 45-minute call on your goals, your stack and what feels off.' },
-        { h: 'Days 2–8: Review', p: 'Read-only access or screen-share sessions. We audit your systems, not your data.' },
-        { h: 'Days 9–10: Report', p: 'Report and fix list delivered, then a walkthrough call.' },
-      ],
-      whyTitle: 'Why this costs more than an email audit',
-      why: 'Typical email-platform audits only check templates and flows. This one follows a lead from first touch to closed revenue, across CRM, automation, data and reporting, because that is where the money leaks.',
-      cta: 'Book the kick-off call',
-    },
-    work: {
-      title: 'Work',
-      lede: 'Project write-ups: the problem, what we built, and the number that moved. Client names and figures stay confidential.',
-      empty: 'First write-ups are on their way. In the meantime, ask us on a call about past projects.',
-      repo: 'View the code',
-      back: 'All work',
-      updated: 'Updated',
-    },
-    insights: {
-      title: 'Insights',
-      lede: 'Short notes on CRM, retention and marketing operations.',
-      read: 'Read',
-      back: 'All insights',
-      empty: 'No posts yet.',
-    },
-    contact: {
-      title: 'Contact',
-      lede: 'Tell us what is going on, or book a call directly.',
-      name: 'Name',
-      email: 'Work email',
-      company: 'Company',
-      message: 'What is going on?',
-      send: 'Send',
-      sending: 'Sending…',
-      ok: 'Thanks. We reply within one working day.',
-      err: 'Something went wrong. Please email us instead.',
-      bookTitle: 'Book a call',
-      emailUs: 'Prefer email?',
-      consent: 'We use your details only to reply. See the privacy policy.',
+const en = {
+  meta: {
+    title: 'DatumOps: CRM and marketing-ops systems',
+    description: 'DatumOps audits, builds and runs CRM, retention and marketing-ops systems for growing companies. Start with a CRM audit.',
+  },
+  skip: 'Skip to content',
+  nav: { audit: 'Audit', services: 'Services', work: 'Work', insights: 'Insights', menu: 'Menu', close: 'Close menu', lang: 'Language' },
+  cta: {
+    primary: 'Book an audit call',
+    secondary: 'How the audit works',
+    send: 'Send',
+    emailUs: 'Email us',
+  },
+  crumbs: { home: 'Home' },
+  hero: {
+    eyebrow: 'For funded teams with no CRM owner',
+    title: '[[Your CRM, finally working for revenue]]',
+    sub: 'We audit, build and run the CRM, automation and reporting behind your growth, so your data is trusted and every lead has a next step.',
+    trust: 'Founder-led · EN/FR · HubSpot, Salesforce, Klaviyo, Brevo, Eloqua',
+    diagram: {
+      label: 'How a customer system connects: data sources feed the CRM, the CRM drives journeys, and journeys produce revenue and reporting.',
+      sources: ['Forms', 'Ads', 'Product', 'Sales'],
+      crm: 'CRM',
+      journeys: 'Journeys',
+      revenue: 'Revenue',
+      reporting: 'Reporting',
     },
   },
-
-  fr: {
-    meta: {
-      title: 'Dash Studios : CRM, rétention et marketing ops',
-      description:
-        'Dash Studios audite, corrige et pilote vos systèmes CRM, rétention et marketing ops. Commencez par un audit CRM à prix fixe.',
-    },
-    nav: { audit: 'Audit CRM', work: 'Réalisations', insights: 'Articles', contact: 'Contact', cta: 'Réserver l’audit' },
-    hero: {
-      eyebrow: 'CRM · Rétention · Marketing ops',
-      title: 'Votre CRM devrait vous dire ce qui marche. La plupart n’y arrivent pas.',
-      lede:
-        'Nous auditons, corrigeons et pilotons les systèmes derrière vos leads et vos clients : CRM, automatisation, données et reporting. Commencez par un audit à prix fixe et une liste claire des priorités.',
-      primary: `Audit CRM dès ${priceFr}`,
-      secondary: 'Notre méthode',
-    },
-    problem: {
-      title: 'Là où ça coince, en général',
-      items: [
-        { h: 'Des leads se perdent entre les outils', p: 'Formulaires, CRM et équipe commerciale ne s’accordent pas sur ce qu’est un lead, et plus personne ne croit aux chiffres du funnel.' },
-        { h: 'L’automatisation tourne seule', p: 'Des scénarios créés il y a des années envoient encore, sans que personne ne sache lesquels rapportent.' },
-        { h: 'Les reportings divergent', p: 'Marketing, ventes et finance ont chacun leur version des chiffres, et les réunions servent à les réconcilier.' },
-        { h: 'La rétention passe après', p: 'Le budget part en acquisition pendant que vos clients actuels s’éloignent sans que personne ne le mesure.' },
+  platforms: { title: 'Systems we work in', list: PLATFORMS, clientsTitle: 'Teams we’ve worked with', clients: [] as string[] },
+  problem: {
+    title: 'What we see in teams that just raised',
+    items: [
+      { h: 'Data nobody trusts', p: 'Duplicates, empty fields and mismatched stages mean nobody believes the funnel numbers.' },
+      { h: 'Tools bought, never set up', p: 'The CRM and email platform were paid for, but nobody had time to configure them properly.' },
+      { h: 'No journeys after sign-up', p: 'New leads get one welcome email, then silence, while acquisition spend keeps rising.' },
+      { h: 'Reports that disagree', p: 'Marketing, sales and finance each have their own number, and meetings go on reconciling them.' },
+    ],
+  },
+  offer: {
+    title: 'Four steps. Take only the ones you need.',
+    lede: 'Start with an audit. Every step after it is optional.',
+    start: 'Start here',
+    forLabel: 'For',
+    getLabel: 'You get',
+    lengthLabel: 'Typical length',
+    steps: [
+      { name: 'CRM Audit', for: 'Teams who need to know what is broken first', get: ['Written report on your systems', 'Prioritised fix list', 'Walkthrough call with your team'], length: '2 weeks' },
+      { name: 'Retainer', for: 'Teams ready to fix what the audit found', get: ['Fixes shipped in priority order', 'Monthly report on what changed', 'Direct line to the founders'], length: 'Monthly' },
+      { name: 'Rebuild', for: 'When patching costs more than replacing', get: ['New data model and lifecycle', 'Journeys and integrations rebuilt', 'Documentation and team handover'], length: '6–10 weeks' },
+      { name: 'Run', for: 'Teams who want the new system kept sharp', get: ['Ongoing journeys and campaigns', 'Regular data-quality checks', 'Reporting your team trusts'], length: 'Monthly' },
+    ],
+  },
+  method: {
+    title: '[[The DatumOps Method]]',
+    lede: 'Five steps from first look to a system your team owns.',
+    deliverable: 'Deliverable',
+    steps: [
+      { h: 'Audit', p: 'We review how your CRM, automation and reporting are set up.', d: 'Audit report' },
+      { h: 'Plan', p: 'We rank fixes by impact and effort and agree the scope.', d: 'Roadmap' },
+      { h: 'Build', p: 'We fix or rebuild the system in short, visible stages.', d: 'Working system' },
+      { h: 'Hand over', p: 'We document everything and train the people who will use it.', d: 'Playbook and training' },
+      { h: 'Run', p: 'If you want, we keep it running and improving every month.', d: 'Monthly report' },
+    ],
+  },
+  comparison: {
+    title: '[[A better hire than a hire]]',
+    lede: 'How working with us compares with the usual alternatives.',
+    caption: 'Comparison of DatumOps, a full-time hire and a large agency',
+    rowHead: 'What matters',
+    cols: ['DatumOps', 'Full-time hire', 'Large agency'],
+    yes: 'Yes', no: 'No', partly: 'Partly',
+    rows: [
+      { label: 'Time to start', cells: [[1, 'Days after the first call'], [0, 'Months to recruit and onboard'], [2, 'Weeks of scoping and onboarding']] },
+      { label: 'Cost structure', cells: [[1, 'Fixed scope for each step'], [0, 'Salary, employer charges and tools, every month'], [2, 'Retainer minimums and account management']] },
+      { label: 'Who does the work', cells: [[1, 'The two founders, directly'], [1, 'One person, if you find the right profile'], [2, 'Depends on staffing, often via an account manager']] },
+      { label: 'Hidden costs', cells: [[1, 'None outside the agreed scope'], [0, 'Recruitment fees, notice periods, idle days'], [2, 'Change requests can add cost']] },
+      { label: 'What’s left when we leave', cells: [[1, 'A documented system your team owns'], [0, 'Knowledge leaves with the person'], [2, 'Varies; often tied to their tools']] },
+      { label: 'Flexibility', cells: [[1, 'Step in or out at each stage'], [0, 'Fixed headcount'], [2, 'Bound by contract terms']] },
+    ] as { label: string; cells: [0 | 1 | 2, string][] }[],
+  },
+  work: {
+    title: 'Work',
+    lede: 'Systems we have built and what changed. Client names stay confidential unless they agree otherwise.',
+    previewTitle: 'Recent work',
+    seeAll: 'See all work',
+    all: 'All',
+    sector: 'Sector',
+    type: 'Type',
+    types: { audit: 'Audit', build: 'Build', run: 'Run' } as Record<string, string>,
+    filterLabel: 'Filter work',
+    noMatch: 'No work matches these filters yet.',
+    empty: 'Our first case studies are being written up. Until then, here is what an audit report looks like.',
+    repo: 'View the repository',
+    confidential: 'Client name withheld',
+    headlines: 'Headline numbers',
+    context: 'Context', problem: 'Problem', did: 'What we did', result: 'Result', stack: 'Stack',
+    back: 'All work',
+    system: 'System',
+  },
+  sampleReport: {
+    title: 'What an audit report looks like',
+    lede: 'An excerpt from an illustrative report. Every client report is written for their own systems.',
+    label: 'Illustrative sample, not a client report',
+    link: 'See what the audit covers',
+    doc: {
+      kicker: 'CRM Audit · Excerpt',
+      company: 'Example company · Seed-stage DTC brand',
+      summaryTitle: '1. Summary',
+      summary: 'The CRM holds the right data, but it does not drive any decisions. Stages are skipped, purchases never reach the CRM, and only one journey is live. Fixing the store sync and lifecycle stages first unlocks everything else.',
+      findingsTitle: '3. Findings, ranked',
+      cols: ['Area', 'Finding', 'Impact', 'Effort'],
+      findings: [
+        ['Lifecycle', 'Leads jump from Subscriber to Customer, so no stage shows where deals stall.', 'High', 'Low'],
+        ['Integrations', 'Store and CRM sync contacts one way only; purchases never update the CRM.', 'High', 'Medium'],
+        ['Automation', 'The welcome flow is the only live journey; no post-purchase or win-back flows run.', 'Medium', 'Medium'],
+        ['Reporting', 'Dashboard revenue and store revenue differ because refunds are not excluded.', 'Medium', 'Low'],
       ],
-    },
-    ladder: {
-      title: 'Une porte d’entrée claire, puis seulement ce dont vous avez besoin',
-      lede: 'La plupart des agences finissent par « contactez-nous ». Nous commençons par une première étape définie, à prix fixe.',
-      steps: [
-        { n: '01', h: 'Audit', tag: `Prix fixe, dès ${priceFr}`, p: 'Deux semaines dans votre CRM, vos automatisations, vos flux de données et vos reportings. Vous recevez un rapport écrit et une liste de corrections priorisée.' },
-        { n: '02', h: 'Accompagnement', tag: 'Mensuel', p: 'Nous corrigeons ce que l’audit a révélé, par ordre de priorité, et rendons compte de ce qui a changé.' },
-        { n: '03', h: 'Refonte', tag: 'Projet', p: 'Quand rafistoler coûte plus cher que remplacer, nous repensons et reconstruisons le système.' },
-        { n: '04', h: 'Accompagnement', tag: 'Mensuel', p: 'Nous pilotons et améliorons le nouveau système pour qu’il continue de rapporter après le lancement.' },
-      ],
-      link: 'Le contenu de l’audit',
-    },
-    how: {
-      title: 'Notre méthode',
-      items: [
-        { h: 'Mieux qu’un recrutement', p: 'Nous arrivons, faisons le travail et repartons. Pas de mois d’intégration, pas de coûts cachés, pas de jours creux.' },
-        { h: 'Vos systèmes, pas vos données', p: 'Nous examinons la configuration et les connexions. Nous n’avons pas besoin d’exporter ni de conserver vos fichiers clients.' },
-        { h: 'Mesuré, pas supposé', p: 'Chaque changement se rattache à un chiffre vérifiable : conversion, attribution, pipeline, chiffre d’affaires.' },
-        { h: 'Bilingue par défaut', p: 'Nous travaillons en français et en anglais, avec des clients en France, en Europe centrale, dans le Golfe et partout ailleurs.' },
-      ],
-    },
-    proof: {
-      title: 'Notre expérience',
-      lede: 'Nous sommes un studio récent : plutôt que des logos clients, voici d’où vient notre expérience de terrain.',
-      roles: ['cozycozy', 'Bandai Namco', 'BluElement Technologies'],
-      points: [
-        'Validation de l’attribution mobile et audit des conversions Google Ads',
-        'Diagnostic de l’efficacité des dépenses payantes, tous canaux',
-        'Pipelines B2B du lead à la signature dans Salesforce et Eloqua',
-        'CRM Salesforce pour une communauté de plus de 4 500 salariés',
-        'Reporting Tableau sur l’analytics web, la génération de leads et le CRM',
-      ],
-      workLink: 'Voir les études de cas',
-    },
-    team: {
-      title: 'Avec qui vous travaillez',
-      people: [
-        {
-          name: 'Raymond Abraham',
-          role: 'Cofondateur · CRM et marketing ops',
-          bio: 'Plus de 4 ans en stratégie CRM, automatisation marketing et marketing ops B2B/B2C. Spécialisé dans la mesure : attribution, suivi des conversions et reporting du pipeline.',
-        },
-        {
-          name: 'Ashwini Iangrai',
-          role: 'Cofondatrice', // TODO: confirm role
-          bio: 'Présentation à venir.', // TODO
-        },
-      ],
-    },
-    faq: {
-      title: 'Les questions qu’on nous pose',
-      items: [
-        { q: 'Avez-vous besoin d’accéder à nos données clients ?', a: 'Non. L’audit porte sur la configuration et les connexions de vos systèmes : champs, scénarios, règles de synchronisation, tableaux de bord. Un accès en lecture seule ou un partage d’écran suffit, et nous n’exportons ni ne conservons aucune donnée client.' },
-        { q: 'Combien coûte l’audit et combien de temps dure-t-il ?', a: `À partir de ${priceFr}, prix fixe convenu avant de commencer. Comptez environ deux semaines entre le lancement et la restitution.` },
-        { q: 'Avec quels outils travaillez-vous ?', a: 'En pratique : Salesforce, Oracle Eloqua, Pipedrive, Batch, Tableau, Snowflake, Google Analytics et Google Ads. Votre stack est différente ? Demandez-nous : la plupart des problèmes se situent dans la logique entre les outils, pas dans un outil précis.' },
-        { q: 'Faut-il signer un accompagnement après l’audit ?', a: 'Non. Le rapport vous appartient, que vous agissiez avec nous ou sans nous.' },
-        { q: 'Où êtes-vous basés ?', a: 'En France. Nous travaillons à distance avec des clients en France, en Europe centrale, aux Émirats, en Arabie saoudite et partout ailleurs.' },
-      ],
-    },
-    final: {
-      title: 'Découvrez ce que votre CRM vous cache',
-      p: 'Réservez un court appel. Si l’audit est la bonne première étape, vous recevez un devis ferme dans la semaine.',
-      cta: 'Réserver un appel',
-      alt: 'ou écrivez-nous',
-    },
-    footer: {
-      tagline: 'CRM, rétention et marketing ops.',
-      legal: 'Mentions légales',
-      privacy: 'Politique de confidentialité',
-      rights: 'Tous droits réservés.',
-    },
-    audit: {
-      title: 'L’audit CRM',
-      lede: 'Une revue à prix fixe des systèmes derrière vos leads et vos clients, avec la liste priorisée de ce qu’il faut corriger en premier.',
-      price: `Dès ${priceFr}, prix fixe`,
-      duration: 'Environ deux semaines',
-      coversTitle: 'Ce que nous examinons',
-      covers: [
-        { h: 'CRM', p: 'Objets, champs, étapes du cycle de vie, règles d’attribution, doublons et qualité des données.' },
-        { h: 'Automatisation', p: 'Scénarios email et cycle de vie, déclencheurs, règles d’exclusion, et lesquels rapportent vraiment.' },
-        { h: 'Flux de données', p: 'Synchronisation entre formulaires, publicité, produit et outils commerciaux, et où les fiches se perdent ou sont mal qualifiées.' },
-        { h: 'Reporting', p: 'Vos tableaux de bord concordent-ils avec les sources ? Peut-on se fier à l’attribution ?' },
-      ],
-      getTitle: 'Ce que vous recevez',
-      get: [
-        'Un rapport écrit : ce qui est en place, ce qui ne marche pas, ce que ça vous coûte',
-        'Une liste de corrections priorisée selon l’effort et l’impact',
-        'Une restitution avec votre équipe',
-        'Un devis pour les corrections, sans aucune obligation',
-      ],
-      stepsTitle: 'Déroulé',
-      steps: [
-        { h: 'Jour 1 : lancement', p: 'Un appel de 45 minutes sur vos objectifs, votre stack et ce qui vous semble anormal.' },
-        { h: 'Jours 2 à 8 : revue', p: 'Accès en lecture seule ou sessions en partage d’écran. Nous auditons vos systèmes, pas vos données.' },
-        { h: 'Jours 9 et 10 : rapport', p: 'Remise du rapport et de la liste de corrections, puis restitution.' },
-      ],
-      whyTitle: 'Pourquoi plus cher qu’un audit emailing',
-      why: 'Un audit de plateforme emailing classique vérifie les templates et les scénarios. Celui-ci suit un lead du premier contact jusqu’au chiffre d’affaires signé, à travers CRM, automatisation, données et reporting, car c’est là que l’argent se perd.',
-      cta: 'Réserver l’appel de lancement',
-    },
-    work: {
-      title: 'Réalisations',
-      lede: 'Études de cas : le problème, ce que nous avons construit et le chiffre qui a bougé. Les noms et chiffres clients restent confidentiels.',
-      empty: 'Les premières études de cas arrivent. En attendant, interrogez-nous sur nos projets passés lors d’un appel.',
-      repo: 'Voir le code',
-      back: 'Toutes les réalisations',
-      updated: 'Mis à jour le',
-    },
-    insights: {
-      title: 'Articles',
-      lede: 'Notes courtes sur le CRM, la rétention et le marketing ops.',
-      read: 'Lire',
-      back: 'Tous les articles',
-      empty: 'Aucun article pour le moment.',
-    },
-    contact: {
-      title: 'Contact',
-      lede: 'Expliquez-nous la situation, ou réservez directement un appel.',
-      name: 'Nom',
-      email: 'Email professionnel',
-      company: 'Entreprise',
-      message: 'Que se passe-t-il ?',
-      send: 'Envoyer',
-      sending: 'Envoi…',
-      ok: 'Merci. Nous répondons sous un jour ouvré.',
-      err: 'Une erreur est survenue. Écrivez-nous directement par email.',
-      bookTitle: 'Réserver un appel',
-      emailUs: 'Vous préférez l’email ?',
-      consent: 'Vos informations servent uniquement à vous répondre. Voir la politique de confidentialité.',
+      page: 'Page 4 of 18',
     },
   },
+  fit: {
+    title: 'Who we work with',
+    items: [
+      { h: 'DTC brands', p: 'Online stores that need lifecycle email, SMS and clean customer data.' },
+      { h: 'Consumer apps', p: 'Apps that need onboarding and retention journeys tied to product events.' },
+      { h: 'B2B software sold to IT', p: 'Teams selling to IT buyers who need a lead-to-revenue pipeline they can trust.' },
+      { h: 'MSPs', p: 'Managed service providers who need a structured CRM and repeatable campaigns.' },
+    ],
+    best: 'Best fit: you just raised (pre-seed to Series A) and no one owns CRM yet.',
+    not: 'Not a fit if: you already have a CRM or marketing-ops team in place.',
+  },
+  team: {
+    title: 'Who you work with',
+    lede: 'You work with us directly. No account managers.',
+    linkedin: 'LinkedIn',
+    people: [
+      { key: 'raymond', name: 'Raymond Abraham', role: 'Co-founder · CRM and marketing operations', bio: 'Four years running CRM and marketing operations for a travel search platform, a video-game publisher and a B2B tech firm. Focused on measurement, attribution and lead-to-revenue pipelines.', photo: '' },
+      { key: 'ashwini', name: 'Ashwini Iangrai', role: '[[Co-founder · role]]', bio: '[[Two-line experience summary: past roles described in words.]]', photo: '' },
+    ],
+  },
+  testimonials: { title: 'What clients say', items: [] as { quote: string; name: string; role: string; company: string; photo?: string }[] },
+  faq: {
+    title: 'Questions we get',
+    items: [
+      { q: 'What does the audit cover?', a: 'Your CRM data model and data quality, lifecycle stages, automations, integrations, reporting, consent and deliverability, tool stack and cost, and how your team uses it all.' },
+      { q: 'Do you need access to our customer data?', a: 'No. We review how your systems are configured and connected. Read-only access or screen-share sessions are enough, an NDA is available, and we never export customer records.' },
+      { q: 'How much does it cost?', a: 'It depends on your company size and stack. The scope is fixed, and we confirm the price on the first call, before any work starts.' },
+      { q: 'How long does it take?', a: 'About two weeks from kick-off to the walkthrough call.' },
+      { q: 'Which tools do you work with?', a: 'HubSpot, Salesforce, Klaviyo, Brevo, Eloqua, Pipedrive, Tableau and Batch, among others. Most problems sit in the logic between tools, not inside one tool.' },
+      { q: 'Do you work in English and French?', a: 'Yes. Calls, reports and documentation in either language.' },
+      { q: 'What happens after the audit?', a: 'You keep the report and the fix list. Act on it yourselves, or ask us to fix, rebuild or run the system. There is no obligation.' },
+      { q: 'Can you work with our existing team or agency?', a: 'Yes. We often work alongside a growth lead, a developer, or an agency that handles ads or creative.' },
+    ],
+  },
+  insights: {
+    title: 'Insights',
+    lede: 'Short notes on CRM, retention and marketing operations.',
+    previewTitle: 'Latest insights',
+    all: 'All insights',
+    substack: 'Also published on Substack',
+    minRead: 'min read',
+    empty: 'No posts yet.',
+    by: 'Written by',
+    related: 'Related insights',
+    ctaBox: 'Want this checked on your CRM?',
+    back: 'All insights',
+    language: 'English',
+  },
+  book: {
+    title: '[[Start with an audit]]',
+    lede: 'Book a 30-minute call. If an audit fits, we confirm scope and price after the call.',
+    bookTitle: 'Book a 30-minute audit call',
+    writeTitle: 'Prefer to write?',
+    noCal: 'Our booking calendar is being set up. Email us and we will find a time.',
+    loading: 'Loading the calendar…',
+  },
+  form: {
+    name: 'Name',
+    email: 'Work email',
+    website: 'Company website',
+    stage: 'Company stage',
+    stagePick: 'Choose one',
+    stages: ['Pre-seed', 'Seed', 'Series A', 'Later stage', 'Bootstrapped/other'],
+    tools: 'Main tools',
+    optional: '(optional)',
+    toolsList: ['HubSpot', 'Salesforce', 'Klaviyo', 'Brevo', 'Other'],
+    message: 'What’s not working?',
+    messageHint: '500 characters max',
+    left: 'characters left',
+    consentA: 'I agree that DatumOps uses these details to reply to me, as described in the',
+    consentLink: 'privacy notice',
+    sending: 'Sending…',
+    err: {
+      required: 'Please fill in this field.',
+      email: 'Please enter a valid email address.',
+      url: 'Please enter your website, for example example.com.',
+      consent: 'Please accept to continue.',
+      network: 'Something went wrong. Please email us instead.',
+    },
+    noKey: 'Write to us directly and we will reply by email.',
+  },
+  footer: {
+    tagline: 'A better hire than a hire: we come in, fix and build the system, and hand it over.',
+    offer: 'Offer',
+    resources: 'Resources',
+    contact: 'Contact',
+    based: 'Based in France · working in EN/FR · remote worldwide',
+    legal: 'Legal notice',
+    privacy: 'Privacy',
+  },
+  audit: {
+    title: 'The CRM Audit',
+    promise: 'A fixed-scope review of your CRM, automation and reporting, with a written report and a ranked fix list.',
+    forTitle: 'Who it is for',
+    for: ['Teams that just raised and have no one owning CRM', 'Founders who bought tools but never had time to set them up', 'Teams whose marketing, sales and finance numbers disagree'],
+    wrong: 'Wrong first step if you already know exactly what to build and have a team to build it.',
+    reviewTitle: 'What we review',
+    review: [
+      { h: 'Data model and quality', p: 'Objects, fields, duplicates, required data and naming.' },
+      { h: 'Lifecycle stages', p: 'How leads and customers move, and where they stall.' },
+      { h: 'Automations', p: 'Live journeys, triggers, suppression rules and what each one earns.' },
+      { h: 'Integrations', p: 'How forms, store, product and sales tools sync, and where records get lost.' },
+      { h: 'Reporting', p: 'Whether dashboards match the source systems and attribution can be trusted.' },
+      { h: 'Consent and deliverability', p: 'Opt-in capture, preferences, sender setup and list health.' },
+      { h: 'Tool stack and cost', p: 'What you pay for, what you use, and what overlaps.' },
+      { h: 'Team process', p: 'Who owns what, how requests flow, and what is undocumented.' },
+    ],
+    getTitle: 'What you get',
+    get: ['A written report on what is set up, what is broken and what it costs you', 'A prioritised fix list, ranked by impact and effort', 'A roadmap for the next steps', 'A walkthrough call with your team'],
+    stepsTitle: 'How it works',
+    steps: [
+      { t: 'Day 1', h: 'Kick-off', p: 'A call on your goals, your stack and what feels off.' },
+      { t: 'Days 1–2', h: 'Access', p: 'Read-only access or scheduled screen-share sessions.' },
+      { t: 'Days 2–8', h: 'Review', p: 'We work through every area above and test the key flows.' },
+      { t: 'Days 9–10', h: 'Report', p: 'You receive the report, fix list and roadmap.' },
+      { t: 'Day 10', h: 'Walkthrough', p: 'We take your team through the findings and answer questions.' },
+    ],
+    accessTitle: 'We audit your systems, not your private data',
+    access: ['Read-only access or screen-share sessions', 'NDA available on request', 'We never export customer records, payment data or message content'],
+    priceTitle: 'Price',
+    price: 'Fixed scope, priced by company size; we confirm the price on the first call.',
+    faqTitle: 'Audit questions',
+    faq: [
+      { q: 'How much does the audit cost?', a: 'It depends on your company size and stack. We confirm a fixed price on the first call, before any work starts.' },
+      { q: 'What access do you need?', a: 'Read-only access to the tools in scope, or screen-share sessions if you prefer. We never need to export customer records.' },
+      { q: 'Who on our side needs to be involved?', a: 'One person who knows the stack, for the kick-off and the walkthrough, plus quick answers to questions during the review.' },
+      { q: 'Can you audit just one tool?', a: 'Yes, but most problems sit between tools, so we recommend reviewing the full lead-to-revenue flow.' },
+      { q: 'We are in the middle of a migration. Is now a bad time?', a: 'It is a good checkpoint: we review the old and new setup and flag what should not move across.' },
+    ],
+  },
+  contact: {
+    title: 'Contact',
+    lede: 'Book a call or write to us. Either way, you reach the founders.',
+    email: 'Email',
+    reply: 'Usually replies within one working day',
+  },
+  thanks: {
+    title: 'Thanks, we have your message',
+    lede: 'Here is what happens next.',
+    next: ['We read your message and look at your website.', 'We reply by email with a few questions or a time to talk.', 'If an audit fits, we confirm scope and price on the call.'],
+    book: 'Want to talk sooner? Book a call now.',
+    back: 'Read our insights in the meantime',
+  },
+  notFound: {
+    title: 'Page not found',
+    p: 'This page does not exist or has moved.',
+    home: 'Home',
+  },
+  legalTitles: { legal: 'Legal notice', privacy: 'Privacy policy' },
+};
+
+type Copy = typeof en;
+
+const fr: Copy = {
+  meta: {
+    title: 'DatumOps : systèmes CRM et marketing ops',
+    description: 'DatumOps audite, construit et pilote vos systèmes CRM, rétention et marketing ops. Commencez par un audit CRM.',
+  },
+  skip: 'Aller au contenu',
+  nav: { audit: 'Audit', services: 'Services', work: 'Réalisations', insights: 'Articles', menu: 'Menu', close: 'Fermer le menu', lang: 'Langue' },
+  cta: {
+    primary: 'Réserver un appel d’audit',
+    secondary: 'Comment se passe l’audit',
+    send: 'Envoyer',
+    emailUs: 'Écrivez-nous',
+  },
+  crumbs: { home: 'Accueil' },
+  hero: {
+    eyebrow: 'Pour les équipes financées sans responsable CRM',
+    title: '[[Votre CRM, enfin au service du chiffre d’affaires]]',
+    sub: 'Nous auditons, construisons et pilotons le CRM, l’automatisation et le reporting derrière votre croissance, pour des données fiables et une suite pour chaque lead.',
+    trust: 'Fondateurs aux commandes · FR/EN · HubSpot, Salesforce, Klaviyo, Brevo, Eloqua',
+    diagram: {
+      label: 'Comment un système client s’articule : les sources de données alimentent le CRM, le CRM déclenche les parcours, et les parcours produisent chiffre d’affaires et reporting.',
+      sources: ['Formulaires', 'Publicité', 'Produit', 'Ventes'],
+      crm: 'CRM',
+      journeys: 'Parcours',
+      revenue: 'Chiffre d’affaires',
+      reporting: 'Reporting',
+    },
+  },
+  platforms: { title: 'Les outils que nous maîtrisons', list: PLATFORMS, clientsTitle: 'Ils nous ont fait confiance', clients: [] },
+  problem: {
+    title: 'Ce que nous voyons chez les équipes qui viennent de lever',
+    items: [
+      { h: 'Des données peu fiables', p: 'Doublons, champs vides et étapes incohérentes : plus personne ne croit aux chiffres du funnel.' },
+      { h: 'Des outils achetés, jamais configurés', p: 'Le CRM et l’outil d’emailing sont payés, mais personne n’a eu le temps de les paramétrer.' },
+      { h: 'Aucun parcours après l’inscription', p: 'Un email de bienvenue, puis le silence, pendant que le budget d’acquisition grimpe.' },
+      { h: 'Des reportings qui divergent', p: 'Marketing, ventes et finance ont chacun leur chiffre, et les réunions servent à les réconcilier.' },
+    ],
+  },
+  offer: {
+    title: 'Quatre étapes. Ne prenez que celles qu’il vous faut.',
+    lede: 'Commencez par un audit. Toutes les étapes suivantes sont optionnelles.',
+    start: 'Commencez ici',
+    forLabel: 'Pour',
+    getLabel: 'Vous recevez',
+    lengthLabel: 'Durée type',
+    steps: [
+      { name: 'Audit CRM', for: 'Les équipes qui veulent d’abord savoir ce qui coince', get: ['Rapport écrit sur vos systèmes', 'Liste de corrections priorisée', 'Restitution avec votre équipe'], length: '2 semaines' },
+      { name: 'Accompagnement', for: 'Les équipes prêtes à corriger ce que l’audit a révélé', get: ['Corrections livrées par priorité', 'Bilan mensuel des changements', 'Contact direct avec les fondateurs'], length: 'Mensuel' },
+      { name: 'Refonte', for: 'Quand rafistoler coûte plus cher que remplacer', get: ['Nouveau modèle de données et cycle de vie', 'Parcours et intégrations reconstruits', 'Documentation et passation à l’équipe'], length: '6 à 10 semaines' },
+      { name: 'Pilotage', for: 'Les équipes qui veulent un système toujours affûté', get: ['Parcours et campagnes en continu', 'Contrôles réguliers de la qualité des données', 'Un reporting fiable pour l’équipe'], length: 'Mensuel' },
+    ],
+  },
+  method: {
+    title: '[[La méthode DatumOps]]',
+    lede: 'Cinq étapes, du premier regard à un système que votre équipe maîtrise.',
+    deliverable: 'Livrable',
+    steps: [
+      { h: 'Audit', p: 'Nous examinons la configuration de votre CRM, de vos automatisations et de vos reportings.', d: 'Rapport d’audit' },
+      { h: 'Plan', p: 'Nous classons les corrections par impact et effort et validons le périmètre.', d: 'Feuille de route' },
+      { h: 'Construction', p: 'Nous corrigeons ou reconstruisons le système par étapes courtes et visibles.', d: 'Système opérationnel' },
+      { h: 'Passation', p: 'Nous documentons tout et formons les personnes qui l’utiliseront.', d: 'Playbook et formation' },
+      { h: 'Pilotage', p: 'Si vous le souhaitez, nous le faisons tourner et l’améliorons chaque mois.', d: 'Bilan mensuel' },
+    ],
+  },
+  comparison: {
+    title: '[[Mieux qu’un recrutement]]',
+    lede: 'Ce que change le fait de travailler avec nous, face aux alternatives habituelles.',
+    caption: 'Comparaison entre DatumOps, un recrutement à temps plein et une grande agence',
+    rowHead: 'Critère',
+    cols: ['DatumOps', 'Recrutement à temps plein', 'Grande agence'],
+    yes: 'Oui', no: 'Non', partly: 'En partie',
+    rows: [
+      { label: 'Délai de démarrage', cells: [[1, 'Quelques jours après le premier appel'], [0, 'Des mois pour recruter et intégrer'], [2, 'Des semaines de cadrage et d’onboarding']] },
+      { label: 'Structure de coût', cells: [[1, 'Périmètre fixe pour chaque étape'], [0, 'Salaire, charges et outils, chaque mois'], [2, 'Minimums de retainer et gestion de compte']] },
+      { label: 'Qui fait le travail', cells: [[1, 'Les deux fondateurs, directement'], [1, 'Une personne, si vous trouvez le bon profil'], [2, 'Selon l’équipe, souvent via un chef de projet']] },
+      { label: 'Coûts cachés', cells: [[1, 'Aucun hors du périmètre convenu'], [0, 'Frais de recrutement, préavis, jours creux'], [2, 'Les demandes de modification peuvent coûter cher']] },
+      { label: 'Ce qui reste après notre départ', cells: [[1, 'Un système documenté qui vous appartient'], [0, 'Le savoir part avec la personne'], [2, 'Variable ; souvent lié à leurs outils']] },
+      { label: 'Flexibilité', cells: [[1, 'Vous entrez ou sortez à chaque étape'], [0, 'Effectif fixe'], [2, 'Lié aux conditions du contrat']] },
+    ],
+  },
+  work: {
+    title: 'Réalisations',
+    lede: 'Les systèmes que nous avons construits et ce qui a changé. Les noms des clients restent confidentiels sauf accord.',
+    previewTitle: 'Réalisations récentes',
+    seeAll: 'Toutes les réalisations',
+    all: 'Tout',
+    sector: 'Secteur',
+    type: 'Type',
+    types: { audit: 'Audit', build: 'Construction', run: 'Pilotage' },
+    filterLabel: 'Filtrer les réalisations',
+    noMatch: 'Aucune réalisation ne correspond à ces filtres pour l’instant.',
+    empty: 'Nos premières études de cas sont en cours de rédaction. En attendant, voici à quoi ressemble un rapport d’audit.',
+    repo: 'Voir le dépôt',
+    confidential: 'Client anonymisé',
+    headlines: 'Chiffres clés',
+    context: 'Contexte', problem: 'Problème', did: 'Ce que nous avons fait', result: 'Résultat', stack: 'Outils',
+    back: 'Toutes les réalisations',
+    system: 'Système',
+  },
+  sampleReport: {
+    title: 'À quoi ressemble un rapport d’audit',
+    lede: 'Extrait d’un rapport fictif. Chaque rapport client est rédigé pour ses propres systèmes.',
+    label: 'Exemple fictif, pas un rapport client',
+    link: 'Le contenu de l’audit',
+    doc: {
+      kicker: 'Audit CRM · Extrait',
+      company: 'Entreprise fictive · Marque DTC en phase seed',
+      summaryTitle: '1. Synthèse',
+      summary: 'Le CRM contient les bonnes données, mais il ne guide aucune décision. Des étapes sont sautées, les achats n’arrivent jamais dans le CRM et un seul parcours est actif. Corriger d’abord la synchronisation boutique et les étapes du cycle de vie débloque tout le reste.',
+      findingsTitle: '3. Constats, par priorité',
+      cols: ['Domaine', 'Constat', 'Impact', 'Effort'],
+      findings: [
+        ['Cycle de vie', 'Les leads passent directement d’Abonné à Client : aucune étape ne montre où les ventes bloquent.', 'Fort', 'Faible'],
+        ['Intégrations', 'Boutique et CRM ne se synchronisent que dans un sens ; les achats ne mettent jamais le CRM à jour.', 'Fort', 'Moyen'],
+        ['Automatisation', 'Le parcours de bienvenue est le seul actif ; aucun scénario post-achat ou de réactivation.', 'Moyen', 'Moyen'],
+        ['Reporting', 'Le chiffre du tableau de bord diffère de celui de la boutique car les remboursements ne sont pas exclus.', 'Moyen', 'Faible'],
+      ],
+      page: 'Page 4 sur 18',
+    },
+  },
+  fit: {
+    title: 'Avec qui nous travaillons',
+    items: [
+      { h: 'Marques DTC', p: 'Des boutiques en ligne qui ont besoin d’emails de cycle de vie, de SMS et de données clients propres.' },
+      { h: 'Applications grand public', p: 'Des apps qui ont besoin de parcours d’onboarding et de rétention liés aux événements produit.' },
+      { h: 'Logiciels B2B vendus à la DSI', p: 'Des équipes qui vendent à des acheteurs IT et ont besoin d’un pipeline fiable, du lead au chiffre d’affaires.' },
+      { h: 'MSP', p: 'Des prestataires de services managés qui ont besoin d’un CRM structuré et de campagnes reproductibles.' },
+    ],
+    best: 'Idéal si : vous venez de lever (pre-seed à série A) et personne ne gère le CRM.',
+    not: 'Pas pour vous si : vous avez déjà une équipe CRM ou marketing ops en place.',
+  },
+  team: {
+    title: 'Avec qui vous travaillez',
+    lede: 'Vous travaillez directement avec nous. Pas de chef de projet intermédiaire.',
+    linkedin: 'LinkedIn',
+    people: [
+      { key: 'raymond', name: 'Raymond Abraham', role: 'Cofondateur · CRM et marketing ops', bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
+      { key: 'ashwini', name: 'Ashwini Iangrai', role: '[[Cofondatrice · rôle]]', bio: '[[Résumé de l’expérience en deux lignes : postes passés décrits en mots.]]', photo: '' },
+    ],
+  },
+  testimonials: { title: 'Ce qu’en disent nos clients', items: [] },
+  faq: {
+    title: 'Les questions qu’on nous pose',
+    items: [
+      { q: 'Que couvre l’audit ?', a: 'Le modèle et la qualité des données de votre CRM, les étapes du cycle de vie, les automatisations, les intégrations, le reporting, le consentement et la délivrabilité, votre stack et son coût, et l’usage qu’en fait votre équipe.' },
+      { q: 'Avez-vous besoin d’accéder à nos données clients ?', a: 'Non. Nous examinons la configuration et les connexions de vos systèmes. Un accès en lecture seule ou des sessions en partage d’écran suffisent, un NDA est possible, et nous n’exportons jamais de fiches clients.' },
+      { q: 'Combien ça coûte ?', a: 'Cela dépend de la taille de votre entreprise et de votre stack. Le périmètre est fixe, et nous confirmons le prix lors du premier appel, avant tout démarrage.' },
+      { q: 'Combien de temps ça prend ?', a: 'Environ deux semaines entre le lancement et la restitution.' },
+      { q: 'Avec quels outils travaillez-vous ?', a: 'HubSpot, Salesforce, Klaviyo, Brevo, Eloqua, Pipedrive, Tableau et Batch, entre autres. La plupart des problèmes se situent dans la logique entre les outils, pas dans un outil précis.' },
+      { q: 'Travaillez-vous en anglais et en français ?', a: 'Oui. Appels, rapports et documentation dans l’une ou l’autre langue.' },
+      { q: 'Que se passe-t-il après l’audit ?', a: 'Vous gardez le rapport et la liste de corrections. Vous pouvez agir vous-mêmes, ou nous demander de corriger, reconstruire ou piloter le système. Sans aucune obligation.' },
+      { q: 'Pouvez-vous travailler avec notre équipe ou notre agence actuelle ?', a: 'Oui. Nous travaillons souvent aux côtés d’un growth lead, d’un développeur ou d’une agence en charge de la publicité ou de la création.' },
+    ],
+  },
+  insights: {
+    title: 'Articles',
+    lede: 'Notes courtes sur le CRM, la rétention et le marketing ops.',
+    previewTitle: 'Derniers articles',
+    all: 'Tous les articles',
+    substack: 'Aussi publié sur Substack',
+    minRead: 'min de lecture',
+    empty: 'Aucun article pour le moment.',
+    by: 'Écrit par',
+    related: 'Articles liés',
+    ctaBox: 'Vous voulez qu’on vérifie ça sur votre CRM ?',
+    back: 'Tous les articles',
+    language: 'Français',
+  },
+  book: {
+    title: '[[Commencez par un audit]]',
+    lede: 'Réservez un appel de 30 minutes. Si l’audit est pertinent, nous confirmons périmètre et prix après l’appel.',
+    bookTitle: 'Réserver un appel d’audit de 30 minutes',
+    writeTitle: 'Vous préférez écrire ?',
+    noCal: 'Notre agenda de réservation arrive bientôt. Écrivez-nous et nous trouverons un créneau.',
+    loading: 'Chargement de l’agenda…',
+  },
+  form: {
+    name: 'Nom',
+    email: 'Email professionnel',
+    website: 'Site de l’entreprise',
+    stage: 'Stade de l’entreprise',
+    stagePick: 'Choisissez',
+    stages: ['Pre-seed', 'Seed', 'Série A', 'Stade ultérieur', 'Autofinancée/autre'],
+    tools: 'Outils principaux',
+    optional: '(facultatif)',
+    toolsList: ['HubSpot', 'Salesforce', 'Klaviyo', 'Brevo', 'Autre'],
+    message: 'Qu’est-ce qui ne fonctionne pas ?',
+    messageHint: '500 caractères maximum',
+    left: 'caractères restants',
+    consentA: 'J’accepte que DatumOps utilise ces informations pour me répondre, comme décrit dans la',
+    consentLink: 'politique de confidentialité',
+    sending: 'Envoi…',
+    err: {
+      required: 'Merci de remplir ce champ.',
+      email: 'Merci d’indiquer une adresse email valide.',
+      url: 'Merci d’indiquer votre site, par exemple exemple.fr.',
+      consent: 'Merci d’accepter pour continuer.',
+      network: 'Une erreur est survenue. Écrivez-nous directement par email.',
+    },
+    noKey: 'Écrivez-nous directement, nous vous répondrons par email.',
+  },
+  footer: {
+    tagline: 'Mieux qu’un recrutement : nous arrivons, corrigeons et construisons le système, puis nous vous le confions.',
+    offer: 'Offre',
+    resources: 'Ressources',
+    contact: 'Contact',
+    based: 'Basés en France · en français et en anglais · à distance partout',
+    legal: 'Mentions légales',
+    privacy: 'Confidentialité',
+  },
+  audit: {
+    title: 'L’audit CRM',
+    promise: 'Une revue à périmètre fixe de votre CRM, de vos automatisations et de vos reportings, avec un rapport écrit et une liste de corrections priorisée.',
+    forTitle: 'Pour qui',
+    for: ['Les équipes qui viennent de lever sans responsable CRM', 'Les fondateurs qui ont acheté des outils sans avoir le temps de les configurer', 'Les équipes dont les chiffres marketing, ventes et finance divergent'],
+    wrong: 'Mauvaise première étape si vous savez déjà exactement quoi construire et avez l’équipe pour le faire.',
+    reviewTitle: 'Ce que nous examinons',
+    review: [
+      { h: 'Modèle et qualité des données', p: 'Objets, champs, doublons, données obligatoires et conventions de nommage.' },
+      { h: 'Étapes du cycle de vie', p: 'Comment leads et clients avancent, et où ils bloquent.' },
+      { h: 'Automatisations', p: 'Parcours actifs, déclencheurs, règles d’exclusion et ce que chacun rapporte.' },
+      { h: 'Intégrations', p: 'Synchronisation entre formulaires, boutique, produit et outils commerciaux, et où les fiches se perdent.' },
+      { h: 'Reporting', p: 'Vos tableaux de bord concordent-ils avec les sources ? Peut-on se fier à l’attribution ?' },
+      { h: 'Consentement et délivrabilité', p: 'Collecte de l’opt-in, préférences, configuration d’envoi et santé des listes.' },
+      { h: 'Stack et coûts', p: 'Ce que vous payez, ce que vous utilisez, et les doublons.' },
+      { h: 'Organisation', p: 'Qui gère quoi, comment circulent les demandes, et ce qui n’est pas documenté.' },
+    ],
+    getTitle: 'Ce que vous recevez',
+    get: ['Un rapport écrit : ce qui est en place, ce qui ne marche pas, ce que ça vous coûte', 'Une liste de corrections classée par impact et effort', 'Une feuille de route pour la suite', 'Une restitution avec votre équipe'],
+    stepsTitle: 'Déroulé',
+    steps: [
+      { t: 'Jour 1', h: 'Lancement', p: 'Un appel sur vos objectifs, votre stack et ce qui vous semble anormal.' },
+      { t: 'Jours 1–2', h: 'Accès', p: 'Accès en lecture seule ou sessions planifiées en partage d’écran.' },
+      { t: 'Jours 2–8', h: 'Revue', p: 'Nous passons en revue chaque domaine et testons les flux clés.' },
+      { t: 'Jours 9–10', h: 'Rapport', p: 'Vous recevez le rapport, la liste de corrections et la feuille de route.' },
+      { t: 'Jour 10', h: 'Restitution', p: 'Nous présentons les constats à votre équipe et répondons aux questions.' },
+    ],
+    accessTitle: 'Nous auditons vos systèmes, pas vos données privées',
+    access: ['Accès en lecture seule ou sessions en partage d’écran', 'NDA possible sur demande', 'Nous n’exportons jamais de fiches clients, de données de paiement ni le contenu des messages'],
+    priceTitle: 'Prix',
+    price: 'Périmètre fixe, prix selon la taille de l’entreprise ; nous le confirmons lors du premier appel.',
+    faqTitle: 'Questions sur l’audit',
+    faq: [
+      { q: 'Combien coûte l’audit ?', a: 'Cela dépend de la taille de votre entreprise et de votre stack. Nous confirmons un prix fixe lors du premier appel, avant tout démarrage.' },
+      { q: 'De quels accès avez-vous besoin ?', a: 'Un accès en lecture seule aux outils concernés, ou des sessions en partage d’écran si vous préférez. Nous n’avons jamais besoin d’exporter de fiches clients.' },
+      { q: 'Qui doit être impliqué chez nous ?', a: 'Une personne qui connaît la stack, pour le lancement et la restitution, et quelques réponses rapides pendant la revue.' },
+      { q: 'Pouvez-vous auditer un seul outil ?', a: 'Oui, mais la plupart des problèmes se situent entre les outils : nous recommandons de revoir tout le parcours, du lead au chiffre d’affaires.' },
+      { q: 'Nous sommes en pleine migration. Mauvais moment ?', a: 'C’est un bon point de contrôle : nous revoyons l’ancienne et la nouvelle configuration et signalons ce qui ne doit pas être migré.' },
+    ],
+  },
+  contact: {
+    title: 'Contact',
+    lede: 'Réservez un appel ou écrivez-nous. Dans les deux cas, vous parlez aux fondateurs.',
+    email: 'Email',
+    reply: 'Réponse en général sous un jour ouvré',
+  },
+  thanks: {
+    title: 'Merci, nous avons bien reçu votre message',
+    lede: 'Voici la suite.',
+    next: ['Nous lisons votre message et regardons votre site.', 'Nous vous répondons par email avec quelques questions ou un créneau.', 'Si l’audit est pertinent, nous confirmons périmètre et prix lors de l’appel.'],
+    book: 'Envie d’échanger plus vite ? Réservez un appel.',
+    back: 'En attendant, lisez nos articles',
+  },
+  notFound: {
+    title: 'Page introuvable',
+    p: 'Cette page n’existe pas ou a été déplacée.',
+    home: 'Accueil',
+  },
+  legalTitles: { legal: 'Mentions légales', privacy: 'Politique de confidentialité' },
+};
+
+export const copy = { en, fr };
+export type { Copy };
+
+/** Per-language route slugs where they differ. */
+export const routes = {
+  en: { legal: '/legal-notice', privacy: '/privacy', thanks: '/thanks' },
+  fr: { legal: '/mentions-legales', privacy: '/confidentialite', thanks: '/merci' },
 } as const;
-
-export type Copy = (typeof copy)['en'];
 
 /** Path helper: '/audit' → '/fr/audit' for French. */
 export function href(lang: Lang, path: string): string {
-  const clean = path === '/' ? '' : path;
-  return lang === 'en' ? clean || '/' : `/fr${clean}`;
+  if (/^(https?:|mailto:)/.test(path)) return path;
+  const [p, hash] = path.split('#');
+  const clean = p === '/' ? '' : p;
+  const base = lang === 'en' ? clean || '/' : `/fr${clean}`;
+  return hash !== undefined ? `${base === '/' && lang === 'en' ? '/' : base}#${hash}` : base;
 }
 
-/** Same page in the other language. */
+/** Same page in the other language (handles differing legal/thanks slugs). */
 export function altPath(lang: Lang, pathname: string): string {
-  const bare = pathname.replace(/^\/fr(?=\/|$)/, '') || '/';
-  return lang === 'en' ? href('fr', bare) : bare;
+  const other: Lang = lang === 'en' ? 'fr' : 'en';
+  let bare = pathname.replace(/^\/fr(?=\/|$)/, '').replace(/\/$/, '') || '/';
+  for (const k of Object.keys(routes.en) as (keyof typeof routes.en)[]) {
+    if (bare === routes[lang][k]) bare = routes[other][k];
+  }
+  return href(other, bare);
 }
 
-/** Legal page slugs differ by language. */
-export const legalSlug = {
-  en: { legal: '/legal-notice', privacy: '/privacy' },
-  fr: { legal: '/mentions-legales', privacy: '/confidentialite' },
-} as const;
+export function readTime(text: string): number {
+  return Math.max(1, Math.round(text.split(/\s+/).filter(Boolean).length / 220));
+}

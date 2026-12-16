@@ -1,10 +1,22 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import InsightDetail from '../../../components/InsightDetail.astro';
+import { copy, href } from '../../../i18n/copy';
 import { getPosts } from '../../../lib/insights';
+import { SITE_URL, BRAND } from '../../../config';
 export function getStaticPaths() {
-  return getPosts('fr').map((post) => ({ params: { slug: post.slug }, props: { post, alt: post.slug } }));
+  return getPosts('fr').map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 const { post } = Astro.props;
+const t = copy.fr;
+const url = new URL(href('fr', `/insights/${post.slug}`), SITE_URL).href;
+const article = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.summary,
+  datePublished: post.date, inLanguage: 'fr', url, mainEntityOfPage: url,
+  author: { '@type': 'Person', name: t.team.people[0].name },
+  publisher: { '@type': 'Organization', name: BRAND, url: SITE_URL },
+};
 ---
-<Base lang="fr" title={post.title} description={post.description}><InsightDetail lang="fr" post={post} /></Base>
+<Base lang="fr" title={post.title} description={post.summary} schema={[article]} crumbs={[{ name: t.insights.title, path: href('fr', '/insights') }, { name: post.title, path: href('fr', `/insights/${post.slug}`) }]}>
+  <InsightDetail lang="fr" post={post} />
+</Base>

@@ -1,0 +1,37 @@
+---
+// Homepage, block order per blueprint §4.
+import Hero from './home/Hero.astro';
+import PlatformStrip from './home/PlatformStrip.astro';
+import Problem from './home/Problem.astro';
+import OfferLadder from './home/OfferLadder.astro';
+import Method from './home/Method.astro';
+import Comparison from './home/Comparison.astro';
+import WorkPreview from './home/WorkPreview.astro';
+import SampleReport from './home/SampleReport.astro';
+import Fit from './home/Fit.astro';
+import Team from './home/Team.astro';
+import Testimonials from './home/Testimonials.astro';
+import HomeFaq from './home/HomeFaq.astro';
+import InsightsPreview from './home/InsightsPreview.astro';
+import BookOrWrite from './BookOrWrite.astro';
+import { FLAGS } from '../config';
+import { getWork } from '../lib/work';
+import type { Lang } from '../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const work = await getWork(lang);
+const showWork = FLAGS.showWorkPreview === 'auto' ? work.length > 0 : FLAGS.showWorkPreview;
+---
+<Hero lang={lang} />
+<PlatformStrip lang={lang} />
+<Problem lang={lang} />
+<OfferLadder lang={lang} />
+<Method lang={lang} />
+<Comparison lang={lang} />
+{showWork ? <WorkPreview lang={lang} items={work} /> : FLAGS.showSampleReport && <SampleReport lang={lang} />}
+<Fit lang={lang} />
+<Team lang={lang} />
+<Testimonials lang={lang} />
+<HomeFaq lang={lang} />
+<InsightsPreview lang={lang} />
+<BookOrWrite lang={lang} where="home" tone="plain" />

@@ -1,0 +1,51 @@
+---
+import { copy, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const c = copy[Astro.props.lang].comparison;
+const mark = (k: number) => (k === 1 ? ['✓', 'y', c.yes] : k === 0 ? ['✗', 'n', c.no] : ['~', 'p', c.partly]);
+---
+<section class="section inverse">
+  <div class="wrap">
+    <div class="head reveal"><h2>{c.title}</h2><p class="lede">{c.lede}</p></div>
+    <div class="tw reveal">
+      <table>
+        <caption class="sr-only">{c.caption}</caption>
+        <thead><tr><th scope="col">{c.rowHead}</th>{c.cols.map((h, i) => <th scope="col" class={i === 0 ? 'us' : ''}>{h}</th>)}</tr></thead>
+        <tbody>
+          {c.rows.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              {r.cells.map(([k, txt], i) => {
+                const [sym, cls, sr] = mark(k);
+                return <td class={i === 0 ? 'us' : ''} data-col={c.cols[i]}><span class={`m ${cls}`} aria-hidden="true">{sym}</span><span class="sr-only">{sr}: </span>{txt}</td>;
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<style>
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-16); }
+  th, td { text-align: left; padding: var(--s-16); border-bottom: 1px solid #33343a; vertical-align: top; }
+  thead th { font-size: var(--fs-14); color: var(--color-inverse-muted); font-weight: 600; }
+  thead th.us { color: #fff; font-size: var(--fs-18); }
+  tbody th { font-weight: 600; width: 22%; }
+  td { color: var(--color-inverse-muted); }
+  .us { background: #22232a; }
+  td.us { color: #fff; }
+  thead th.us { border-top-left-radius: var(--radius); border-top-right-radius: var(--radius); box-shadow: inset 0 3px 0 var(--color-primary); }
+  .m { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 700; margin-right: 10px; vertical-align: -3px; }
+  .m.y { background: var(--color-primary); color: #fff; }
+  .m.n { background: #3a3b42; color: #d4d2cb; }
+  .m.p { background: transparent; border: 1.5px solid #5d5e66; color: #b8b5ad; }
+  @media (max-width: 760px) {
+    thead { display: none; }
+    tr { display: grid; padding: var(--s-16) 0; border-bottom: 1px solid #33343a; }
+    th, td { border: 0; padding: 6px 0; width: auto !important; }
+    tbody th { font-size: var(--fs-18); padding-bottom: var(--s-8); }
+    td::before { content: attr(data-col); display: block; font-size: var(--fs-14); font-weight: 600; color: var(--color-inverse-muted); }
+    td.us { background: #22232a; padding: 10px 12px; border-radius: var(--radius); }
+  }
+</style>

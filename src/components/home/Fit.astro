@@ -1,0 +1,22 @@
+---
+import { copy, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const f = copy[Astro.props.lang].fit;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="head reveal"><h2>{f.title}</h2></div>
+    <div class="grid g4">{f.items.map((i) => <div class="card reveal"><h3>{i.h}</h3><p class="muted">{i.p}</p></div>)}</div>
+    <div class="lines reveal">
+      <p class="good"><span aria-hidden="true">✓</span> {f.best}</p>
+      <p class="bad"><span aria-hidden="true">✗</span> {f.not}</p>
+    </div>
+  </div>
+</section>
+<style>
+  .lines { margin-top: var(--s-32); display: grid; gap: var(--s-8); font-weight: 500; }
+  .lines p { margin: 0; display: flex; gap: var(--s-12); }
+  .lines span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; margin-top: 3px; }
+  .good span { background: var(--color-primary); color: #fff; }
+  .bad span { background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-border); }
+</style>

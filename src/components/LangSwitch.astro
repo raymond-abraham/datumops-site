@@ -1,0 +1,18 @@
+---
+import { copy, type Lang } from '../i18n/copy';
+interface Props { lang: Lang; altHref: string; where: string }
+const { lang, altHref, where } = Astro.props;
+const other: Lang = lang === 'en' ? 'fr' : 'en';
+---
+<nav class="lang" aria-label={copy[lang].nav.lang}>
+  <span aria-current="true">{lang.toUpperCase()}</span>
+  <span aria-hidden="true">|</span>
+  <a href={altHref} hreflang={other} lang={other} data-track="lang_switch" data-to={other} data-location={where}>{other.toUpperCase()}</a>
+</nav>
+<style>
+  .lang { display: inline-flex; gap: .4rem; align-items: center; font-size: var(--fs-14); font-weight: 700; }
+  .lang span[aria-current] { color: inherit; }
+  .lang span[aria-hidden] { opacity: .4; }
+  .lang a { text-decoration: none; opacity: .65; padding: .5rem .25rem; }
+  .lang a:hover { opacity: 1; }
+</style>

@@ -1,0 +1,15 @@
+---
+import PageHero from './PageHero.astro';
+import BookOrWrite from './BookOrWrite.astro';
+import { copy, type Lang } from '../i18n/copy';
+import { CONTACT_EMAIL, FLAGS } from '../config';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang].contact;
+---
+<PageHero title={t.title} lede={t.lede}>
+  <p class="em"><span class="muted">{t.email}:</span> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+  {FLAGS.showReplyPromise && <p class="muted">{t.reply}</p>}
+</PageHero>
+<BookOrWrite lang={lang} where="contact" showIntro={false} />
+<style>.em { font-weight: 600; }</style>

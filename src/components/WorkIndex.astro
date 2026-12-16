@@ -1,34 +1,79 @@
 ---
 import PageHero from './PageHero.astro';
+import WorkCard from './ui/WorkCard.astro';
+import ReportPreview from './ui/ReportPreview.astro';
 import { copy, href, type Lang } from '../i18n/copy';
 import { getWork } from '../lib/work';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = copy[lang].work;
+const t = copy[lang];
+const w = t.work;
 const items = await getWork(lang);
+const sectors = [...new Set(items.map((i) => i.sector).filter(Boolean))] as string[];
+const types = [...new Set(items.map((i) => i.type).filter(Boolean))] as string[];
 ---
-<PageHero title={t.title} lede={t.lede} />
-<section class="section"><div class="wrap">
-  {items.length === 0 ? (
-    <div class="card"><p>{t.empty}</p><a class="btn primary" href={href(lang, '/contact')}>{copy[lang].final.cta} →</a></div>
-  ) : (
-    <div class="grid two">
-      {items.map((w) => (
-        <a class="card wcard" href={href(lang, `/work/${w.slug}`)}>
-          {w.metric && <p class="metric">{w.metric}</p>}
-          <h2 class="h3">{w.title}</h2>
-          <p class="muted">{w.summary}</p>
-          <p class="topics">{[w.language, ...w.topics].filter(Boolean).slice(0, 5).map((x) => <span>{x}</span>)}</p>
-        </a>
-      ))}
-    </div>
-  )}
-</div></section>
+<PageHero title={w.title} lede={w.lede} />
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    {items.length === 0 ? (
+      <div class="empty">
+        <div>
+          <p class="lede">{w.empty}</p>
+          <a class="btn primary" href={href(lang, '/contact#book')} data-track="cta_click" data-location="work-empty">{t.cta.primary}</a>
+        </div>
+        <ReportPreview lang={lang} />
+      </div>
+    ) : (
+      <>
+        {(sectors.length > 1 || types.length > 1) && (
+          <div class="filters" role="group" aria-label={w.filterLabel}>
+            {sectors.length > 1 && (
+              <div class="fg"><span class="fl">{w.sector}</span>
+                <button type="button" class="chip f" data-k="sector" data-v="" aria-pressed="true">{w.all}</button>
+                {sectors.map((s) => <button type="button" class="chip f" data-k="sector" data-v={s} aria-pressed="false">{s}</button>)}
+              </div>
+            )}
+            {types.length > 1 && (
+              <div class="fg"><span class="fl">{w.type}</span>
+                <button type="button" class="chip f" data-k="type" data-v="" aria-pressed="true">{w.all}</button>
+                {types.map((s) => <button type="button" class="chip f" data-k="type" data-v={s} aria-pressed="false">{w.types[s]}</button>)}
+              </div>
+            )}
+          </div>
+        )}
+        <div class="grid g3" id="work-grid">
+          {items.map((i) => <div class="it" data-sector={i.sector ?? ''} data-type={i.type ?? ''}><WorkCard lang={lang} item={i} /></div>)}
+        </div>
+        <p class="muted nomatch" hidden>{w.noMatch}</p>
+      </>
+    )}
+  </div>
+</section>
+<script>
+  const state: Record<string, string> = { sector: '', type: '' };
+  const btns = document.querySelectorAll<HTMLButtonElement>('.filters .f');
+  const apply = () => {
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('#work-grid .it').forEach((el) => {
+      const ok = (!state.sector || el.dataset.sector === state.sector) && (!state.type || el.dataset.type === state.type);
+      el.hidden = !ok; if (ok) shown++;
+    });
+    const nm = document.querySelector<HTMLElement>('.nomatch'); if (nm) nm.hidden = shown > 0;
+  };
+  btns.forEach((b) => b.addEventListener('click', () => {
+    state[b.dataset.k!] = b.dataset.v!;
+    btns.forEach((x) => x.dataset.k === b.dataset.k && x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+</script>
 <style>
-  .wcard { text-decoration: none; display: block; transition: border-color .15s, transform .15s; }
-  .wcard:hover { border-color: var(--accent); transform: translateY(-2px); color: inherit; }
-  .metric { font-family: var(--serif); font-style: italic; font-size: 2.2rem; color: var(--accent); line-height: 1.1; margin-bottom: .8rem; }
-  .h3 { font-size: 1.35rem; }
-  .topics { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
-  .topics span { font-size: .78rem; font-weight: 600; background: var(--paper-2); padding: .2rem .55rem; border-radius: 6px; }
+  .empty { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-64); align-items: center; }
+  .empty .lede { margin-bottom: var(--s-24); }
+  @media (max-width: 900px) { .empty { grid-template-columns: 1fr; } }
+  .filters { display: grid; gap: var(--s-12); margin-bottom: var(--s-32); }
+  .fg { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }
+  .fl { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); min-width: 4.5rem; }
+  .f { cursor: pointer; min-height: 40px; font: inherit; font-size: var(--fs-14); font-weight: 600; }
+  .f[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .it[hidden] { display: none; }
 </style>

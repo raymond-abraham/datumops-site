@@ -1,7 +1,8 @@
 ---
 title: Why your CRM and your reports never agree
 date: 2026-12-08
-description: When marketing, sales and finance each count leads differently, the problem is rarely the dashboard. It is the definitions underneath.
+summary: When marketing, sales and finance each count leads differently, the problem is rarely the dashboard. It is the definitions underneath.
+tags: [crm, reporting]
 ---
 
 Every growing team hits the same meeting. Marketing says it sent 400 qualified leads last month. Sales says it got 250. Finance has a third number. Someone opens a spreadsheet and the next hour goes on reconciling.

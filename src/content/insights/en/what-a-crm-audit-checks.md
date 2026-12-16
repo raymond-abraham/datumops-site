@@ -1,7 +1,8 @@
 ---
 title: What a CRM audit should actually check
 date: 2026-12-07
-description: Most audits stop at email templates. A useful one follows a lead from first touch to revenue. Here is the checklist we use.
+summary: Most audits stop at email templates. A useful one follows a lead from first touch to revenue. Here is the checklist we use.
+tags: [crm, audit]
 ---
 
 Plenty of audits on offer look only at email: templates, flows, deliverability. Those matter, but they are one stage of a longer chain. Money usually leaks between stages, not inside one.
@@ -41,4 +42,4 @@ Here is what a CRM audit should cover if you want it to change a number.
 
 Not a 60-page deck. A short report on what is broken and what it costs, and a fix list ranked by effort and impact, so the first week of work goes where it matters most.
 
-That is how our [CRM audit](/audit) is built, at a fixed price agreed up front.
+That is how our [CRM audit](/audit) is built, at a fixed scope agreed up front.

@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Contact from '../../components/Contact.astro';
-import { copy } from '../../i18n/copy';
+import ContactPage from '../../components/ContactPage.astro';
+import { copy, href, routes } from '../../i18n/copy';
 const t = copy.fr;
+
 ---
-<Base lang="fr" title={t.contact.title}><Contact lang="fr" /></Base>
+<Base lang="fr" title={t.contact.title} description={t.contact.lede} crumbs={[{ name: t.contact.title, path: href("fr", "/contact") }]}><ContactPage lang="fr" /></Base>

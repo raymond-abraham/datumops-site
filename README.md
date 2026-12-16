@@ -1,6 +1,7 @@
-# Dash Studios website
+# DatumOps website
 
-Astro static site, English + French, hosted free on Cloudflare Pages at `dash-studios.pages.dev`.
+Astro static site, English (`/`) + French (`/fr/`), hosted on Cloudflare Pages at `datumops.fr`.
+Structure follows `../DatumOps Website Blueprint.md` (v1, 16 Dec 2026).
 
 ## Run it locally
 
@@ -10,44 +11,48 @@ npm run dev        # http://localhost:4321
 npm run build      # outputs to dist/
 ```
 
-## Values to fill in before launch
+## Where things live
 
-Everything lives in `src/config.ts`. Search for `TODO`.
+| What | Where |
+|---|---|
+| Launch values, feature flags | `src/config.ts` (search `TODO`) |
+| All visible text, EN + FR | `src/i18n/copy.ts` (placeholders marked `[[double brackets]]`) |
+| Colours, type, spacing tokens | `src/styles/global.css` → `:root` |
+| Homepage blocks (in order) | `src/components/home/` + `src/components/HomePage.astro` |
+| Shared UI | `src/components/ui/` |
+| Insights posts | `src/content/insights/{en,fr}/<slug>.md` (same slug in both) |
+| Case studies | `src/content/work/<slug>.{en,fr}.md` (copy `_template.en.md`) |
 
-| Setting | What it does | Where to get it |
-|---|---|---|
-| `CONTACT_EMAIL` | Shown site-wide, used on legal pages | The shared inbox |
-| `WEB3FORMS_ACCESS_KEY` | Turns on the contact form (until then: email button) | web3forms.com → enter the inbox → key arrives by email |
-| `CAL_LINK` | Shows the booking calendar on /contact | Cal.com, e.g. `dash-studios/audit-call` |
-| `GITHUB_OWNER` | Pulls repos tagged `dash-work` into /work | Your GitHub username or org |
-| `LINKEDIN_URL`, `SUBSTACK_URL` | Footer links | Once the pages exist |
-| `LEGAL.siren`, `LEGAL.address` | Required on the legal notice | After micro-entreprise registration |
+## Before launch
 
-Team bios are in `src/i18n/copy.ts` → `team` (Ashwini's role and bio still marked TODO).
+| Setting (`src/config.ts`) | Effect while empty |
+|---|---|
+| `CONTACT_EMAIL` | Set to `hello@datumops.fr`: confirm the inbox exists |
+| `WEB3FORMS_ACCESS_KEY` | Form replaced by an "Email us" button |
+| `CAL_LINK` | Booking calendar replaced by an "Email us" button |
+| `GITHUB_OWNER` | /work shows its empty state with the sample report |
+| `LINKEDIN_URL`, `SUBSTACK_URL`, `TEAM_LINKS` | Links hidden |
+| `CF_ANALYTICS_TOKEN` | No analytics script |
+| `LEGAL.siren`, `LEGAL.address` | Legal notice shows "to be completed" |
 
-## Editing content
+Copy still marked `[[…]]`: hero H1, method name, comparison heading, final block heading, Ashwini's role and bio. Team photos: set `photo` in `copy.ts` → `team.people` (square, same crop for both).
 
-- **All page text (EN + FR):** `src/i18n/copy.ts`
-- **Insights posts:** `src/content/insights/en/<slug>.md` and `src/content/insights/fr/<slug>.md`. Use the same slug in both so the language switch links them.
-- **Work case studies:** tag a GitHub repo with the topic `dash-work` and it appears on /work at the next build. To add the write-up and headline number, copy `src/content/work/_template.en.md` to `<repo-name>.en.md` (and `.fr.md`). A write-up with no repo also works, for confidential projects.
+Feature flags (`FLAGS`): `showClientLogos`, `showTestimonials` stay `false` until there are real logos and approved quotes.
 
-## Deploy to Cloudflare Pages (one-time, ~10 min)
+## Work collection
 
-1. Create a GitHub repo (e.g. `dash-studios-site`) and push this folder.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Project name `dash-studios` (this sets the `dash-studios.pages.dev` address; if it's taken, update `SITE_URL` in `src/config.ts` and `public/robots.txt`).
-4. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
-5. Environment variable `NODE_VERSION` = `22`. Optional: `GITHUB_TOKEN` (a read-only fine-grained token) to avoid GitHub API rate limits.
-6. Deploy. Every push to `main` redeploys.
+Tag a public GitHub repo with the topic `datumops-work` and it appears on /work at the next build. Add a write-up (`<repo-name>.en.md`) for sector, type, headline numbers and the case text. A write-up with no repo works for confidential projects. New tags only show after a rebuild: create a Deploy Hook in Cloudflare Pages, or push any commit.
 
-**New repos tagged `dash-work` only show after a rebuild.** Create a Deploy Hook in Pages settings and call it (or just push any commit) when you tag a new repo.
+## Analytics events
 
-## Launch checklist (Thu 10 Dec)
+Buttons and links carry `data-track` attributes. Clicks call `window.track(event, props)`, which pushes to `window.dataLayer` and to Cloudflare Zaraz (`zaraz.track`) if Zaraz is enabled. Events: `cta_click` (with `location`), `cal_booking_open`, `form_submit_success`, `lang_switch`, `work_card_click`. Cloudflare Web Analytics on its own counts page views only; enable Zaraz to record these custom events.
 
-- [ ] Fill in `src/config.ts` values above, push, check the live site in both languages
-- [ ] Send a test message through the contact form; confirm it lands in the inbox
-- [ ] Book a test slot on Cal.com
-- [ ] LinkedIn company page: logo (`public/favicon.svg` works as a start), tagline, website URL; both founders list Dash Studios as current role
-- [ ] Substack: publish the two Insights posts as the first issues, link back to the site
-- [ ] Directories (Clutch, Sortlist, DesignRush, GoodFirms): use the same name, URL, email, one-line pitch and audit price everywhere
-- [ ] Add LinkedIn + Substack URLs to `src/config.ts`, push
+## Deploy (Cloudflare Pages)
+
+1. Push this folder to a GitHub repo (e.g. `datumops-site`).
+2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
+3. Framework preset **Astro**, build command `npm run build`, output `dist`, env `NODE_VERSION=22` (optional `GITHUB_TOKEN`).
+4. Custom domains → add `datumops.fr` (and `www` redirect).
+5. Every push to `main` redeploys.
+
+Per the blueprint: do not promote the site publicly until the legal notice has DatumOps's registration details.

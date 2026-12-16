@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Audit from '../../components/Audit.astro';
-import { copy } from '../../i18n/copy';
+import AuditPage from '../../components/AuditPage.astro';
+import { copy, href, routes } from '../../i18n/copy';
 const t = copy.fr;
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.audit.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base lang="fr" title={t.audit.title}><Audit lang="fr" /></Base>
+<Base lang="fr" title={t.audit.title} description={t.audit.promise} schema={[faq]} crumbs={[{ name: t.audit.title, path: href("fr", "/audit") }]}><AuditPage lang="fr" /></Base>

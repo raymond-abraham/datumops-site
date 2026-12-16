@@ -1,0 +1,17 @@
+---
+interface Props { q: { quote: string; name: string; role: string; company: string; photo?: string } }
+const { q } = Astro.props;
+---
+<figure class="card qc">
+  <blockquote>“{q.quote}”</blockquote>
+  <figcaption>
+    {q.photo && <img src={q.photo} alt="" width="48" height="48" loading="lazy" />}
+    <span><strong>{q.name}</strong><br /><span class="muted">{q.role}, {q.company}</span></span>
+  </figcaption>
+</figure>
+<style>
+  .qc { margin: 0; display: flex; flex-direction: column; gap: var(--s-24); }
+  blockquote { margin: 0; font-family: var(--font-serif); font-size: var(--fs-22); line-height: 1.35; }
+  figcaption { display: flex; gap: var(--s-12); align-items: center; font-size: var(--fs-16); }
+  img { border-radius: 50%; }
+</style>

@@ -1,49 +1,55 @@
 // ─────────────────────────────────────────────────────────────
-// Dash Studios: every launch value that may change lives here.
+// DatumOps: every launch value that may change lives here.
 // Search for "TODO" to find what still needs a real value.
 // ─────────────────────────────────────────────────────────────
 
-/** Public URL once deployed on Cloudflare Pages (project name "dash-studios"). */
-export const SITE_URL = 'https://dash-studios.pages.dev';
+export const BRAND = 'DatumOps';
 
-/** TODO: replace with the shared inbox you create. */
-export const CONTACT_EMAIL = 'hello.dashstudios@gmail.com';
+/** Public URL (custom domain on Cloudflare Pages). */
+export const SITE_URL = 'https://datumops.fr';
 
-/**
- * TODO: free access key from https://web3forms.com (sent to CONTACT_EMAIL).
- * While empty, the contact form falls back to a mailto: link.
- */
+/** TODO: confirm this inbox exists before launch. */
+export const CONTACT_EMAIL = 'hello@datumops.fr';
+
+/** TODO: free key from https://web3forms.com. Empty → the form is replaced by an email button. */
 export const WEB3FORMS_ACCESS_KEY = '';
 
-/**
- * TODO: Cal.com booking path, e.g. 'dash-studios/audit-call'
- * (the part after https://cal.com/). While empty, the booking block is hidden.
- */
+/** TODO: Cal.com path for the 30-minute audit call, e.g. 'datumops/audit-call'. Empty → "Email us" button. */
 export const CAL_LINK = '';
 
-/**
- * TODO: GitHub user or org that owns the showcased repos.
- * Repos tagged with WORK_TOPIC are pulled into /work at build time.
- */
+/** TODO: GitHub user/org. Public repos tagged GITHUB_TOPIC are pulled into /work at build time. */
 export const GITHUB_OWNER = '';
-export const WORK_TOPIC = 'dash-work';
+export const GITHUB_TOPIC = 'datumops-work';
 
-/** Optional: LinkedIn company page and Substack, shown in the footer when set. */
-export const LINKEDIN_URL = '';
-export const SUBSTACK_URL = '';
+export const LINKEDIN_URL = ''; // TODO: company page
+export const SUBSTACK_URL = ''; // TODO
 
-/** Audit price shown on the site. */
-export const AUDIT_PRICE_EUR = 1500;
+/** Founder LinkedIn profiles (empty → link hidden). */
+export const TEAM_LINKS = {
+  raymond: '', // TODO
+  ashwini: '', // TODO
+};
 
-/**
- * Legal publisher details (mentions légales). TODO: complete once registered.
- * French law requires the publisher's identity and, for a business, its SIREN.
- */
+/** Cloudflare Web Analytics beacon token (cookieless). Empty → no analytics script. */
+export const CF_ANALYTICS_TOKEN = ''; // TODO
+
+/** Legal publisher details (mentions légales). TODO: complete once DatumOps is registered. */
 export const LEGAL = {
   publisher: 'Raymond Abraham',
-  status: 'Business registration in progress (micro-entreprise)',
-  siren: '', // TODO: add once registered
-  address: '', // TODO: postal address required for a commercial site
+  siren: '', // TODO
+  address: '', // TODO
   director: 'Raymond Abraham',
   host: 'Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA (cloudflare.com)',
 };
+
+/** Feature flags (blueprint §7.4). 'auto' flags are resolved in code. */
+export const FLAGS = {
+  showClientLogos: false, // real client logos only
+  showTestimonials: false, // real, approved quotes only
+  showWorkPreview: 'auto' as boolean | 'auto', // true when ≥1 work item
+  showSampleReport: true,
+  showSubstackLink: 'auto' as boolean | 'auto', // true when SUBSTACK_URL is set
+  showReplyPromise: false, // "Usually replies within one working day" (only if true)
+};
+
+export const showSubstack = FLAGS.showSubstackLink === 'auto' ? !!SUBSTACK_URL : FLAGS.showSubstackLink;

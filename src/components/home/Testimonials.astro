@@ -1,0 +1,16 @@
+---
+import QuoteCard from '../ui/QuoteCard.astro';
+import { copy, type Lang } from '../../i18n/copy';
+import { FLAGS } from '../../config';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang].testimonials;
+const show = FLAGS.showTestimonials && t.items.length > 0;
+---
+{show && (
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><h2>{t.title}</h2></div>
+      <div class="grid g3">{t.items.map((q) => <QuoteCard q={q} />)}</div>
+    </div>
+  </section>
+)}

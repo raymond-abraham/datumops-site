@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import InsightsIndex from '../../components/InsightsIndex.astro';
-import { copy } from '../../i18n/copy';
+import { copy, href } from '../../i18n/copy';
+const t = copy.en;
 ---
-<Base lang="en" title={copy.en.insights.title}><InsightsIndex lang="en" /></Base>
+<Base lang="en" title={t.insights.title} description={t.insights.lede} crumbs={[{ name: t.insights.title, path: href('en', '/insights') }]}><InsightsIndex lang="en" /></Base>

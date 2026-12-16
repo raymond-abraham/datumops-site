@@ -1,0 +1,58 @@
+---
+import { copy, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const d = copy[Astro.props.lang].hero.diagram;
+const ys = [40, 110, 180, 250];
+---
+<figure class="sysd">
+  <svg viewBox="0 0 540 340" role="img" aria-label={d.label}>
+    <defs>
+      <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
+      </marker>
+      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" class="dot" /></pattern>
+    </defs>
+    <rect x="0" y="0" width="540" height="340" rx="8" fill="url(#dots)" />
+    {d.sources.map((s, i) => (
+      <g>
+        <rect x="16" y={ys[i]} width="118" height="44" rx="22" class="pill" />
+        <text x="75" y={ys[i] + 27} text-anchor="middle" class="t">{s}</text>
+        <path d={`M134 ${ys[i] + 22} C 160 ${ys[i] + 22}, 160 ${170}, 184 ${170}`} class="link" marker-end="url(#arw)" />
+      </g>
+    ))}
+    <rect x="190" y="98" width="128" height="144" rx="8" class="core" />
+    <text x="254" y="168" text-anchor="middle" class="t big inv">{d.crm}</text>
+    <rect x="206" y="186" width="96" height="6" rx="3" class="bar" />
+    <rect x="206" y="198" width="64" height="6" rx="3" class="bar" />
+    <rect x="206" y="210" width="80" height="6" rx="3" class="bar" />
+
+    <path d="M318 130 L 366 130" class="link" marker-end="url(#arw)" />
+    <rect x="372" y="104" width="152" height="52" rx="8" class="box accent" />
+    <text x="448" y="135" text-anchor="middle" class="t inv">{d.journeys}</text>
+
+    <path d="M448 156 L 448 196" class="link" marker-end="url(#arw)" />
+    <rect x="372" y="202" width="152" height="52" rx="8" class="box" />
+    <text x="448" y="233" text-anchor="middle" class="t">{d.revenue}</text>
+
+    <path d="M318 214 C 340 214, 340 290, 366 290" class="link" marker-end="url(#arw)" />
+    <rect x="372" y="264" width="152" height="52" rx="8" class="box" />
+    <text x="448" y="295" text-anchor="middle" class="t">{d.reporting}</text>
+    <circle cx="510" cy="278" r="5" class="spark" />
+  </svg>
+</figure>
+<style>
+  .sysd { margin: 0; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--s-16); box-shadow: var(--shadow); }
+  svg { width: 100%; height: auto; font-family: var(--font-sans); }
+  .dot { fill: var(--color-border); }
+  .pill { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1.5; }
+  .core { fill: var(--color-text); }
+  .bar { fill: #3a3b42; }
+  .box { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
+  .box.accent { fill: var(--color-primary); stroke: var(--color-primary); }
+  .t { font-size: 14px; font-weight: 600; fill: var(--color-text); }
+  .t.big { font-size: 22px; font-weight: 700; }
+  .t.inv { fill: #fff; }
+  .link { fill: none; stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .arrowhead { fill: var(--color-muted); }
+  .spark { fill: var(--color-accent); }
+</style>

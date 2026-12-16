@@ -1,42 +1,62 @@
 ---
-import { copy, href, legalSlug, type Lang } from '../i18n/copy';
-import { CONTACT_EMAIL, LINKEDIN_URL, SUBSTACK_URL } from '../config';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import LangSwitch from './LangSwitch.astro';
+import { copy, href, routes, type Lang } from '../i18n/copy';
+import { CONTACT_EMAIL, LINKEDIN_URL, SUBSTACK_URL, BRAND, showSubstack } from '../config';
+interface Props { lang: Lang; altHref: string }
+const { lang, altHref } = Astro.props;
 const t = copy[lang];
+const s = t.offer.steps;
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap cols">
-    <div>
-      <p class="brand">Dash<span class="serif"> Studios</span></p>
+    <div class="brand-col">
+      <p class="brand">Datum<span class="serif">Ops</span></p>
       <p class="muted">{t.footer.tagline}</p>
-      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <a class="btn primary small" href={href(lang, '/contact#book')} data-track="cta_click" data-location="footer">{t.cta.primary}</a>
     </div>
-    <nav aria-label="Footer">
-      <a href={href(lang, '/audit')}>{t.nav.audit}</a>
+    <nav aria-label={t.footer.offer}>
+      <p class="h">{t.footer.offer}</p>
+      <a href={href(lang, '/audit')}>{s[0].name}</a>
+      <a href={href(lang, '/#services')}>{s[1].name}</a>
+      <a href={href(lang, '/#services')}>{s[2].name}</a>
+      <a href={href(lang, '/#services')}>{s[3].name}</a>
+    </nav>
+    <nav aria-label={t.footer.resources}>
+      <p class="h">{t.footer.resources}</p>
       <a href={href(lang, '/work')}>{t.nav.work}</a>
       <a href={href(lang, '/insights')}>{t.nav.insights}</a>
-      <a href={href(lang, '/contact')}>{t.nav.contact}</a>
+      {showSubstack && <a href={SUBSTACK_URL} rel="noopener">Substack ↗</a>}
+      {LINKEDIN_URL && <a href={LINKEDIN_URL} rel="noopener">LinkedIn ↗</a>}
     </nav>
-    <nav aria-label="Social and legal">
-      {LINKEDIN_URL && <a href={LINKEDIN_URL} rel="me noopener">LinkedIn</a>}
-      {SUBSTACK_URL && <a href={SUBSTACK_URL} rel="me noopener">Substack</a>}
-      <a href={href(lang, legalSlug[lang].legal)}>{t.footer.legal}</a>
-      <a href={href(lang, legalSlug[lang].privacy)}>{t.footer.privacy}</a>
-    </nav>
+    <div>
+      <p class="h">{t.footer.contact}</p>
+      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <p class="muted small">{t.footer.based}</p>
+    </div>
   </div>
-  <div class="wrap base muted">© {year} Dash Studios. {t.footer.rights}</div>
+  <div class="wrap base">
+    <span>© {year} {BRAND}</span>
+    <a href={href(lang, routes[lang].legal)}>{t.footer.legal}</a>
+    <a href={href(lang, routes[lang].privacy)}>{t.footer.privacy}</a>
+    <LangSwitch lang={lang} altHref={altHref} where="footer" />
+  </div>
 </footer>
 <style>
-  .site-footer { background: var(--ink); color: var(--paper); padding: 4rem 0 2rem; }
-  .site-footer .muted { color: #a9a69e; }
-  .cols { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
-  .brand { font-weight: 700; font-size: 1.5rem; margin-bottom: .3rem; }
-  .brand .serif { font-weight: 400; }
-  nav { display: grid; gap: .55rem; align-content: start; }
+  .site-footer { background: var(--color-inverse-bg); color: var(--color-inverse-text); padding: var(--s-64) 0 var(--s-32); font-size: var(--fs-16); }
+  .site-footer .muted { color: var(--color-inverse-muted); }
+  .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: var(--s-32); }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+  .brand { font-weight: 700; font-size: var(--fs-28); margin-bottom: var(--s-8); letter-spacing: -0.02em; }
+  .brand-col .muted { max-width: 22rem; }
+  .h { font-size: var(--fs-14); font-weight: 700; color: var(--color-inverse-muted); margin-bottom: var(--s-12); }
+  nav { display: grid; gap: var(--s-8); align-content: start; }
   a { text-decoration: none; }
   a:hover { color: #9fb0ff; }
-  .base { border-top: 1px solid #33343a; margin-top: 3rem; padding-top: 1.5rem; font-size: .88rem; }
-  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+  .small { font-size: var(--fs-14); margin-top: var(--s-12); }
+  .btn.small { min-height: 44px; padding: .55rem 1.1rem; font-size: .95rem; }
+  .btn.primary:hover { background: var(--color-inverse-text); color: var(--color-inverse-bg); }
+  .base { border-top: 1px solid #33343a; margin-top: var(--s-48); padding-top: var(--s-24); display: flex; flex-wrap: wrap; gap: var(--s-24); align-items: center; font-size: var(--fs-14); color: var(--color-inverse-muted); }
+  .base :global(.lang) { margin-left: auto; }
 </style>

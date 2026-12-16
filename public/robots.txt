@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://dash-studios.pages.dev/sitemap-index.xml
+Sitemap: https://datumops.fr/sitemap-index.xml

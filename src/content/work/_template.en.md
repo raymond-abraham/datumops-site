@@ -1,20 +1,30 @@
 ---
-# Copy this file to <repo-name>.en.md (and <repo-name>.fr.md) to add a case study.
-# The file name must match the GitHub repo name tagged "dash-work".
-# A write-up with no matching repo still shows (use it for confidential work).
-draft: true            # remove this line to publish
+# Copy to <slug>.en.md (and <slug>.fr.md). If a public repo is tagged "datumops-work",
+# use the repo name as <slug> so the two merge. Files starting with "_" are ignored.
+draft: true                 # remove to publish
 title: Lead-to-won pipeline rebuild
-summary: One sentence on the problem and the result.
-metric: "−38% lead leakage"   # lead with one number
-topics: [salesforce, eloqua]
+sector: B2B software        # shown as a tag and used by the /work filters
+type: build                 # audit | build | run
+headline_metric: "[[number]]"   # real numbers only; leave out if you have none
+headline_label: "[[what the number measures]]"
+# metrics:                  # optional: up to 3 headline numbers instead of the two lines above
+#   - { value: "[[n]]", label: "[[label]]" }
+summary: One line on what was built.
+stack: [Salesforce, Eloqua, Tableau]
+repo: ""                    # optional public repo URL
+confidential: true          # true → client name replaced by sector + size, repo link hidden
 date: 2026-12-01
+order: 1
 ---
 
-## The problem
+## Context
+Sector, company size, what they sell.
+
+## Problem
 What was broken and what it cost.
 
-## What we built
-The approach, in plain words. No client names or confidential figures.
+## What we did
+The approach, in plain words.
 
-## The result
+## Result
 The number that moved, and how it was measured.

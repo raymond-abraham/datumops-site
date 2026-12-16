@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy, href } from '../i18n/copy';
+const en = copy.en; const fr = copy.fr;
+---
+<Base lang="en" title={`${en.notFound.title} / ${fr.notFound.title}`} noindex alt="/fr/">
+  <section class="page-hero"><div class="wrap nf">
+    <div lang="en">
+      <p class="eyebrow">404</p>
+      <h1>{en.notFound.title}</h1>
+      <p class="lede">{en.notFound.p}</p>
+      <ul class="links"><li><a href={href('en', '/')}>{en.notFound.home}</a></li><li><a href={href('en', '/audit')}>{en.audit.title}</a></li><li><a href={href('en', '/insights')}>{en.insights.title}</a></li></ul>
+    </div>
+    <div lang="fr">
+      <p class="eyebrow">404</p>
+      <h2>{fr.notFound.title}</h2>
+      <p class="lede">{fr.notFound.p}</p>
+      <ul class="links"><li><a href={href('fr', '/')}>{fr.notFound.home}</a></li><li><a href={href('fr', '/audit')}>{fr.audit.title}</a></li><li><a href={href('fr', '/insights')}>{fr.insights.title}</a></li></ul>
+    </div>
+  </div></section>
+</Base>
+<style>
+  .nf { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-64); }
+  @media (max-width: 760px) { .nf { grid-template-columns: 1fr; } }
+  h2 { font-size: clamp(var(--fs-36), 5.5vw, var(--fs-64)); }
+  .links { list-style: none; padding: 0; display: flex; gap: var(--s-24); flex-wrap: wrap; font-weight: 600; }
+</style>

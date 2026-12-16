@@ -1,0 +1,160 @@
+---
+import { copy, href, routes, type Lang } from '../../i18n/copy';
+import { WEB3FORMS_ACCESS_KEY, CONTACT_EMAIL, SITE_URL, BRAND } from '../../config';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const f = copy[lang].form;
+const thanks = href(lang, routes[lang].thanks);
+const thanksAbs = new URL(thanks, SITE_URL).href;
+const fid = (n: string) => `${id}-${n}`;
+---
+{WEB3FORMS_ACCESS_KEY ? (
+  <form class="cf" action="https://api.web3forms.com/submit" method="POST" data-thanks={thanks}
+    data-err={JSON.stringify(f.err)} data-sending={f.sending} data-location={id}>
+    <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+    <input type="hidden" name="subject" value={`New ${BRAND} enquiry (${lang.toUpperCase()})`} />
+    <input type="hidden" name="from_name" value={`${BRAND} website`} />
+    <input type="hidden" name="lang" value={lang} />
+    <input type="hidden" name="redirect" value={thanksAbs} />
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="row2">
+      <div class="field">
+        <label for={fid('name')}>{f.name}</label>
+        <input id={fid('name')} name="name" required autocomplete="name" aria-describedby={fid('name-e')} />
+        <p class="err" id={fid('name-e')}></p>
+      </div>
+      <div class="field">
+        <label for={fid('email')}>{f.email}</label>
+        <input id={fid('email')} name="email" type="email" required autocomplete="email" aria-describedby={fid('email-e')} />
+        <p class="err" id={fid('email-e')}></p>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for={fid('website')}>{f.website}</label>
+        <input id={fid('website')} name="website" type="text" inputmode="url" required autocomplete="url" placeholder="example.com" data-kind="url" aria-describedby={fid('website-e')} />
+        <p class="err" id={fid('website-e')}></p>
+      </div>
+      <div class="field">
+        <label for={fid('stage')}>{f.stage}</label>
+        <select id={fid('stage')} name="stage" required aria-describedby={fid('stage-e')}>
+          <option value="">{f.stagePick}</option>
+          {f.stages.map((s) => <option>{s}</option>)}
+        </select>
+        <p class="err" id={fid('stage-e')}></p>
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend>{f.tools} <span class="muted">{f.optional}</span></legend>
+      <div class="chipset">
+        {f.toolsList.map((tool) => (
+          <label class="pick"><input type="checkbox" name="tools" value={tool} /><span>{tool}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for={fid('msg')}>{f.message} <span class="muted">{f.optional}</span></label>
+      <textarea id={fid('msg')} name="message" rows="4" maxlength="500" aria-describedby={fid('msg-c')}></textarea>
+      <p class="hint muted" id={fid('msg-c')} data-left={f.left}>{f.messageHint}</p>
+    </div>
+    <div class="field">
+      <label class="consent">
+        <input type="checkbox" name="consent" value="yes" required aria-describedby={fid('consent-e')} />
+        <span>{f.consentA} <a href={href(lang, routes[lang].privacy)}>{f.consentLink}</a>.</span>
+      </label>
+      <p class="err" id={fid('consent-e')}></p>
+    </div>
+    <button class="btn primary" type="submit">{copy[lang].cta.send}</button>
+    <p class="status err" role="alert"></p>
+  </form>
+) : (
+  <div class="card nokey">
+    <p>{f.noKey}</p>
+    <a class="btn secondary" href={`mailto:${CONTACT_EMAIL}`} data-track="cta_click" data-location={`${id}-email`}>{copy[lang].cta.emailUs}</a>
+    <p class="muted small">{CONTACT_EMAIL}</p>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.cf').forEach((form) => {
+    form.noValidate = true;
+    const errs = JSON.parse(form.dataset.err || '{}');
+    const ta = form.querySelector('textarea')!;
+    const hint = form.querySelector<HTMLElement>('.hint')!;
+    ta.addEventListener('input', () => { hint.textContent = `${500 - ta.value.length} ${hint.dataset.left}`; });
+
+    const setErr = (el: HTMLInputElement | HTMLSelectElement, msg: string) => {
+      const box = document.getElementById(el.getAttribute('aria-describedby')!.split(' ')[0]);
+      if (box) box.textContent = msg;
+      el.toggleAttribute('aria-invalid', !!msg);
+    };
+    const check = (el: HTMLInputElement | HTMLSelectElement): boolean => {
+      const v = el.value.trim();
+      let msg = '';
+      if (el instanceof HTMLInputElement && el.type === 'checkbox') msg = el.required && !el.checked ? errs.consent : '';
+      else if (el.required && !v) msg = errs.required;
+      else if (el instanceof HTMLInputElement && el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = errs.email;
+      else if (el.dataset.kind === 'url' && v && !/^(https?:\/\/)?[^\s.\/]+(\.[^\s.\/]+)+(\/\S*)?$/i.test(v)) msg = errs.url;
+      setErr(el, msg);
+      return !msg;
+    };
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required]')];
+    fields.forEach((el) => el.addEventListener('blur', () => el.hasAttribute('aria-invalid') && check(el)));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const status = form.querySelector<HTMLElement>('.status')!;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const label = btn.textContent;
+      btn.disabled = true; btn.textContent = form.dataset.sending ?? '…'; status.textContent = '';
+      const data = new FormData(form);
+      const tools = data.getAll('tools').join(', ');
+      data.delete('tools'); if (tools) data.set('tools', tools);
+      const site = String(data.get('website') || '');
+      if (site && !/^https?:\/\//i.test(site)) data.set('website', `https://${site}`);
+      data.delete('redirect');
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+        (window as any).track?.('form_submit_success', { location: form.dataset.location ?? '' });
+        location.href = form.dataset.thanks!;
+      } catch {
+        status.textContent = errs.network;
+        btn.disabled = false; btn.textContent = label;
+      }
+    });
+  });
+</script>
+
+<style>
+  .cf { display: grid; gap: var(--s-16); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-16); }
+  @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } }
+  .field { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  label, legend { font-weight: 600; font-size: var(--fs-16); padding: 0; }
+  legend { margin-bottom: 6px; }
+  .muted { font-weight: 400; }
+  input:not([type=checkbox]), select, textarea { font: inherit; font-size: 16px; min-height: 48px; padding: .7rem .9rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; color: var(--color-text); width: 100%; }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-primary); outline-offset: 0; border-color: var(--color-primary); }
+  [aria-invalid] { border-color: var(--color-error) !important; }
+  .err { color: var(--color-error); font-size: var(--fs-14); font-weight: 600; margin: 0; min-height: 0; }
+  .err:empty { display: none; }
+  .hint { font-size: var(--fs-14); margin: 0; }
+  .hp { position: absolute; left: -9999px; }
+  .chipset { display: flex; flex-wrap: wrap; gap: var(--s-8); }
+  .pick { position: relative; font-weight: 500; }
+  .pick input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .pick span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; }
+  .pick input:checked + span { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .pick input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: var(--s-12); align-items: start; font-weight: 400; font-size: var(--fs-16); }
+  .consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--color-primary); }
+  .cf .btn { justify-self: start; }
+  .nokey { display: grid; gap: var(--s-16); justify-items: start; }
+  .small { font-size: var(--fs-14); margin: 0; }
+</style>

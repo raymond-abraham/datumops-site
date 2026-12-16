@@ -1,28 +1,50 @@
 ---
+import PostCard from './ui/PostCard.astro';
 import { copy, href, type Lang } from '../i18n/copy';
-import { formatDate, type Post } from '../lib/insights';
+import { formatDate, getPosts, type Post } from '../lib/insights';
 interface Props { lang: Lang; post: Post }
 const { lang, post } = Astro.props;
-const t = copy[lang].insights;
+const t = copy[lang];
+const i = t.insights;
 const Content = post.Content;
+const author = t.team.people[0];
+const others = getPosts(lang).filter((p) => p.slug !== post.slug);
+const related = [...others.filter((p) => p.tags.some((x) => post.tags.includes(x))), ...others].filter((p, n, a) => a.indexOf(p) === n).slice(0, 2);
 ---
 <article>
-  <section class="page-hero"><div class="wrap"><div class="prose">
-    <p class="eyebrow"><a href={href(lang, '/insights')}>{t.title}</a></p>
+  <header class="page-hero"><div class="wrap"><div class="prose">
+    <p class="eyebrow"><a href={href(lang, '/insights')}>{i.title}</a></p>
     <h1 class="title">{post.title}</h1>
-    <p class="muted"><time datetime={post.date}>{formatDate(post.date, lang)}</time> · Dash Studios</p>
-  </div></div></section>
-  <section class="section"><div class="wrap">
-    <div class="prose"><Content /></div>
-    <div class="card cta">
-      <p><strong>{copy[lang].final.title}</strong></p>
-      <a class="btn primary" href={href(lang, '/audit')}>{copy[lang].hero.primary} →</a>
+    <p class="muted"><time datetime={post.date}>{formatDate(post.date, lang)}</time> · {post.readTime} {i.minRead}</p>
+  </div></div></header>
+  <div class="wrap">
+    <div class="prose body"><Content /></div>
+    <aside class="card ctabox">
+      <p><strong>{i.ctaBox}</strong></p>
+      <a class="btn primary" href={href(lang, '/contact#book')} data-track="cta_click" data-location="post">{t.cta.primary}</a>
+    </aside>
+    <div class="author">
+      <div class="av" aria-hidden="true">{author.name.split(' ').map((w) => w[0]).join('')}</div>
+      <div><p class="muted small">{i.by}</p><p class="nm">{author.name}</p><p class="muted small">{author.role}</p></div>
     </div>
-    <p style="margin-top:2rem"><a href={href(lang, '/insights')}>← {t.back}</a></p>
-  </div></section>
+  </div>
 </article>
+{related.length > 0 && (
+  <section class="section surface"><div class="wrap">
+    <h2>{i.related}</h2>
+    <div class="grid g2">{related.map((p) => <PostCard lang={lang} post={p} />)}</div>
+  </div></section>
+)}
 <style>
-  .title { font-size: clamp(2.1rem, 4.5vw, 3.4rem); }
   .eyebrow a { text-decoration: none; }
-  .cta { max-width: 42rem; margin-top: 3rem; }
+  .title { font-size: clamp(var(--fs-36), 4.5vw, var(--fs-48)); }
+  .page-hero { padding-bottom: var(--s-32); }
+  .body { padding-bottom: var(--s-32); }
+  .ctabox { max-width: var(--measure); display: flex; flex-wrap: wrap; gap: var(--s-16); align-items: center; justify-content: space-between; }
+  .ctabox p { margin: 0; }
+  .author { max-width: var(--measure); display: flex; gap: var(--s-16); align-items: center; padding-block: var(--s-48) var(--s-96); }
+  .av { width: 56px; height: 56px; border-radius: var(--radius); background: var(--color-text); color: var(--color-bg); display: grid; place-items: center; font-family: var(--font-serif); font-style: italic; font-size: var(--fs-22); flex: none; }
+  .author p { margin: 0; }
+  .nm { font-weight: 600; }
+  .small { font-size: var(--fs-14); }
 </style>

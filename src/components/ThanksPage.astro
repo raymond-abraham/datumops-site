@@ -1,0 +1,20 @@
+---
+import PageHero from './PageHero.astro';
+import { copy, href, type Lang } from '../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const th = t.thanks;
+---
+<PageHero title={th.title} lede={th.lede}>
+  <ol class="next">{th.next.map((n) => <li>{n}</li>)}</ol>
+  <p class="muted small">{th.book}</p>
+  <div class="actions">
+    <a class="btn primary" href={href(lang, '/contact#book')} data-track="cta_click" data-location="thanks">{t.cta.primary}</a>
+    <a class="textlink" href={href(lang, '/insights')}>{th.back} →</a>
+  </div>
+</PageHero>
+<style>
+  .next { font-size: var(--fs-18); display: grid; gap: var(--s-8); margin: var(--s-24) 0 var(--s-32); padding-left: 1.3rem; max-width: var(--measure); }
+  .small { margin-bottom: var(--s-16); font-size: var(--fs-16); }
+</style>

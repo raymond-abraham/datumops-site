@@ -1,0 +1,29 @@
+---
+import CalEmbed from './ui/CalEmbed.astro';
+import ContactForm from './ui/ContactForm.astro';
+import { copy, type Lang } from '../i18n/copy';
+interface Props { lang: Lang; where: string; heading?: 'h1' | 'h2'; showIntro?: boolean; tone?: 'surface' | 'plain' }
+const { lang, where, heading = 'h2', showIntro = true, tone = 'surface' } = Astro.props;
+const t = copy[lang].book;
+const H = heading;
+---
+<section class={`section ${tone === 'surface' ? 'surface' : ''}`} id="book">
+  <div class="wrap">
+    {showIntro && <div class="head"><H>{t.title}</H><p class="lede">{t.lede}</p></div>}
+    <div class="bw">
+      <div data-cal-title={t.bookTitle}>
+        <h3>{t.bookTitle}</h3>
+        <CalEmbed lang={lang} where={where} />
+      </div>
+      <div>
+        <h3>{t.writeTitle}</h3>
+        <ContactForm lang={lang} id={`form-${where}`} />
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .bw { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-48); align-items: start; }
+  @media (max-width: 900px) { .bw { grid-template-columns: 1fr; } }
+  h3 { margin-bottom: var(--s-16); }
+</style>

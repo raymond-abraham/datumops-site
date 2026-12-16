@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import WorkIndex from '../../../components/WorkIndex.astro';
-import { copy } from '../../../i18n/copy';
+import { copy, href } from '../../../i18n/copy';
+const t = copy.fr;
 ---
-<Base lang="fr" title={copy.fr.work.title}><WorkIndex lang="fr" /></Base>
+<Base lang="fr" title={t.work.title} description={t.work.lede} crumbs={[{ name: t.work.title, path: href('fr', '/work') }]}><WorkIndex lang="fr" /></Base>

@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Home from '../components/Home.astro';
+import HomePage from '../components/HomePage.astro';
+import { copy, href, routes } from '../i18n/copy';
+const t = copy.en;
+const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<Base lang="en"><Home lang="en" /></Base>
+<Base lang="en" schema={[faq]}><HomePage lang="en" /></Base>

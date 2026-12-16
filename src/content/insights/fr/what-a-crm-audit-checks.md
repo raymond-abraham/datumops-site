@@ -1,7 +1,8 @@
 ---
 title: Ce qu’un audit CRM devrait vraiment vérifier
 date: 2026-12-07
-description: La plupart des audits s’arrêtent aux templates email. Un audit utile suit un lead du premier contact au chiffre d’affaires. Voici notre grille.
+summary: La plupart des audits s’arrêtent aux templates email. Un audit utile suit un lead du premier contact au chiffre d’affaires. Voici notre grille.
+tags: [crm, audit]
 ---
 
 Beaucoup d’audits proposés ne regardent que l’emailing : templates, scénarios, délivrabilité. C’est important, mais ce n’est qu’une étape d’une chaîne plus longue. L’argent se perd en général entre les étapes, pas à l’intérieur.
@@ -41,4 +42,4 @@ Voici ce qu’un audit CRM devrait couvrir pour faire bouger un chiffre.
 
 Pas un deck de 60 pages. Un rapport court sur ce qui ne marche pas et ce que ça coûte, et une liste de corrections classée par effort et impact, pour que la première semaine de travail aille là où c’est utile.
 
-C’est ainsi qu’est construit notre [audit CRM](/fr/audit), à prix fixe convenu à l’avance.
+C’est ainsi qu’est construit notre [audit CRM](/fr/audit), à périmètre fixe convenu à l’avance.
