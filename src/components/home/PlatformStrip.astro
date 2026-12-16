@@ -30,7 +30,7 @@ const t = copy[Astro.props.lang].platforms;
   li { display: flex; align-items: center; gap: 10px; height: 56px; padding-inline: clamp(24px, 3.5vw, 48px); }
   img { width: auto; filter: grayscale(1) contrast(1.1); opacity: .62; transition: filter .25s, opacity .25s; }
   li:hover img { filter: none; opacity: 1; }
-  .word { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #6d6f77; white-space: nowrap; }
+  .word { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--color-stone); opacity: .8; white-space: nowrap; }
   @keyframes slide { to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) {
     .marquee { -webkit-mask-image: none; mask-image: none; }

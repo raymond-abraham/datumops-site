@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap cols">
     <div class="brand-col">
-      <p class="brand">Datum<span class="serif">Ops</span></p>
+      <p class="brand">Datum<span class="ops">Ops</span><span class="dot" aria-hidden="true"></span></p>
       <p class="muted">{t.footer.tagline}</p>
       <a class="btn primary small" href={href(lang, '/contact#book')} data-track="cta_click" data-location="footer">{t.cta.primary}</a>
     </div>
@@ -48,15 +48,17 @@ const year = new Date().getFullYear();
   .cols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: var(--s-32); }
   @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
-  .brand { font-weight: 700; font-size: var(--fs-28); margin-bottom: var(--s-8); letter-spacing: -0.02em; }
+  .brand { font-family: var(--font-display); font-size: 34px; line-height: 1; margin-bottom: var(--s-12); display: inline-flex; align-items: baseline; gap: 0; }
+  .brand .ops { color: var(--color-verdigris); }
+  .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-verdigris); align-self: center; margin: 10px 0 0 5px; }
   .brand-col .muted { max-width: 22rem; }
   .h { font-size: var(--fs-14); font-weight: 700; color: var(--color-inverse-muted); margin-bottom: var(--s-12); }
   nav { display: grid; gap: var(--s-8); align-content: start; }
   a { text-decoration: none; }
-  a:hover { color: #9fb0ff; }
+  a:hover { color: var(--color-verdigris); }
   .small { font-size: var(--fs-14); margin-top: var(--s-12); }
   .btn.small { min-height: 44px; padding: .55rem 1.1rem; font-size: .95rem; }
-  .btn.primary:hover { background: var(--color-inverse-text); color: var(--color-inverse-bg); }
-  .base { border-top: 1px solid #33343a; margin-top: var(--s-48); padding-top: var(--s-24); display: flex; flex-wrap: wrap; gap: var(--s-24); align-items: center; font-size: var(--fs-14); color: var(--color-inverse-muted); }
+  .btn.primary:hover { background: var(--color-primary-hover); color: var(--color-primary-contrast); }
+  .base { border-top: 1px solid var(--color-inverse-line); margin-top: var(--s-48); padding-top: var(--s-24); display: flex; flex-wrap: wrap; gap: var(--s-24); align-items: center; font-size: var(--fs-14); color: var(--color-inverse-muted); }
   .base :global(.lang) { margin-left: auto; }
 </style>

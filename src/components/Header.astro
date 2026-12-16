@@ -16,7 +16,7 @@ const isCurrent = (p: string) => !p.includes('#') && here.startsWith(href(lang, 
 <header class="site-header" id="site-header">
   <div class="wrap bar">
     <a class="logo" href={href(lang, '/')} aria-label="DatumOps">
-      <span class="mark" aria-hidden="true"></span><span class="word">Datum<span class="serif">Ops</span></span>
+      <span class="word">Datum<span class="ops">Ops</span></span><span class="dot" aria-hidden="true"></span>
     </a>
     <div class="panel" id="nav-panel">
       <nav aria-label="Main" class="links">
@@ -50,10 +50,10 @@ const isCurrent = (p: string) => !p.includes('#') && here.startsWith(href(lang, 
   .site-header { position: sticky; top: 0; z-index: 30; height: var(--header-h); background: transparent; border-bottom: 1px solid transparent; transition: background .2s, border-color .2s; }
   .site-header.scrolled, .site-header.open { background: color-mix(in srgb, var(--color-bg) 94%, transparent); backdrop-filter: blur(10px); border-color: var(--color-border); }
   .bar { height: 100%; display: flex; align-items: center; gap: var(--s-32); }
-  .logo { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.3rem; text-decoration: none; letter-spacing: -0.02em; flex: none; }
-  .logo .serif { font-weight: 400; font-size: 1.4rem; }
-  .mark { width: 1.3rem; height: .5rem; background: var(--color-primary); border-radius: 99px; position: relative; margin-right: .55rem; }
-  .mark::after { content: ''; position: absolute; right: -.62rem; top: 0; width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-accent); }
+  .logo { display: inline-flex; align-items: baseline; gap: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; text-decoration: none; color: var(--color-ink); flex: none; }
+  .logo:hover { color: var(--color-ink); }
+  .ops { color: var(--color-oxblood); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-verdigris); align-self: center; margin: 8px 0 0 4px; }
   .panel { display: flex; align-items: center; gap: var(--s-32); margin-left: auto; }
   .links { display: flex; gap: var(--s-24); }
   .links a { text-decoration: none; font-weight: 500; font-size: var(--fs-16); padding: .5rem 0; }
@@ -61,7 +61,7 @@ const isCurrent = (p: string) => !p.includes('#') && here.startsWith(href(lang, 
   .right { display: flex; align-items: center; gap: var(--s-8); }
   .cta { min-height: 42px; padding: .55rem 1.1rem; font-size: .95rem; }
   .scrolled .cta { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-contrast); }
-  .scrolled .cta:hover { background: var(--color-text); border-color: var(--color-text); }
+  .scrolled .cta:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: var(--color-primary-contrast); }
   .burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; place-items: center; color: inherit; }
   .bars { display: grid; gap: 6px; }
   .bars i { display: block; width: 22px; height: 2px; background: currentColor; transition: transform .2s; }
@@ -75,5 +75,5 @@ const isCurrent = (p: string) => !p.includes('#') && here.startsWith(href(lang, 
     .links { flex-direction: column; gap: 0; width: 100%; }
     .links a { font-size: var(--fs-22); padding: .6rem 0; }
   }
-  @media (max-width: 420px) { .cta { padding: .5rem .8rem; font-size: .85rem; } .logo { font-size: 1.1rem; } }
+  @media (max-width: 420px) { .cta { padding: .5rem .8rem; font-size: .85rem; } .logo { font-size: 24px; } }
 </style>

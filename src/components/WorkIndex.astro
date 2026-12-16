@@ -74,6 +74,7 @@ const types = [...new Set(items.map((i) => i.type).filter(Boolean))] as string[]
   .fg { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }
   .fl { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); min-width: 4.5rem; }
   .f { cursor: pointer; min-height: 40px; font: inherit; font-size: var(--fs-14); font-weight: 600; }
-  .f[aria-pressed='true'] { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .f { border: 1px solid transparent; }
+  .f[aria-pressed='true'] { background: var(--color-verdigris-deep); color: var(--color-paper); }
   .it[hidden] { display: none; }
 </style>

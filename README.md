@@ -1,7 +1,7 @@
 # DatumOps website
 
 Astro static site, English (`/`) + French (`/fr/`), hosted on Cloudflare Pages at `datumops.fr`.
-Structure follows `../DatumOps Website Blueprint.md` (v1, 16 Dec 2026).
+Structure follows `../DatumOps Website Blueprint.md` (v1); look follows `../DatumOps Brand Guidelines.md` (v1, palette A: Oxblood and Verdigris).
 
 ## Run it locally
 

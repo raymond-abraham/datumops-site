@@ -138,9 +138,9 @@ const fid = (n: string) => `${id}-${n}`;
   label, legend { font-weight: 600; font-size: var(--fs-16); padding: 0; }
   legend { margin-bottom: 6px; }
   .muted { font-weight: 400; }
-  input:not([type=checkbox]), select, textarea { font: inherit; font-size: 16px; min-height: 48px; padding: .7rem .9rem; border: 1px solid var(--color-border); border-radius: var(--radius); background: #fff; color: var(--color-text); width: 100%; }
+  input:not([type=checkbox]), select, textarea { font: inherit; font-size: 16px; min-height: 48px; padding: .7rem .9rem; border: 1px solid var(--color-input-border); border-radius: var(--radius); background: var(--color-white); color: var(--color-text); width: 100%; }
   textarea { resize: vertical; }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-primary); outline-offset: 0; border-color: var(--color-primary); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-focus); outline-offset: 0; border-color: var(--color-focus); }
   [aria-invalid] { border-color: var(--color-error) !important; }
   .err { color: var(--color-error); font-size: var(--fs-14); font-weight: 600; margin: 0; min-height: 0; }
   .err:empty { display: none; }
@@ -149,11 +149,11 @@ const fid = (n: string) => `${id}-${n}`;
   .chipset { display: flex; flex-wrap: wrap; gap: var(--s-8); }
   .pick { position: relative; font-weight: 500; }
   .pick input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .pick span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; }
-  .pick input:checked + span { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
-  .pick input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .pick span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--color-input-border); border-radius: 999px; background: var(--color-white); }
+  .pick input:checked + span { background: var(--color-verdigris-tint); color: var(--color-verdigris-deep); border-color: var(--color-verdigris-deep); font-weight: 600; }
+  .pick input:focus-visible + span { outline: 2px solid var(--color-focus); outline-offset: 2px; }
   .consent { display: grid; grid-template-columns: auto 1fr; gap: var(--s-12); align-items: start; font-weight: 400; font-size: var(--fs-16); }
-  .consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--color-primary); }
+  .consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--color-oxblood); }
   .cf .btn { justify-self: start; }
   .nokey { display: grid; gap: var(--s-16); justify-items: start; }
   .small { font-size: var(--fs-14); margin: 0; }

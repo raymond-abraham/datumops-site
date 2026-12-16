@@ -20,8 +20,8 @@ const initials = p.name.split(' ').map((w) => w[0]).join('');
 </article>
 <style>
   .person { display: grid; grid-template-columns: 1fr; gap: var(--s-16); align-content: start; height: 100%; }
-  .ph { width: 112px; height: 112px; border-radius: var(--radius); object-fit: cover; filter: grayscale(1) contrast(1.05); }
-  .ph-empty { display: grid; place-items: center; background: var(--color-text); color: var(--color-bg); font-family: var(--font-serif); font-style: italic; font-size: var(--fs-48); }
+  .ph { width: 112px; height: 112px; border-radius: var(--radius); object-fit: cover; }
+  .ph-empty { display: grid; place-items: center; background: var(--color-oxblood); color: var(--color-paper); font-family: var(--font-serif); font-style: italic; font-size: var(--fs-48); }
   h3 { margin-bottom: var(--s-4); }
   .role { font-weight: 600; font-size: var(--fs-16); margin-bottom: var(--s-12); }
   @media (max-width: 520px) { .ph { width: 96px; height: 96px; } }

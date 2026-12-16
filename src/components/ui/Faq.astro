@@ -17,7 +17,7 @@ const { items, group } = Astro.props;
   summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: var(--s-16); padding: var(--s-16) 0; min-height: 44px; align-items: center; }
   summary::-webkit-details-marker { display: none; }
   .icon { flex: none; width: 14px; height: 14px; position: relative; }
-  .icon::before, .icon::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: var(--color-primary); transition: transform .2s; }
+  .icon::before, .icon::after { content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: var(--color-oxblood); transition: transform .2s; }
   .icon::after { transform: rotate(90deg); }
   details[open] .icon::after { transform: rotate(0); }
   details p { margin: 0 0 var(--s-16); max-width: var(--measure); }
