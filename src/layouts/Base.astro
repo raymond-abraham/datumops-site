@@ -99,11 +99,6 @@ if (crumbs?.length) {
         w.track(el.dataset.track!, props);
       });
 
-      // Scroll reveal
-      const io = new IntersectionObserver((entries) => {
-        for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      }, { rootMargin: '0px 0px -8% 0px' });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     </script>
   </body>
 </html>

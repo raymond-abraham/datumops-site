@@ -8,8 +8,8 @@ const t = copy[lang].work;
 ---
 <section class="section surface">
   <div class="wrap">
-    <div class="head row reveal"><h2>{t.previewTitle}</h2><a class="textlink" href={href(lang, '/work')}>{t.seeAll} →</a></div>
-    <div class="grid g3">{items.slice(0, 3).map((w) => <div class="reveal"><WorkCard lang={lang} item={w} /></div>)}</div>
+    <div class="head row"><h2>{t.previewTitle}</h2><a class="textlink" href={href(lang, '/work')}>{t.seeAll} →</a></div>
+    <div class="grid g3">{items.slice(0, 3).map((w) => <div><WorkCard lang={lang} item={w} /></div>)}</div>
   </div>
 </section>
 <style>

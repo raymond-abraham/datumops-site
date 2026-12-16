@@ -6,8 +6,8 @@ const mark = (k: number) => (k === 1 ? ['✓', 'y', c.yes] : k === 0 ? ['✗', '
 ---
 <section class="section inverse">
   <div class="wrap">
-    <div class="head reveal"><h2>{c.title}</h2><p class="lede">{c.lede}</p></div>
-    <div class="tw reveal">
+    <div class="head"><h2>{c.title}</h2><p class="lede">{c.lede}</p></div>
+    <div class="tw">
       <table>
         <caption class="sr-only">{c.caption}</caption>
         <thead><tr><th scope="col">{c.rowHead}</th>{c.cols.map((h, i) => <th scope="col" class={i === 0 ? 'us' : ''}>{h}</th>)}</tr></thead>

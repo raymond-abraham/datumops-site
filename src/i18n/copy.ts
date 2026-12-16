@@ -36,7 +36,7 @@ const en = {
   },
   platforms: { title: 'Systems we work in', list: PLATFORMS, clientsTitle: 'Teams we’ve worked with', clients: [] as string[] },
   problem: {
-    title: 'What we see in teams that just raised',
+    title: 'You raised. Your CRM didn’t get the memo.',
     items: [
       { h: 'Data nobody trusts', p: 'Duplicates, empty fields and mismatched stages mean nobody believes the funnel numbers.' },
       { h: 'Tools bought, never set up', p: 'The CRM and email platform were paid for, but nobody had time to configure them properly.' },
@@ -60,7 +60,7 @@ const en = {
   },
   method: {
     title: '[[The DatumOps Method]]',
-    lede: 'Five steps from first look to a system your team owns.',
+    lede: 'No 60-page strategy deck. Five steps, each ending with something you can use.',
     deliverable: 'Deliverable',
     steps: [
       { h: 'Audit', p: 'We review how your CRM, automation and reporting are set up.', d: 'Audit report' },
@@ -72,7 +72,7 @@ const en = {
   },
   comparison: {
     title: '[[A better hire than a hire]]',
-    lede: 'How working with us compares with the usual alternatives.',
+    lede: 'You need CRM done properly. Here is how the usual options compare.',
     caption: 'Comparison of DatumOps, a full-time hire and a large agency',
     rowHead: 'What matters',
     cols: ['DatumOps', 'Full-time hire', 'Large agency'],
@@ -107,7 +107,7 @@ const en = {
   },
   sampleReport: {
     title: 'What an audit report looks like',
-    lede: 'An excerpt from an illustrative report. Every client report is written for their own systems.',
+    lede: 'No case studies to show yet, so here is the next best thing: what an audit actually hands you. This excerpt is illustrative; every client report is written for their own systems.',
     label: 'Illustrative sample, not a client report',
     link: 'See what the audit covers',
     doc: {
@@ -127,7 +127,7 @@ const en = {
     },
   },
   fit: {
-    title: 'Who we work with',
+    title: 'Who we’re built for',
     items: [
       { h: 'DTC brands', p: 'Online stores that need lifecycle email, SMS and clean customer data.' },
       { h: 'Consumer apps', p: 'Apps that need onboarding and retention journeys tied to product events.' },
@@ -139,7 +139,7 @@ const en = {
   },
   team: {
     title: 'Who you work with',
-    lede: 'You work with us directly. No account managers.',
+    lede: 'Two founders. No account managers, no handoffs, no juniors learning on your CRM.',
     linkedin: 'LinkedIn',
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: 'Co-founder · CRM and marketing operations', bio: 'Four years running CRM and marketing operations for a travel search platform, a video-game publisher and a B2B tech firm. Focused on measurement, attribution and lead-to-revenue pipelines.', photo: '' },
@@ -148,7 +148,7 @@ const en = {
   },
   testimonials: { title: 'What clients say', items: [] as { quote: string; name: string; role: string; company: string; photo?: string }[] },
   faq: {
-    title: 'Questions we get',
+    title: 'Questions people ask before booking',
     items: [
       { q: 'What does the audit cover?', a: 'Your CRM data model and data quality, lifecycle stages, automations, integrations, reporting, consent and deliverability, tool stack and cost, and how your team uses it all.' },
       { q: 'Do you need access to our customer data?', a: 'No. We review how your systems are configured and connected. Read-only access or screen-share sessions are enough, an NDA is available, and we never export customer records.' },
@@ -176,7 +176,7 @@ const en = {
   },
   book: {
     title: '[[Start with an audit]]',
-    lede: 'Book a 30-minute call. If an audit fits, we confirm scope and price after the call.',
+    lede: 'Thirty minutes, no slides. We ask about your stack, you ask us anything, and you leave with a clear next step. If an audit fits, we confirm scope and price after the call.',
     bookTitle: 'Book a 30-minute audit call',
     writeTitle: 'Prefer to write?',
     noCal: 'Our booking calendar is being set up. Email us and we will find a time.',
@@ -309,7 +309,7 @@ const fr: Copy = {
   },
   platforms: { title: 'Les outils que nous maîtrisons', list: PLATFORMS, clientsTitle: 'Ils nous ont fait confiance', clients: [] },
   problem: {
-    title: 'Ce que nous voyons chez les équipes qui viennent de lever',
+    title: 'Vous avez levé des fonds. Votre CRM n’est pas au courant.',
     items: [
       { h: 'Des données peu fiables', p: 'Doublons, champs vides et étapes incohérentes : plus personne ne croit aux chiffres du funnel.' },
       { h: 'Des outils achetés, jamais configurés', p: 'Le CRM et l’outil d’emailing sont payés, mais personne n’a eu le temps de les paramétrer.' },
@@ -333,7 +333,7 @@ const fr: Copy = {
   },
   method: {
     title: '[[La méthode DatumOps]]',
-    lede: 'Cinq étapes, du premier regard à un système que votre équipe maîtrise.',
+    lede: 'Pas de deck stratégique de 60 pages. Cinq étapes, chacune avec un livrable utile.',
     deliverable: 'Livrable',
     steps: [
       { h: 'Audit', p: 'Nous examinons la configuration de votre CRM, de vos automatisations et de vos reportings.', d: 'Rapport d’audit' },
@@ -345,7 +345,7 @@ const fr: Copy = {
   },
   comparison: {
     title: '[[Mieux qu’un recrutement]]',
-    lede: 'Ce que change le fait de travailler avec nous, face aux alternatives habituelles.',
+    lede: 'Il vous faut un CRM bien fait. Voici comment se comparent les options habituelles.',
     caption: 'Comparaison entre DatumOps, un recrutement à temps plein et une grande agence',
     rowHead: 'Critère',
     cols: ['DatumOps', 'Recrutement à temps plein', 'Grande agence'],
@@ -380,7 +380,7 @@ const fr: Copy = {
   },
   sampleReport: {
     title: 'À quoi ressemble un rapport d’audit',
-    lede: 'Extrait d’un rapport fictif. Chaque rapport client est rédigé pour ses propres systèmes.',
+    lede: 'Pas encore d’étude de cas à montrer ; voici mieux : ce qu’un audit vous remet concrètement. Cet extrait est fictif ; chaque rapport client est rédigé pour ses propres systèmes.',
     label: 'Exemple fictif, pas un rapport client',
     link: 'Le contenu de l’audit',
     doc: {
@@ -400,7 +400,7 @@ const fr: Copy = {
     },
   },
   fit: {
-    title: 'Avec qui nous travaillons',
+    title: 'Pour qui nous sommes faits',
     items: [
       { h: 'Marques DTC', p: 'Des boutiques en ligne qui ont besoin d’emails de cycle de vie, de SMS et de données clients propres.' },
       { h: 'Applications grand public', p: 'Des apps qui ont besoin de parcours d’onboarding et de rétention liés aux événements produit.' },
@@ -412,7 +412,7 @@ const fr: Copy = {
   },
   team: {
     title: 'Avec qui vous travaillez',
-    lede: 'Vous travaillez directement avec nous. Pas de chef de projet intermédiaire.',
+    lede: 'Deux fondateurs. Pas de chef de projet, pas d’intermédiaire, pas de junior qui apprend sur votre CRM.',
     linkedin: 'LinkedIn',
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: 'Cofondateur · CRM et marketing ops', bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
@@ -421,7 +421,7 @@ const fr: Copy = {
   },
   testimonials: { title: 'Ce qu’en disent nos clients', items: [] },
   faq: {
-    title: 'Les questions qu’on nous pose',
+    title: 'Les questions avant de réserver',
     items: [
       { q: 'Que couvre l’audit ?', a: 'Le modèle et la qualité des données de votre CRM, les étapes du cycle de vie, les automatisations, les intégrations, le reporting, le consentement et la délivrabilité, votre stack et son coût, et l’usage qu’en fait votre équipe.' },
       { q: 'Avez-vous besoin d’accéder à nos données clients ?', a: 'Non. Nous examinons la configuration et les connexions de vos systèmes. Un accès en lecture seule ou des sessions en partage d’écran suffisent, un NDA est possible, et nous n’exportons jamais de fiches clients.' },
@@ -449,7 +449,7 @@ const fr: Copy = {
   },
   book: {
     title: '[[Commencez par un audit]]',
-    lede: 'Réservez un appel de 30 minutes. Si l’audit est pertinent, nous confirmons périmètre et prix après l’appel.',
+    lede: 'Trente minutes, sans slides. Nous parlons de votre stack, vous nous posez toutes vos questions, et vous repartez avec une prochaine étape claire. Si l’audit est pertinent, nous confirmons périmètre et prix après l’appel.',
     bookTitle: 'Réserver un appel d’audit de 30 minutes',
     writeTitle: 'Vous préférez écrire ?',
     noCal: 'Notre agenda de réservation arrive bientôt. Écrivez-nous et nous trouverons un créneau.',

@@ -1,58 +1,133 @@
 ---
+// Hero "live pipeline": leads flow from sources into the CRM, out to journeys, revenue and reporting.
+// SMIL for the moving dots (no library), CSS for bars/line. Paused off-screen and for reduced motion.
 import { copy, type Lang } from '../../i18n/copy';
 interface Props { lang: Lang }
 const d = copy[Astro.props.lang].hero.diagram;
-const ys = [40, 110, 180, 250];
+const ys = [52, 128, 204, 280];
+const src = ys.map((y) => `M146 ${y + 20} C 176 ${y + 20}, 176 190, 204 190`);
+const dur = [2.6, 3.1, 2.8, 3.4];
 ---
-<figure class="sysd">
-  <svg viewBox="0 0 540 340" role="img" aria-label={d.label}>
+<figure class="sysd" data-pipeline>
+  <svg viewBox="0 0 560 380" role="img" aria-label={d.label}>
     <defs>
-      <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0 0 L10 5 L0 10 z" class="arrowhead" />
-      </marker>
-      <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" class="dot" /></pattern>
+      <pattern id="sd-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2a2b31" /></pattern>
+      {src.map((p, i) => <path id={`sd-s${i}`} d={p} />)}
+      <path id="sd-j" d="M336 132 C 358 132, 358 118, 380 118" />
+      <path id="sd-r" d="M460 144 L 460 182" />
+      <path id="sd-p" d="M336 250 C 358 250, 358 322, 380 322" />
     </defs>
-    <rect x="0" y="0" width="540" height="340" rx="8" fill="url(#dots)" />
-    {d.sources.map((s, i) => (
-      <g>
-        <rect x="16" y={ys[i]} width="118" height="44" rx="22" class="pill" />
-        <text x="75" y={ys[i] + 27} text-anchor="middle" class="t">{s}</text>
-        <path d={`M134 ${ys[i] + 22} C 160 ${ys[i] + 22}, 160 ${170}, 184 ${170}`} class="link" marker-end="url(#arw)" />
+    <rect width="560" height="380" rx="10" class="bg" />
+    <rect width="560" height="380" rx="10" fill="url(#sd-dots)" />
+
+    <g class="stage s1">
+      {d.sources.map((s, i) => (
+        <g>
+          <rect x="24" y={ys[i]} width="122" height="40" rx="20" class="pill" />
+          <text x="85" y={ys[i] + 25} text-anchor="middle" class="t">{s}</text>
+        </g>
+      ))}
+      {src.map((p) => <path d={p} class="wire" />)}
+    </g>
+
+    <g class="stage s2">
+      <rect x="206" y="104" width="130" height="172" rx="10" class="crm" />
+      <text x="224" y="140" class="t big">{d.crm}</text>
+      <rect x="224" y="160" width="94" height="8" rx="4" class="row r1" />
+      <rect x="224" y="178" width="94" height="8" rx="4" class="row r2" />
+      <rect x="224" y="196" width="94" height="8" rx="4" class="row r3" />
+      <rect x="224" y="214" width="94" height="8" rx="4" class="row r4" />
+      <circle cx="318" cy="252" r="6" class="ping" />
+    </g>
+
+    <g class="stage s3">
+      <path d="M336 132 C 358 132, 358 118, 380 118" class="wire" />
+      <path d="M460 144 L 460 182" class="wire" />
+      <path d="M336 250 C 358 250, 358 322, 380 322" class="wire" />
+      <rect x="380" y="92" width="156" height="52" rx="10" class="jr" />
+      <text x="458" y="123" text-anchor="middle" class="t w">{d.journeys}</text>
+
+      <rect x="380" y="184" width="156" height="104" rx="10" class="out" />
+      <text x="396" y="208" class="t sm">{d.revenue}</text>
+      <g class="bars">
+        <rect x="398" y="226" width="22" height="48" class="b b1" />
+        <rect x="428" y="226" width="22" height="48" class="b b2" />
+        <rect x="458" y="226" width="22" height="48" class="b b3" />
+        <rect x="488" y="226" width="22" height="48" class="b b4" />
       </g>
-    ))}
-    <rect x="190" y="98" width="128" height="144" rx="8" class="core" />
-    <text x="254" y="168" text-anchor="middle" class="t big inv">{d.crm}</text>
-    <rect x="206" y="186" width="96" height="6" rx="3" class="bar" />
-    <rect x="206" y="198" width="64" height="6" rx="3" class="bar" />
-    <rect x="206" y="210" width="80" height="6" rx="3" class="bar" />
 
-    <path d="M318 130 L 366 130" class="link" marker-end="url(#arw)" />
-    <rect x="372" y="104" width="152" height="52" rx="8" class="box accent" />
-    <text x="448" y="135" text-anchor="middle" class="t inv">{d.journeys}</text>
+      <rect x="380" y="298" width="156" height="66" rx="10" class="out" />
+      <text x="396" y="320" class="t sm">{d.reporting}</text>
+      <polyline points="398,352 424,344 450,348 476,334 502,338 520,326" class="spark" pathLength="100" />
+    </g>
 
-    <path d="M448 156 L 448 196" class="link" marker-end="url(#arw)" />
-    <rect x="372" y="202" width="152" height="52" rx="8" class="box" />
-    <text x="448" y="233" text-anchor="middle" class="t">{d.revenue}</text>
-
-    <path d="M318 214 C 340 214, 340 290, 366 290" class="link" marker-end="url(#arw)" />
-    <rect x="372" y="264" width="152" height="52" rx="8" class="box" />
-    <text x="448" y="295" text-anchor="middle" class="t">{d.reporting}</text>
-    <circle cx="510" cy="278" r="5" class="spark" />
+    <g class="flow">
+      {src.map((_, i) => (
+        <circle r="4.5" class="lead">
+          <animateMotion dur={`${dur[i]}s`} begin={`${0.9 + i * 0.55}s`} repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1"><mpath href={`#sd-s${i}`} /></animateMotion>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur={`${dur[i]}s`} begin={`${0.9 + i * 0.55}s`} repeatCount="indefinite" />
+        </circle>
+      ))}
+      <circle r="4.5" class="lead out1">
+        <animateMotion dur="1.6s" begin="1.6s" repeatCount="indefinite"><mpath href="#sd-j" /></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.6s" begin="1.6s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4" class="lead out2">
+        <animateMotion dur="1.2s" begin="2.2s" repeatCount="indefinite"><mpath href="#sd-r" /></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="1.2s" begin="2.2s" repeatCount="indefinite" />
+      </circle>
+      <circle r="4" class="lead out2">
+        <animateMotion dur="2.2s" begin="2s" repeatCount="indefinite"><mpath href="#sd-p" /></animateMotion>
+        <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur="2.2s" begin="2s" repeatCount="indefinite" />
+      </circle>
+    </g>
   </svg>
 </figure>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pipeline]').forEach((fig) => {
+    const svg = fig.querySelector('svg') as SVGSVGElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = true;
+    const sync = () => { (reduce.matches || !visible || document.hidden) ? svg.pauseAnimations() : svg.unpauseAnimations(); fig.classList.toggle('paused', reduce.matches || !visible); };
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; sync(); }).observe(fig);
+    reduce.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+  });
+</script>
 <style>
-  .sysd { margin: 0; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--s-16); box-shadow: var(--shadow); }
-  svg { width: 100%; height: auto; font-family: var(--font-sans); }
-  .dot { fill: var(--color-border); }
-  .pill { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1.5; }
-  .core { fill: var(--color-text); }
-  .bar { fill: #3a3b42; }
-  .box { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; }
-  .box.accent { fill: var(--color-primary); stroke: var(--color-primary); }
-  .t { font-size: 14px; font-weight: 600; fill: var(--color-text); }
-  .t.big { font-size: 22px; font-weight: 700; }
-  .t.inv { fill: #fff; }
-  .link { fill: none; stroke: var(--color-muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
-  .arrowhead { fill: var(--color-muted); }
-  .spark { fill: var(--color-accent); }
+  .sysd { margin: 0; border-radius: 12px; box-shadow: 0 30px 60px -30px rgb(21 22 26 / .45), 0 2px 6px rgb(21 22 26 / .1); }
+  svg { width: 100%; height: auto; display: block; font-family: var(--font-sans); }
+  .bg { fill: #15161a; }
+  .pill { fill: #212228; stroke: #3a3b42; }
+  .t { font-size: 14px; font-weight: 600; fill: #e9e6de; }
+  .t.big { font-size: 22px; font-weight: 700; fill: var(--color-text); letter-spacing: -0.02em; }
+  .t.sm { font-size: 13px; fill: #b8b5ad; }
+  .t.w { fill: #fff; }
+  .wire { fill: none; stroke: #4a4c55; stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .crm { fill: var(--color-bg); }
+  .row { fill: #d6d0c2; transform-box: fill-box; transform-origin: left; animation: fill 4.8s ease-in-out infinite; }
+  .r2 { animation-delay: .6s; } .r3 { animation-delay: 1.2s; } .r4 { animation-delay: 1.8s; }
+  .ping { fill: var(--color-accent); transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+  .jr { fill: var(--color-primary); }
+  .out { fill: #212228; stroke: #3a3b42; }
+  .b { fill: var(--color-primary); transform-box: fill-box; transform-origin: bottom; animation: grow 3.2s ease-in-out infinite alternate; }
+  .b1 { animation-delay: 0s; } .b2 { animation-delay: .4s; } .b3 { animation-delay: .8s; } .b4 { animation-delay: 1.2s; fill: var(--color-accent); }
+  .spark { fill: none; stroke: #9fb0ff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; animation: draw 4s ease-in-out infinite; }
+  .lead { fill: var(--color-accent); opacity: 0; }
+  .lead.out1 { fill: #fff; } .lead.out2 { fill: #9fb0ff; }
+  .stage { opacity: 0; animation: in .5s ease-out forwards; }
+  .s1 { animation-delay: .1s; } .s2 { animation-delay: .35s; } .s3 { animation-delay: .6s; }
+  .paused .row, .paused .ping, .paused .b, .paused .spark { animation-play-state: paused; }
+  @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes fill { 0%, 100% { transform: scaleX(.35); fill: #d6d0c2; } 40%, 60% { transform: scaleX(1); fill: #c6bfae; } }
+  @keyframes ping { 0% { transform: scale(.8); opacity: 1; } 70%, 100% { transform: scale(1.8); opacity: 0; } }
+  @keyframes grow { from { transform: scaleY(.3); } to { transform: scaleY(1); } }
+  @keyframes draw { 0% { stroke-dashoffset: 100; } 50%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+  @media (prefers-reduced-motion: reduce) {
+    .stage { opacity: 1; }
+    .lead { display: none; }
+    .row, .b { transform: none; }
+    .spark { stroke-dashoffset: 0; }
+  }
 </style>

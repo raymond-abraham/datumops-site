@@ -7,10 +7,10 @@ const o = t.offer;
 ---
 <section class="section surface" id="services">
   <div class="wrap">
-    <div class="head reveal"><h2>{o.title}</h2><p class="lede">{o.lede}</p></div>
+    <div class="head"><h2>{o.title}</h2><p class="lede">{o.lede}</p></div>
     <ol class="ladder">
       {o.steps.map((s, i) => (
-        <li class={`step reveal ${i === 0 ? 'first' : ''}`}>
+        <li class={`step ${i === 0 ? 'first' : ''}`}>
           <div class="top">
             <span class="n" aria-hidden="true">{i + 1}</span>
             {i === 0 && <span class="start">{o.start}</span>}

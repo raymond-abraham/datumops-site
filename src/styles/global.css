@@ -103,11 +103,7 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--color-text); color: var(--color-bg); padding: .5rem 1rem; z-index: 99; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Scroll reveal (≤200ms), off for reduced motion */
-.js .reveal { opacity: 0; transform: translateY(8px); transition: opacity .2s ease-out, transform .2s ease-out; }
-.js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .reveal { opacity: 1; transform: none; }
 }

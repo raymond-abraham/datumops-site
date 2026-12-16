@@ -1,36 +1,48 @@
 ---
+import Photo from '../ui/Photo.astro';
 import { copy, type Lang } from '../../i18n/copy';
 interface Props { lang: Lang }
-const m = copy[Astro.props.lang].method;
+const { lang } = Astro.props;
+const m = copy[lang].method;
 ---
 <section class="section" id="method">
-  <div class="wrap">
-    <div class="head reveal"><h2>{m.title}</h2><p class="lede">{m.lede}</p></div>
-    <ol class="tl">
-      {m.steps.map((s, i) => (
-        <li class="reveal">
-          <span class="dot" aria-hidden="true">{i + 1}</span>
-          <h3>{s.h}</h3>
-          <p class="muted">{s.p}</p>
-          <p class="del"><span>{m.deliverable}</span> {s.d}</p>
-        </li>
-      ))}
-    </ol>
+  <div class="wrap grid2">
+    <div class="pic">
+      <Photo slot="method" lang={lang} />
+    </div>
+    <div>
+      <div class="head"><h2>{m.title}</h2><p class="lede">{m.lede}</p></div>
+      <ol class="tl">
+        {m.steps.map((s, i) => (
+          <li>
+            <span class="dot" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.h}</h3>
+              <p class="muted">{s.p}</p>
+              <p class="del"><span>{m.deliverable}:</span> {s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 <style>
-  .tl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-24); position: relative; }
-  .tl::before { content: ''; position: absolute; left: 18px; right: 18px; top: 18px; height: 2px; background: var(--color-text); }
-  li { position: relative; }
-  .dot { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-text); font-weight: 700; margin-bottom: var(--s-16); }
+  .grid2 { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-64); align-items: start; }
+  .pic { position: sticky; top: calc(var(--header-h) + 24px); }
+  .head { margin-bottom: var(--s-32); }
+  .tl { list-style: none; padding: 0; margin: 0; position: relative; }
+  .tl::before { content: ''; position: absolute; left: 18px; top: 18px; bottom: 18px; width: 2px; background: var(--color-text); }
+  li { position: relative; display: grid; grid-template-columns: 38px 1fr; gap: var(--s-24); padding-bottom: var(--s-24); }
+  li:last-child { padding-bottom: 0; }
+  .dot { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--color-bg); border: 2px solid var(--color-text); font-weight: 700; }
   li:first-child .dot { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
-  h3 { margin-bottom: var(--s-8); }
-  p.muted { font-size: var(--fs-16); }
+  h3 { margin: 6px 0 4px; }
+  p.muted { font-size: var(--fs-16); margin-bottom: 4px; }
   .del { font-size: var(--fs-14); font-weight: 600; margin: 0; }
-  .del span { display: block; color: var(--color-muted); font-weight: 500; }
+  .del span { color: var(--color-muted); font-weight: 500; }
   @media (max-width: 900px) {
-    .tl { grid-template-columns: 1fr; gap: var(--s-32); padding-left: 56px; }
-    .tl::before { left: 18px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
-    .dot { position: absolute; left: -56px; top: -4px; margin: 0; }
+    .grid2 { grid-template-columns: 1fr; gap: var(--s-32); }
+    .pic { position: static; max-width: 420px; }
   }
 </style>

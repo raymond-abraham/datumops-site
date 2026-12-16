@@ -1,0 +1,26 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { PHOTOS } from '../../data/photos';
+import type { Lang } from '../../i18n/copy';
+interface Props { slot: keyof typeof PHOTOS; lang: Lang; ratio?: string; class?: string; eager?: boolean }
+const { slot, lang, ratio, class: cls = '', eager = false } = Astro.props;
+const p = PHOTOS[slot];
+const exists = fs.existsSync(path.join(process.cwd(), 'public', 'images', p.file));
+const ar = ratio ?? `${p.w} / ${p.h}`;
+---
+{exists ? (
+  <img class={`photo ${cls}`} src={`/images/${p.file}`} alt={p.alt[lang]} width={p.w} height={p.h} style={`aspect-ratio:${ar}`} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class={`photo ph ${cls}`} style={`aspect-ratio:${ar}`} role="img" aria-label={p.alt[lang]}>
+    <span>[[photo: {p.brief}]]</span>
+  </div>
+)}
+<style>
+  .photo { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--radius); background: var(--color-surface); filter: saturate(.9) contrast(1.03); }
+  .ph { display: grid; place-items: end start; padding: var(--s-16); background:
+      radial-gradient(circle at 80% 20%, rgb(47 75 255 / .18), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgb(255 90 31 / .16), transparent 40%),
+      repeating-linear-gradient(135deg, #e4ded0 0 2px, transparent 2px 14px), var(--color-surface); }
+  .ph span { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); background: rgb(255 255 255 / .7); padding: 4px 8px; border-radius: 4px; }
+</style>

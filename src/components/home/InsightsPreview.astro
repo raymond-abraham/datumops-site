@@ -11,14 +11,14 @@ const posts = getPosts(lang).slice(0, 3);
 {posts.length > 0 && (
   <section class="section surface">
     <div class="wrap">
-      <div class="head row reveal">
+      <div class="head row">
         <h2>{t.previewTitle}</h2>
         <span class="links">
           <a class="textlink" href={href(lang, '/insights')}>{t.all} →</a>
           {showSubstack && <a class="textlink sub" href={SUBSTACK_URL} rel="noopener">{t.substack} ↗</a>}
         </span>
       </div>
-      <div class="grid g3">{posts.map((p) => <div class="reveal"><PostCard lang={lang} post={p} /></div>)}</div>
+      <div class="grid g3">{posts.map((p) => <div><PostCard lang={lang} post={p} /></div>)}</div>
     </div>
   </section>
 )}

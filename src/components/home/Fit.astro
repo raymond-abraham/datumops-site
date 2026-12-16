@@ -1,19 +1,32 @@
 ---
+import Photo from '../ui/Photo.astro';
 import { copy, type Lang } from '../../i18n/copy';
 interface Props { lang: Lang }
-const f = copy[Astro.props.lang].fit;
+const { lang } = Astro.props;
+const f = copy[lang].fit;
+const slots = ['dtc', 'apps', 'b2b', 'msp'] as const;
 ---
 <section class="section">
   <div class="wrap">
-    <div class="head reveal"><h2>{f.title}</h2></div>
-    <div class="grid g4">{f.items.map((i) => <div class="card reveal"><h3>{i.h}</h3><p class="muted">{i.p}</p></div>)}</div>
-    <div class="lines reveal">
+    <div class="head"><h2>{f.title}</h2></div>
+    <div class="grid g4">
+      {f.items.map((i, n) => (
+        <article class="fit">
+          <Photo slot={slots[n]} lang={lang} ratio="4 / 3" />
+          <h3>{i.h}</h3>
+          <p class="muted">{i.p}</p>
+        </article>
+      ))}
+    </div>
+    <div class="lines">
       <p class="good"><span aria-hidden="true">✓</span> {f.best}</p>
       <p class="bad"><span aria-hidden="true">✗</span> {f.not}</p>
     </div>
   </div>
 </section>
 <style>
+  .fit h3 { margin: var(--s-16) 0 var(--s-8); }
+  .fit p { font-size: var(--fs-16); }
   .lines { margin-top: var(--s-32); display: grid; gap: var(--s-8); font-weight: 500; }
   .lines p { margin: 0; display: flex; gap: var(--s-12); }
   .lines span { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; margin-top: 3px; }

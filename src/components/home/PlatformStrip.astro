@@ -1,27 +1,40 @@
 ---
 import { copy, type Lang } from '../../i18n/copy';
 import { FLAGS } from '../../config';
+import { PLATFORMS } from '../../data/platforms';
 interface Props { lang: Lang }
 const t = copy[Astro.props.lang].platforms;
 ---
-<section class="strip" aria-label={t.title}>
-  <div class="wrap row">
-    <p class="lbl">{t.title}</p>
-    <ul class="logos">{t.list.map((p) => <li>{p}</li>)}</ul>
+<section class="strip" aria-labelledby="platforms-h">
+  <div class="wrap"><p class="lbl" id="platforms-h">{t.title}</p></div>
+  <div class="marquee">
+    <ul class="track">
+      {[0, 1].map((copyIdx) => PLATFORMS.map((p) => (
+        <li aria-hidden={copyIdx === 1 ? 'true' : undefined}>
+          {p.file ? <img src={`/logos/${p.file}`} alt={copyIdx === 0 && !p.label ? p.name : ''} height={p.h} style={`height:${p.h}px`} loading="lazy" decoding="async" /> : null}
+          {(!p.file || p.label) && <span class="word">{p.name}</span>}
+        </li>
+      )))}
+    </ul>
   </div>
   {FLAGS.showClientLogos && t.clients.length > 0 && (
-    <div class="wrap row">
-      <p class="lbl">{t.clientsTitle}</p>
-      <ul class="logos">{t.clients.map((c) => <li>{c}</li>)}</ul>
-    </div>
+    <div class="wrap clients"><p class="lbl">{t.clientsTitle}</p><ul>{t.clients.map((c) => <li>{c}</li>)}</ul></div>
   )}
 </section>
 <style>
-  .strip { border-block: 1px solid var(--color-border); padding-block: var(--s-24); }
-  .row { display: flex; align-items: center; gap: var(--s-32); flex-wrap: wrap; }
-  .row + .row { margin-top: var(--s-16); }
-  .lbl { margin: 0; font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); flex: none; }
-  .logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-12) var(--s-32); flex: 1; justify-content: space-between; }
-  .logos li { font-size: var(--fs-18); font-weight: 700; letter-spacing: -0.01em; color: var(--color-muted); line-height: 32px; }
-  @media (max-width: 760px) { .row { flex-direction: column; align-items: flex-start; gap: var(--s-12); } .logos { justify-content: flex-start; gap: var(--s-4) var(--s-24); } }
+  .strip { padding-block: var(--s-32) var(--s-48); }
+  .lbl { margin: 0 0 var(--s-16); font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); }
+  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: slide 48s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  li { display: flex; align-items: center; gap: 10px; height: 56px; padding-inline: clamp(24px, 3.5vw, 48px); }
+  img { width: auto; filter: grayscale(1) contrast(1.1); opacity: .62; transition: filter .25s, opacity .25s; }
+  li:hover img { filter: none; opacity: 1; }
+  .word { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #6d6f77; white-space: nowrap; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; padding-inline: 1rem; }
+    .track li[aria-hidden] { display: none; }
+  }
 </style>

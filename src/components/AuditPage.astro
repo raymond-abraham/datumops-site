@@ -1,5 +1,5 @@
 ---
-import PageHero from './PageHero.astro';
+import Photo from './ui/Photo.astro';
 import Faq from './ui/Faq.astro';
 import ReportPreview from './ui/ReportPreview.astro';
 import BookOrWrite from './BookOrWrite.astro';
@@ -9,47 +9,56 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const a = t.audit;
 ---
-<PageHero eyebrow={t.hero.eyebrow} title={a.title} lede={a.promise}>
-  <div class="actions"><a class="btn primary" href="#book" data-track="cta_click" data-location="audit-top">{t.cta.primary}</a></div>
-</PageHero>
+<section class="page-hero"><div class="wrap ahero">
+  <div>
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h1>{a.title}</h1>
+    <p class="lede">{a.promise}</p>
+    <div class="actions"><a class="btn primary" href="#book" data-track="cta_click" data-location="audit-top">{t.cta.primary}</a></div>
+  </div>
+  <Photo slot="audit" lang={lang} ratio="6 / 7" eager />
+</div></section>
 
 <section class="section surface"><div class="wrap split">
-  <div class="reveal"><h2>{a.forTitle}</h2><ul class="ticks">{a.for.map((x) => <li>{x}</li>)}</ul></div>
-  <div class="card reveal wrong"><p>{a.wrong}</p></div>
+  <div><h2>{a.forTitle}</h2><ul class="ticks">{a.for.map((x) => <li>{x}</li>)}</ul></div>
+  <div class="card wrong"><p>{a.wrong}</p></div>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="head reveal"><h2>{a.reviewTitle}</h2></div>
-  <div class="grid g4">{a.review.map((r, i) => <div class="card reveal"><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{r.h}</h3><p class="muted">{r.p}</p></div>)}</div>
+  <div class="head"><h2>{a.reviewTitle}</h2></div>
+  <div class="grid g4">{a.review.map((r, i) => <div class="card"><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{r.h}</h3><p class="muted">{r.p}</p></div>)}</div>
 </div></section>
 
 <section class="section surface"><div class="wrap split">
-  <div class="reveal"><h2>{a.getTitle}</h2><ul class="ticks">{a.get.map((g) => <li>{g}</li>)}</ul></div>
-  <div class="reveal"><h2>{a.stepsTitle}</h2>
+  <div><h2>{a.getTitle}</h2><ul class="ticks">{a.get.map((g) => <li>{g}</li>)}</ul></div>
+  <div><h2>{a.stepsTitle}</h2>
     <ol class="steps">{a.steps.map((s) => <li><p class="t">{s.t}</p><h3>{s.h}</h3><p class="muted">{s.p}</p></li>)}</ol>
   </div>
 </div></section>
 
 <section class="section inverse"><div class="wrap split">
-  <div class="reveal"><h2>{a.accessTitle}</h2></div>
-  <div class="reveal"><ul class="ticks big">{a.access.map((x) => <li>{x}</li>)}</ul></div>
+  <div><h2>{a.accessTitle}</h2></div>
+  <div><ul class="ticks big">{a.access.map((x) => <li>{x}</li>)}</ul></div>
 </div></section>
 
 <section class="section"><div class="wrap sr">
-  <div class="reveal"><h2>{t.sampleReport.title}</h2><p class="lede">{t.sampleReport.lede}</p>
+  <div><h2>{t.sampleReport.title}</h2><p class="lede">{t.sampleReport.lede}</p>
     <div class="price card"><h3>{a.priceTitle}</h3><p class="muted">{a.price}</p></div>
   </div>
-  <div class="reveal"><ReportPreview lang={lang} showLink={false} /></div>
+  <div><ReportPreview lang={lang} showLink={false} /></div>
 </div></section>
 
 <section class="section surface"><div class="wrap two">
-  <h2 class="reveal">{a.faqTitle}</h2>
-  <div class="reveal"><Faq items={a.faq} group="audit-faq" /></div>
+  <h2 >{a.faqTitle}</h2>
+  <div><Faq items={a.faq} group="audit-faq" /></div>
 </div></section>
 
 <BookOrWrite lang={lang} where="audit" tone="plain" />
 
 <style>
+  .ahero { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-64); align-items: center; }
+  .ahero .lede { margin-bottom: var(--s-32); }
+  @media (max-width: 900px) { .ahero { grid-template-columns: 1fr; } .ahero :global(.photo) { max-width: 420px; } }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-64); align-items: start; }
   .sr { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-64); align-items: center; }
   .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-48); }
