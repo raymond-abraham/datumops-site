@@ -80,7 +80,7 @@ const en = {
     rows: [
       { label: 'Time to start', cells: [[1, 'Days after the first call'], [0, 'Months to recruit and onboard'], [2, 'Weeks of scoping and onboarding']] },
       { label: 'Cost structure', cells: [[1, 'Fixed scope for each step'], [0, 'Salary, employer charges and tools, every month'], [2, 'Retainer minimums and account management']] },
-      { label: 'Who does the work', cells: [[1, 'The two founders, directly'], [1, 'One person, if you find the right profile'], [2, 'Depends on staffing, often via an account manager']] },
+      { label: 'Who does the work', cells: [[1, 'The founders, directly'], [1, 'One person, if you find the right profile'], [2, 'Depends on staffing, often via an account manager']] },
       { label: 'Hidden costs', cells: [[1, 'None outside the agreed scope'], [0, 'Recruitment fees, notice periods, idle days'], [2, 'Change requests can add cost']] },
       { label: 'What’s left when we leave', cells: [[1, 'A documented system your team owns'], [0, 'Knowledge leaves with the person'], [2, 'Varies; often tied to their tools']] },
       { label: 'Flexibility', cells: [[1, 'Step in or out at each stage'], [0, 'Fixed headcount'], [2, 'Bound by contract terms']] },
@@ -139,11 +139,12 @@ const en = {
   },
   team: {
     title: 'Who you work with',
-    lede: 'Two founders. No account managers, no handoffs, no juniors learning on your CRM.',
+    lede: 'Three founders. No account managers, no handoffs, no juniors learning on your CRM.',
     linkedin: 'LinkedIn',
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: 'Co-founder · CRM and marketing operations', bio: 'Four years running CRM and marketing operations for a travel search platform, a video-game publisher and a B2B tech firm. Focused on measurement, attribution and lead-to-revenue pipelines.', photo: '' },
       { key: 'ashwini', name: 'Ashwini Iangrai', role: '[[Co-founder · role]]', bio: '[[Two-line experience summary: past roles described in words.]]', photo: '' },
+      { key: 'ramya', name: 'Ramya SB', role: 'Co-founder · Growth and demand generation', bio: 'Nearly ten years in B2B marketing across industrial manufacturing, EdTech and deeptech. Runs demand generation end to end: ICP segmentation, funnels, webinar-led pipeline and lead qualification.', photo: '' },
     ],
   },
   testimonials: { title: 'What clients say', items: [] as { quote: string; name: string; role: string; company: string; photo?: string }[] },
@@ -353,7 +354,7 @@ const fr: Copy = {
     rows: [
       { label: 'Délai de démarrage', cells: [[1, 'Quelques jours après le premier appel'], [0, 'Des mois pour recruter et intégrer'], [2, 'Des semaines de cadrage et d’onboarding']] },
       { label: 'Structure de coût', cells: [[1, 'Périmètre fixe pour chaque étape'], [0, 'Salaire, charges et outils, chaque mois'], [2, 'Minimums de retainer et gestion de compte']] },
-      { label: 'Qui fait le travail', cells: [[1, 'Les deux fondateurs, directement'], [1, 'Une personne, si vous trouvez le bon profil'], [2, 'Selon l’équipe, souvent via un chef de projet']] },
+      { label: 'Qui fait le travail', cells: [[1, 'Les fondateurs, directement'], [1, 'Une personne, si vous trouvez le bon profil'], [2, 'Selon l’équipe, souvent via un chef de projet']] },
       { label: 'Coûts cachés', cells: [[1, 'Aucun hors du périmètre convenu'], [0, 'Frais de recrutement, préavis, jours creux'], [2, 'Les demandes de modification peuvent coûter cher']] },
       { label: 'Ce qui reste après notre départ', cells: [[1, 'Un système documenté qui vous appartient'], [0, 'Le savoir part avec la personne'], [2, 'Variable ; souvent lié à leurs outils']] },
       { label: 'Flexibilité', cells: [[1, 'Vous entrez ou sortez à chaque étape'], [0, 'Effectif fixe'], [2, 'Lié aux conditions du contrat']] },
@@ -412,11 +413,12 @@ const fr: Copy = {
   },
   team: {
     title: 'Avec qui vous travaillez',
-    lede: 'Deux fondateurs. Pas de chef de projet, pas d’intermédiaire, pas de junior qui apprend sur votre CRM.',
+    lede: 'Trois fondateurs. Pas de chef de projet, pas d’intermédiaire, pas de junior qui apprend sur votre CRM.',
     linkedin: 'LinkedIn',
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: 'Cofondateur · CRM et marketing ops', bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
       { key: 'ashwini', name: 'Ashwini Iangrai', role: '[[Cofondatrice · rôle]]', bio: '[[Résumé de l’expérience en deux lignes : postes passés décrits en mots.]]', photo: '' },
+      { key: 'ramya', name: 'Ramya SB', role: 'Cofondatrice · Growth et génération de demande', bio: 'Près de dix ans de marketing B2B dans l’industrie, l’EdTech et la deeptech. Pilote la génération de demande de bout en bout : segmentation ICP, funnels, pipeline par webinaires et qualification des leads.', photo: '' },
     ],
   },
   testimonials: { title: 'Ce qu’en disent nos clients', items: [] },

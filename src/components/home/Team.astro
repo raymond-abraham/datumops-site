@@ -7,6 +7,6 @@ const t = copy[Astro.props.lang].team;
 <section class="section surface" id="team">
   <div class="wrap">
     <div class="head"><h2>{t.title}</h2><p class="lede">{t.lede}</p></div>
-    <div class="grid g2">{t.people.map((p) => <div><PersonCard person={p} linkedinLabel={t.linkedin} /></div>)}</div>
+    <div class="grid g3">{t.people.map((p) => <div><PersonCard person={p} linkedinLabel={t.linkedin} /></div>)}</div>
   </div>
 </section>

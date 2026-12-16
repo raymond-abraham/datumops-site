@@ -28,6 +28,7 @@ export const SUBSTACK_URL = ''; // TODO
 export const TEAM_LINKS = {
   raymond: '', // TODO
   ashwini: '', // TODO
+  ramya: 'https://www.linkedin.com/in/ramyasb/',
 };
 
 /** Cloudflare Web Analytics beacon token (cookieless). Empty → no analytics script. */
