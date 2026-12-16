@@ -36,33 +36,36 @@ const a = t.audit;
   </div>
 </div></section>
 
-<section class="section inverse"><div class="wrap split">
-  <div><h2>{a.accessTitle}</h2></div>
-  <div><ul class="ticks big">{a.access.map((x) => <li>{x}</li>)}</ul></div>
+<section class="section inverse"><div class="wrap">
+  <div class="head"><h2>{a.accessTitle}</h2></div>
+  <ul class="ticks big three">{a.access.map((x) => <li>{x}</li>)}</ul>
 </div></section>
 
-<section class="section"><div class="wrap sr">
-  <div><h2>{t.sampleReport.title}</h2><p class="lede">{t.sampleReport.lede}</p>
+<section class="section"><div class="wrap">
+  <div class="head"><h2>{t.sampleReport.title}</h2><p class="lede">{t.sampleReport.lede}</p></div>
+  <div class="sr">
+    <ReportPreview lang={lang} showLink={false} />
     <div class="price card"><h3>{a.priceTitle}</h3><p class="muted">{a.price}</p></div>
   </div>
-  <div><ReportPreview lang={lang} showLink={false} /></div>
 </div></section>
 
-<section class="section surface"><div class="wrap two">
-  <h2 >{a.faqTitle}</h2>
-  <div><Faq items={a.faq} group="audit-faq" /></div>
+<section class="section surface"><div class="wrap">
+  <div class="head faqhead"><h2>{a.faqTitle}</h2></div>
+  <div class="list"><Faq items={a.faq} group="audit-faq" /></div>
 </div></section>
 
 <BookOrWrite lang={lang} where="audit" tone="plain" />
 
 <style>
-  .ahero { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-64); align-items: center; }
+  .ahero { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-64); align-items: center; }
   .ahero .lede { margin-bottom: var(--s-32); }
   @media (max-width: 900px) { .ahero { grid-template-columns: 1fr; } .ahero :global(.photo) { max-width: 420px; } }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-64); align-items: start; }
-  .sr { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-64); align-items: center; }
-  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-48); }
-  @media (max-width: 900px) { .split, .sr, .two { grid-template-columns: 1fr; gap: var(--s-32); } }
+  .sr { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: var(--s-48); align-items: start; }
+  .faqhead { margin-bottom: var(--s-32); }
+  .list { max-width: 880px; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-32); }
+  @media (max-width: 900px) { .split, .sr { grid-template-columns: 1fr; gap: var(--s-32); } .three { grid-template-columns: 1fr; gap: var(--s-16); } }
   .wrong { border-left: 3px solid var(--color-oxblood); align-self: center; }
   .wrong p { font-weight: 500; }
   .steps { list-style: none; margin: 0; padding: 0; }
@@ -73,5 +76,4 @@ const a = t.audit;
   .steps h3 { margin-bottom: 4px; }
   .steps p.muted { font-size: var(--fs-16); margin: 0; }
   .big { font-size: var(--fs-18); gap: var(--s-16); }
-  .price { margin-top: var(--s-24); }
 </style>

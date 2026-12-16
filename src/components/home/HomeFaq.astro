@@ -5,12 +5,12 @@ interface Props { lang: Lang }
 const t = copy[Astro.props.lang].faq;
 ---
 <section class="section">
-  <div class="wrap two">
-    <h2 >{t.title}</h2>
-    <div><Faq items={t.items} group="home-faq" /></div>
+  <div class="wrap">
+    <div class="head"><h2>{t.title}</h2></div>
+    <div class="list"><Faq items={t.items} group="home-faq" /></div>
   </div>
 </section>
 <style>
-  .two { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-48); }
-  @media (max-width: 860px) { .two { grid-template-columns: 1fr; gap: var(--s-24); } }
+  .head { margin-bottom: var(--s-32); }
+  .list { max-width: 880px; }
 </style>

@@ -114,7 +114,7 @@ const en = {
       kicker: 'CRM Audit · Excerpt',
       company: 'Example company · Seed-stage DTC brand',
       summaryTitle: '1. Summary',
-      summary: 'The CRM holds the right data, but it does not drive any decisions. Stages are skipped, purchases never reach the CRM, and only one journey is live. Fixing the store sync and lifecycle stages first unlocks everything else.',
+      summary: 'The CRM holds the right data, but it does not drive any decisions. Stages are skipped, purchases never reach the CRM, and only one journey is live. Fix the store sync and lifecycle stages first; everything else depends on them.',
       findingsTitle: '3. Findings, ranked',
       cols: ['Area', 'Finding', 'Impact', 'Effort'],
       findings: [
