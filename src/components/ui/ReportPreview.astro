@@ -16,9 +16,9 @@ const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 
         <span class="stamp">{r.label}</span>
       </header>
       <p class="co">{d.company}</p>
-      <h4>{d.summaryTitle}</h4>
+      <p class="h4">{d.summaryTitle}</p>
       <p class="sum">{d.summary}</p>
-      <h4>{d.findingsTitle}</h4>
+      <p class="h4">{d.findingsTitle}</p>
       <table>
         <thead><tr>{d.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
         <tbody>
@@ -47,7 +47,7 @@ const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 
   .k { font-weight: 700; font-size: 13px; }
   .stamp { font-size: 12px; font-weight: 700; color: var(--color-error); border: 1.5px solid var(--color-error); padding: 2px 8px; border-radius: 4px; }
   .co { font-size: 13px; color: #55575f; margin-bottom: 12px; }
-  h4 { font-size: 14px; margin: 16px 0 6px; letter-spacing: 0; }
+  .h4 { font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
   .sum { line-height: 1.55; }
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th { text-align: left; font-size: 12px; color: #55575f; font-weight: 600; border-bottom: 1px solid #ddd; padding: 6px 8px 6px 0; }
@@ -57,7 +57,7 @@ const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 
   .lv.hi { background: #ffe1d6; color: #8a2a06; }
   .lv.md { background: #e6e9ff; color: #1f2f9e; }
   .lv.lo, .lv.plain { background: #eee; color: #333; }
-  footer { margin-top: 14px; font-size: 12px; color: #77787f; text-align: right; }
+  footer { margin-top: 14px; font-size: 12px; color: #5f6067; text-align: right; }
   .go { margin-top: var(--s-24); }
   @media (max-width: 560px) {
     thead { display: none; }

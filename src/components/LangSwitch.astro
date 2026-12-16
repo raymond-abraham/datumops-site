@@ -13,6 +13,5 @@ const other: Lang = lang === 'en' ? 'fr' : 'en';
   .lang { display: inline-flex; gap: .4rem; align-items: center; font-size: var(--fs-14); font-weight: 700; }
   .lang span[aria-current] { color: inherit; }
   .lang span[aria-hidden] { opacity: .4; }
-  .lang a { text-decoration: none; opacity: .65; padding: .5rem .25rem; }
-  .lang a:hover { opacity: 1; }
+  .lang a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; padding: .5rem .25rem; }
 </style>

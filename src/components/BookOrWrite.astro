@@ -6,17 +6,18 @@ interface Props { lang: Lang; where: string; heading?: 'h1' | 'h2'; showIntro?: 
 const { lang, where, heading = 'h2', showIntro = true, tone = 'surface' } = Astro.props;
 const t = copy[lang].book;
 const H = heading;
+const Sub = showIntro ? 'h3' : 'h2';
 ---
 <section class={`section ${tone === 'surface' ? 'surface' : ''}`} id="book">
   <div class="wrap">
     {showIntro && <div class="head"><H>{t.title}</H><p class="lede">{t.lede}</p></div>}
     <div class="bw">
       <div data-cal-title={t.bookTitle}>
-        <h3>{t.bookTitle}</h3>
+        <Sub class="sub">{t.bookTitle}</Sub>
         <CalEmbed lang={lang} where={where} />
       </div>
       <div>
-        <h3>{t.writeTitle}</h3>
+        <Sub class="sub">{t.writeTitle}</Sub>
         <ContactForm lang={lang} id={`form-${where}`} />
       </div>
     </div>
@@ -25,5 +26,5 @@ const H = heading;
 <style>
   .bw { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-48); align-items: start; }
   @media (max-width: 900px) { .bw { grid-template-columns: 1fr; } }
-  h3 { margin-bottom: var(--s-16); }
+  .sub { font-size: var(--fs-22); margin-bottom: var(--s-16); }
 </style>
