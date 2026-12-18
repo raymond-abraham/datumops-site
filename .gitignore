@@ -8,3 +8,5 @@ dist/
 # local previews
 *preview*/
 *preview*.zip
+.wrangler
+.dev.vars*

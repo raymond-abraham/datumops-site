@@ -1,0 +1,11 @@
+// Cloudflare Workers: serve the static Astro build (no server adapter needed).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "datumops-site",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
