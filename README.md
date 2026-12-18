@@ -55,4 +55,8 @@ Buttons and links carry `data-track` attributes. Clicks call `window.track(event
 4. Custom domains → add `datumops.fr` (and `www` redirect).
 5. Every push to `main` redeploys.
 
+## Private test site
+
+While the `SITE_PASSWORD` secret is set on the `datumops-site` Worker (Cloudflare → Workers & Pages → datumops-site → Settings → Variables and Secrets), every page asks for that password (any username). Delete the secret to make the site public; no code change needed.
+
 Per the blueprint: do not promote the site publicly until the legal notice has DatumOps's registration details.
