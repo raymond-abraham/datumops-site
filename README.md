@@ -51,7 +51,7 @@ Buttons and links carry `data-track` attributes. Clicks call `window.track(event
 
 1. Push this folder to a GitHub repo (e.g. `datumops-site`).
 2. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Framework preset **Astro**, build command `npm run build`, output `dist`, env `NODE_VERSION=22` (optional `GITHUB_TOKEN`).
+3. Framework preset **Astro**, build command `npm run build`, output `dist`, env `NODE_VERSION=24` (optional `GITHUB_TOKEN`).
 4. Custom domains → add `datumops.fr` (and `www` redirect).
 5. Every push to `main` redeploys.
 
