@@ -18,6 +18,7 @@ const isCurrent = (p: string) => !p.includes('#') && here.startsWith(href(lang, 
     <a class="logo" href={href(lang, '/')} aria-label="DatumOps">
       <span class="word">Datum<span class="ops">Ops</span></span><span class="dot" aria-hidden="true"></span>
     </a>
+    <span class="strap">{t.strapline}</span>
     <div class="panel" id="nav-panel">
       <nav aria-label="Main" class="links">
         {links.map((l) => <a href={href(lang, l.path)} aria-current={isCurrent(l.path) ? 'page' : undefined}>{l.label}</a>)}
@@ -53,6 +54,8 @@ const isCurrent = (p: string) => !p.includes('#') && here.startsWith(href(lang, 
   .logo { display: inline-flex; align-items: baseline; gap: 0; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; text-decoration: none; color: var(--color-ink); flex: none; }
   .logo:hover { color: var(--color-ink); }
   .ops { color: var(--color-oxblood); }
+  .strap { font-size: var(--fs-14); color: var(--color-stone); padding-left: var(--s-16); margin-left: calc(var(--s-16) * -1); border-left: 1px solid var(--color-line); white-space: nowrap; }
+  @media (max-width: 1100px) { .strap { display: none; } }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-verdigris); align-self: center; margin: 8px 0 0 4px; }
   .panel { display: flex; align-items: center; gap: var(--s-32); margin-left: auto; }
   .links { display: flex; gap: var(--s-24); }

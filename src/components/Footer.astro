@@ -12,6 +12,7 @@ const year = new Date().getFullYear();
   <div class="wrap cols">
     <div class="brand-col">
       <p class="brand">Datum<span class="ops">Ops</span><span class="dot" aria-hidden="true"></span></p>
+      <p class="strap">{t.strapline}</p>
       <p class="muted">{t.footer.tagline}</p>
       <a class="btn primary small" href={href(lang, '/contact#book')} data-track="cta_click" data-location="footer">{t.cta.primary}</a>
     </div>
@@ -52,6 +53,7 @@ const year = new Date().getFullYear();
   .brand .ops { color: var(--color-verdigris); }
   .brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-verdigris); align-self: center; margin: 10px 0 0 5px; }
   .brand-col .muted { max-width: 22rem; }
+  .strap { font-size: var(--fs-14); font-weight: 600; color: var(--color-verdigris); margin: 0 0 var(--s-12); }
   .h { font-size: var(--fs-14); font-weight: 700; color: var(--color-inverse-muted); margin-bottom: var(--s-12); }
   nav { display: grid; gap: var(--s-8); align-content: start; }
   a { text-decoration: none; }

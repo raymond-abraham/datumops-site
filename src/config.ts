@@ -18,7 +18,7 @@ export const WEB3FORMS_ACCESS_KEY = '';
 export const CAL_LINK = '';
 
 /** TODO: GitHub user/org. Public repos tagged GITHUB_TOPIC are pulled into /work at build time. */
-export const GITHUB_OWNER = '';
+export const GITHUB_OWNER = 'raymond-abraham';
 export const GITHUB_TOPIC = 'datumops-work';
 
 export const LINKEDIN_URL = ''; // TODO: company page

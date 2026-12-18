@@ -8,9 +8,10 @@ const PLATFORMS = ['HubSpot', 'Salesforce', 'Klaviyo', 'Brevo', 'Eloqua', 'Piped
 
 const en = {
   meta: {
-    title: 'DatumOps: CRM and marketing-ops systems',
+    title: 'DatumOps · CRM audits & RevOps',
     description: 'DatumOps audits, builds and runs CRM, retention and marketing-ops systems for growing companies. Start with a CRM audit.',
   },
+  strapline: 'CRM audits & RevOps',
   skip: 'Skip to content',
   nav: { audit: 'Audit', services: 'Services', work: 'Work', insights: 'Insights', menu: 'Menu', close: 'Close menu', lang: 'Language' },
   cta: {
@@ -282,9 +283,10 @@ type Copy = typeof en;
 
 const fr: Copy = {
   meta: {
-    title: 'DatumOps : systèmes CRM et marketing ops',
+    title: 'DatumOps · Audits CRM & RevOps',
     description: 'DatumOps audite, construit et pilote vos systèmes CRM, rétention et marketing ops. Commencez par un audit CRM.',
   },
+  strapline: 'Audits CRM & RevOps',
   skip: 'Aller au contenu',
   nav: { audit: 'Audit', services: 'Services', work: 'Réalisations', insights: 'Articles', menu: 'Menu', close: 'Fermer le menu', lang: 'Langue' },
   cta: {
