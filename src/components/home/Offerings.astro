@@ -1,0 +1,61 @@
+---
+import { copy, href, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const o = t.offers;
+---
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head"><h2>{o.title}</h2></div>
+    <div class="lay">
+      <article class="audit">
+        <span class="start">{o.start}</span>
+        <h3><a href={href(lang, '/audit')}>{o.audit.name}</a></h3>
+        <p class="facts"><span>{o.audit.length}</span><span class="price">{o.audit.price}</span></p>
+        <p>{o.audit.line}</p>
+        <a class="btn primary" href="#book" data-track="cta_click" data-location="offer-audit">{t.cta.primary}</a>
+      </article>
+      <div class="then">
+        <p class="lbl">{o.then}</p>
+        <ul class="g">
+          {o.items.map((i) => (
+            <li class="card it">
+              <h3><a href={href(lang, `/services#${i.id}`)}>{i.name}</a></h3>
+              <p class="len">{i.length}</p>
+              <p class="muted">{i.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="foot">
+      <p class="fit muted">{o.fit}</p>
+      <a class="textlink" href={href(lang, '/services')}>{o.seeAll} →</a>
+    </div>
+  </div>
+</section>
+<style>
+  .lay { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--s-32); align-items: stretch; }
+  .audit { display: flex; flex-direction: column; gap: var(--s-12); align-items: flex-start; background: var(--color-oxblood-tint); border: 2px solid var(--color-oxblood); border-radius: var(--radius); padding: var(--s-32); }
+  .start { font-size: var(--fs-12); font-weight: 600; background: var(--color-oxblood); color: var(--color-paper); padding: .2rem .6rem; border-radius: 4px; }
+  .audit h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-36); line-height: 1.1; margin: var(--s-8) 0 0; }
+  .audit h3 a { text-decoration: none; color: var(--color-oxblood); }
+  .audit h3 a:hover { text-decoration: underline; }
+  .audit .facts { display: grid; gap: var(--s-4); font-weight: 600; font-size: var(--fs-16); }
+  .facts .price { font-size: var(--fs-22); color: var(--color-oxblood); }
+  .audit p { margin: 0; font-size: var(--fs-18); }
+  .audit .btn { margin-top: auto; }
+  .lbl { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); margin: 0 0 var(--s-12); }
+  .g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-16); }
+  .it { display: flex; flex-direction: column; gap: var(--s-8); }
+  .it h3 { font-size: var(--fs-18); font-weight: 600; margin: 0; }
+  .it h3 a { text-decoration: none; }
+  .it h3 a:hover { text-decoration: underline; }
+  .len { margin: 0; font-size: var(--fs-14); font-weight: 600; color: var(--color-verdigris-deep); }
+  .it .muted { margin: 0; font-size: var(--fs-16); }
+  .foot { margin-top: var(--s-32); display: flex; justify-content: space-between; align-items: end; gap: var(--s-16) var(--s-48); flex-wrap: wrap; }
+  .fit { margin: 0; max-width: 46rem; font-size: var(--fs-16); }
+  @media (max-width: 960px) { .lay { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .g { grid-template-columns: 1fr; } .audit { padding: var(--s-24); } }
+</style>

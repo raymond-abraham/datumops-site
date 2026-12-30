@@ -1,0 +1,113 @@
+---
+import BookOrWrite from './BookOrWrite.astro';
+import { copy, href, type Lang } from '../i18n/copy';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const s = t.services;
+const a = s.audit;
+---
+<section class="page-hero"><div class="wrap">
+  <h1>{s.title}</h1>
+  <p class="lede">{s.lede}</p>
+  <div class="actions"><a class="btn primary" href="#book" data-track="cta_click" data-location="services-top">{t.cta.primary}</a></div>
+</div></section>
+
+<section class="section surface"><div class="wrap">
+  <div class="head"><h2>{s.matchTitle}</h2></div>
+  <div class="tw">
+    <table class="match">
+      <thead><tr><th scope="col">{s.matchCols[0]}</th><th scope="col">{s.matchCols[1]}</th></tr></thead>
+      <tbody>{s.match.map(([q, r]) => <tr><td class="q">{q}</td><td class="r">{r}</td></tr>)}</tbody>
+    </table>
+  </div>
+</div></section>
+
+<section class="section" id="audit"><div class="wrap">
+  <article class="aud">
+    <div class="main">
+      <span class="start">{a.start}</span>
+      <h2>{a.name}</h2>
+      <p class="strap">{a.strap}</p>
+      <p>{a.p}</p>
+      <h3 class="lbl">{a.getTitle}</h3>
+      <ul class="ticks">{a.get.map((g) => <li>{g}</li>)}</ul>
+    </div>
+    <div class="side">
+      <dl class="facts">{a.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+      <div class="nocrm"><p class="h">{a.noCrm.h}</p><p>{a.noCrm.p}</p></div>
+      <div class="actions">
+        <a class="btn primary" href="#book" data-track="cta_click" data-location="services-audit">{t.cta.primary}</a>
+        <a class="textlink" href={href(lang, '/audit')}>{a.link} →</a>
+      </div>
+      <p class="proof"><span>{s.proof}:</span> {a.proof.map((p) => <a href={href(lang, `/work/${p.slug}`)}>{p.title}</a>)}</p>
+    </div>
+  </article>
+</div></section>
+
+{s.items.map((i, n) => (
+  <section class={`section ${n % 2 === 0 ? 'surface' : ''}`} id={i.id}><div class="wrap svc">
+    <div>
+      <h2>{i.name}</h2>
+      <p class="strap">{i.strap}</p>
+      <p><span class="when">{i.when}</span> {i.p}</p>
+      <dl class="facts">{i.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+      <p class="proof"><span>{s.proof}:</span> {i.proof.map((p, k) => <>{k > 0 && ' · '}<a href={href(lang, `/work/${p.slug}`)}>{p.title}</a></>)}</p>
+    </div>
+    <div class="card">
+      <h3 class="lbl">{i.listTitle}</h3>
+      <ul class="ticks">{i.list.map((g) => {
+        const c = g.indexOf(': ');
+        return c > 0 ? <li><strong>{g.slice(0, c)}:</strong> {g.slice(c + 2)}</li> : <li>{g}</li>;
+      })}</ul>
+    </div>
+  </div></section>
+))}
+
+<section class="section inverse"><div class="wrap split">
+  <div><h2>{s.notTitle}</h2></div>
+  <ul class="ticks big">{s.not.map((x) => <li>{x}</li>)}</ul>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="head"><h2>{s.closeTitle}</h2></div>
+  <ol class="close">{s.close.map((c) => <li class="card"><p class="h">{c.k}</p><p class="muted">{c.v}</p></li>)}</ol>
+</div></section>
+
+<BookOrWrite lang={lang} where="services" title={t.book.auditTitle} lede={t.book.auditLede} />
+
+<style>
+  .tw { overflow-x: auto; }
+  .match { width: 100%; max-width: 900px; border-collapse: collapse; font-size: var(--fs-18); background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); }
+  .match th { text-align: left; font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); padding: var(--s-16) var(--s-24); border-bottom: 1px solid var(--color-border); }
+  .match td { padding: var(--s-16) var(--s-24); border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .match tr:last-child td { border-bottom: 0; }
+  .match .q { font-family: var(--font-display); font-size: var(--fs-22); line-height: 1.25; width: 58%; }
+  .match .r { font-weight: 600; color: var(--color-oxblood); }
+  @media (max-width: 640px) { .match thead { display: none; } .match tr { display: grid; } .match td { border: 0; padding: var(--s-8) var(--s-16); } .match tr { border-bottom: 1px solid var(--color-border); padding: var(--s-8) 0; } .match .q { width: auto; } }
+  .aud { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s-48); background: var(--color-oxblood-tint); border: 2px solid var(--color-oxblood); border-radius: var(--radius); padding: var(--s-48); }
+  .aud h2 { color: var(--color-oxblood); margin-top: var(--s-12); }
+  .start { display: inline-block; font-size: var(--fs-12); font-weight: 600; background: var(--color-oxblood); color: var(--color-paper); padding: .2rem .6rem; border-radius: 4px; }
+  .strap { font-size: var(--fs-22); font-weight: 500; line-height: 1.35; max-width: 34rem; }
+  .lbl { font-size: var(--fs-16); font-weight: 600; margin: var(--s-24) 0 var(--s-12); }
+  .card .lbl { margin-top: 0; }
+  .facts { margin: var(--s-24) 0; display: grid; gap: var(--s-16); }
+  .facts dt { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); }
+  .facts dd { margin: 0; }
+  .facts dd::first-letter { text-transform: uppercase; }
+  .side .facts { margin-top: 0; }
+  .nocrm { border-left: 3px solid var(--color-oxblood); padding-left: var(--s-16); margin-bottom: var(--s-24); }
+  .nocrm p { margin: 0; }
+  .h { font-weight: 600; margin: 0 0 var(--s-4); }
+  .proof { margin: var(--s-24) 0 0; font-size: var(--fs-16); }
+  .proof span { font-weight: 600; color: var(--color-muted); }
+  .proof a { color: var(--color-primary); font-weight: 600; }
+  .when { font-weight: 600; font-style: italic; }
+  .svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-64); align-items: start; }
+  .svc > div:first-child > p { max-width: 36rem; }
+  .split { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-64); align-items: start; }
+  .big { font-size: var(--fs-18); gap: var(--s-16); }
+  .close { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-24); }
+  .close .muted { margin: 0; }
+  @media (max-width: 960px) { .aud, .svc, .split { grid-template-columns: 1fr; gap: var(--s-32); } .aud { padding: var(--s-32) var(--s-24); } .close { grid-template-columns: 1fr; } }
+</style>

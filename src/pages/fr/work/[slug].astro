@@ -9,6 +9,6 @@ export async function getStaticPaths() {
 const { item } = Astro.props;
 const t = copy.fr;
 ---
-<Base lang="fr" title={item.title} description={item.summary} crumbs={[{ name: t.work.title, path: href('fr', '/work') }, { name: item.title, path: href('fr', `/work/${item.slug}`) }]}>
+<Base lang="fr" title={item.title} description={item.card} crumbs={[{ name: t.work.title, path: href('fr', '/work') }, { name: item.title, path: href('fr', `/work/${item.slug}`) }]}>
   <WorkDetail lang="fr" item={item} />
 </Base>

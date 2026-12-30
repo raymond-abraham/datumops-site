@@ -6,12 +6,16 @@ interface Props { lang: Lang; items: WorkItem[] }
 const { lang, items } = Astro.props;
 const t = copy[lang].work;
 ---
-<section class="section surface">
+<section class="section surface" id="work">
   <div class="wrap">
-    <div class="head row"><h2>{t.previewTitle}</h2><a class="textlink" href={href(lang, '/work')}>{t.seeAll} →</a></div>
-    <div class="grid g3">{items.slice(0, 3).map((w) => <div><WorkCard lang={lang} item={w} /></div>)}</div>
+    <div class="head row">
+      <div><h2>{t.homeTitle}</h2><p class="lede">{t.homeLede}</p></div>
+      <a class="textlink" href={href(lang, '/work')}>{t.seeAll} →</a>
+    </div>
+    <div class="grid g2">{items.map((w) => <div><WorkCard lang={lang} item={w} /></div>)}</div>
   </div>
 </section>
 <style>
-  .row { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: var(--s-16); flex-wrap: wrap; }
+  .row { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: var(--s-16) var(--s-48); flex-wrap: wrap; }
+  .row .lede { margin: 0; }
 </style>

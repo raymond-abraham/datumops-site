@@ -1,14 +1,15 @@
 ---
-import { copy, type Lang } from '../../i18n/copy';
+import { copy, href, type Lang } from '../../i18n/copy';
 interface Props { lang: Lang }
-const t = copy[Astro.props.lang].problem;
+const { lang } = Astro.props;
+const t = copy[lang].problem;
 ---
 <section class="section">
   <div class="wrap">
     <div class="head"><h2>{t.title}</h2></div>
     <div class="grid g4">
       {t.items.map((i, n) => (
-        <div class="card"><p class="num">0{n + 1}</p><h3>{i.h}</h3><p class="muted">{i.p}</p></div>
+        <div class="card"><p class="num">0{n + 1}</p><h3>{i.h}</h3><p class="muted">{i.p}</p>{n === t.items.length - 1 && <a class="textlink" href={href(lang, `/work/${t.link.slug}`)}>{t.link.text} →</a>}</div>
       ))}
     </div>
   </div>

@@ -5,29 +5,29 @@ interface Props { lang: Lang; item: WorkItem }
 const { lang, item } = Astro.props;
 const t = copy[lang];
 const w = t.work;
-const Content = item.Content;
+const parts = [
+  { h: w.context, p: item.context },
+  { h: w.problem, p: item.problem },
+  { h: w.did.replace('{name}', item.by), p: item.did },
+  { h: w.result, p: item.result },
+];
 ---
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow"><a href={href(lang, '/work')}>{w.title}</a></p>
   <h1>{item.title}</h1>
   <ul class="chips">
-    {item.sector && <li class="chip">{item.sector}</li>}
-    {item.type && <li class="chip">{w.types[item.type]}</li>}
-    {item.confidential && <li class="chip">{w.confidential}</li>}
+    <li class="chip">{item.tag}</li>
+    <li class="chip">{w.before}</li>
+    {lang === 'fr' && item.untranslated && <li class="chip">{w.untranslated}</li>}
   </ul>
-  {item.metrics.length > 0 && (
-    <dl class="stats" aria-label={w.headlines}>
-      {item.metrics.slice(0, 3).map((m) => <div><dt>{m.label}</dt><dd>{m.value}</dd></div>)}
-    </dl>
-  )}
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap body">
   <article class="prose">
-    {Content ? <Content /> : <p class="lede">{item.summary}</p>}
+    {parts.map((s) => <><h2>{s.h}</h2><p>{s.p}</p></>)}
   </article>
   <aside>
-    {item.stack.length > 0 && (<><h2 class="h">{w.stack}</h2><ul class="chips">{item.stack.map((s) => <li class="chip">{s}</li>)}</ul></>)}
-    {item.repoUrl && <p><a class="textlink" href={item.repoUrl} rel="noopener">{w.repo} ↗</a></p>}
+    {item.glance.length > 0 && (<><h2 class="h">{w.glance}</h2><ul class="ticks gl">{item.glance.map((g) => <li>{g}</li>)}</ul></>)}
+    {item.code && <p><a class="textlink" href={item.code} rel="noopener">{w.code} ↗</a></p>}
     <a class="btn primary" href={href(lang, '/contact#book')} data-track="cta_click" data-location="case">{t.cta.primary}</a>
   </aside>
 </div>
@@ -36,13 +36,12 @@ const Content = item.Content;
 <style>
   .eyebrow a { text-decoration: none; }
   .chips { margin-top: var(--s-16); }
-  .stats { display: flex; flex-wrap: wrap; gap: var(--s-48); margin: var(--s-48) 0 0; }
-  .stats div { display: flex; flex-direction: column-reverse; }
-  dd { margin: 0; font-family: var(--font-display); font-size: clamp(var(--fs-48), 6vw, var(--fs-64)); color: var(--color-oxblood); line-height: 1; }
-  dt { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); margin-top: var(--s-8); }
-  .body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s-64); align-items: start; }
+  .prose h2:first-child { margin-top: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s-64); align-items: start; }
   aside { position: sticky; top: calc(var(--header-h) + 24px); display: grid; gap: var(--s-16); justify-items: start; padding: var(--s-24); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-card); }
-  .h { font-size: var(--fs-16); margin: 0; }
+  .h { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-16); margin: 0; }
+  .gl { font-size: var(--fs-16); }
+  aside p { margin: 0; }
   @media (max-width: 900px) { .body { grid-template-columns: 1fr; } aside { position: static; } }
   .back { margin-top: var(--s-48); }
 </style>

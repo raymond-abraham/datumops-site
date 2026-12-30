@@ -1,39 +1,53 @@
 ---
-import Photo from './ui/Photo.astro';
 import Faq from './ui/Faq.astro';
 import ReportPreview from './ui/ReportPreview.astro';
 import BookOrWrite from './BookOrWrite.astro';
-import { copy, type Lang } from '../i18n/copy';
+import { copy, href, type Lang } from '../i18n/copy';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = copy[lang];
 const a = t.audit;
 ---
-<section class="page-hero"><div class="wrap ahero">
-  <div>
-    <p class="eyebrow">{t.hero.eyebrow}</p>
-    <h1>{a.title}</h1>
-    <p class="lede">{a.promise}</p>
-    <div class="actions"><a class="btn primary" href="#book" data-track="cta_click" data-location="audit-top">{t.cta.primary}</a></div>
-  </div>
-  <Photo slot="audit" lang={lang} ratio="6 / 7" eager />
+<section class="page-hero"><div class="wrap">
+  <p class="eyebrow">{t.hero.eyebrow}</p>
+  <h1>{a.title}</h1>
+  <p class="lede">{a.promise}</p>
+  <div class="actions"><a class="btn primary" href="#book" data-track="cta_click" data-location="audit-top">{t.cta.primary}</a></div>
 </div></section>
 
 <section class="section surface"><div class="wrap split">
-  <div><h2>{a.forTitle}</h2><ul class="ticks">{a.for.map((x) => <li>{x}</li>)}</ul></div>
-  <div class="card wrong"><p>{a.wrong}</p></div>
+  <div><h2>{a.forTitle}</h2><ul class="ticks big">{a.for.map((x) => <li>{x}</li>)}</ul></div>
+  <div class="card wrong"><p><strong>{a.notFor.b}</strong> {a.notFor.p}</p></div>
 </div></section>
 
 <section class="section"><div class="wrap">
   <div class="head"><h2>{a.reviewTitle}</h2></div>
-  <div class="grid g4">{a.review.map((r, i) => <div class="card"><p class="num">{String(i + 1).padStart(2, '0')}</p><h3>{r.h}</h3><p class="muted">{r.p}</p></div>)}</div>
+  <div class="groups">
+    {a.groups.map((g) => (
+      <div class="card grp">
+        <h3>{g.h}</h3>
+        <dl>{g.items.map((i) => <div><dt>{i.k}</dt><dd class="muted">{i.v}</dd></div>)}</dl>
+      </div>
+    ))}
+  </div>
 </div></section>
 
 <section class="section surface"><div class="wrap split">
-  <div><h2>{a.getTitle}</h2><ul class="ticks">{a.get.map((g) => <li>{g}</li>)}</ul></div>
-  <div><h2>{a.stepsTitle}</h2>
-    <ol class="steps">{a.steps.map((s) => <li><p class="t">{s.t}</p><h3>{s.h}</h3><p class="muted">{s.p}</p></li>)}</ol>
+  <div>
+    <h2>{a.getTitle}</h2>
+    <ul class="ticks big">{a.get.map((g) => <li><strong>{g.k}:</strong> {g.v}</li>)}</ul>
   </div>
+  <div>
+    <h2>{a.stepsTitle}</h2>
+    <ol class="steps">{a.steps.map((s) => <li><p class="t">{s.t}</p><h3>{s.h}</h3><p class="muted">{s.p}</p></li>)}</ol>
+    <p class="need"><strong>{a.need.k}:</strong> {a.need.v}</p>
+    <p class="muted short">{a.short}</p>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="head"><h2>{a.sampleTitle}</h2><p class="lede">{a.sampleLede}</p></div>
+  <div class="rp-wrap"><ReportPreview lang={lang} showLink={false} /></div>
 </div></section>
 
 <section class="section inverse"><div class="wrap">
@@ -41,33 +55,53 @@ const a = t.audit;
   <ul class="ticks big three">{a.access.map((x) => <li>{x}</li>)}</ul>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <div class="head"><h2>{t.sampleReport.title}</h2><p class="lede">{t.sampleReport.lede}</p></div>
-  <div class="sr">
-    <ReportPreview lang={lang} showLink={false} />
-    <div class="price card"><h3>{a.priceTitle}</h3><p class="muted">{a.price}</p></div>
+<section class="section" id="price"><div class="wrap">
+  <div class="head"><h2>{a.priceTitle}</h2><p class="lede">{a.priceLede}</p></div>
+  <div class="price">
+    <div class="card pcard">
+      <p><strong>{a.priceSets.k}:</strong> {a.priceSets.v}</p>
+      <h3>{a.inclTitle}</h3>
+      <ul class="ticks">{a.incl.map((x) => <li>{x}</li>)}</ul>
+      <p class="exact">{a.exact}</p>
+      <a class="btn primary" href="#book" data-track="cta_click" data-location="audit-price">{t.cta.primary}</a>
+    </div>
+    <div class="why">
+      <h3>{a.whyFree.q}</h3>
+      <p class="muted">{a.whyFree.a}</p>
+    </div>
   </div>
 </div></section>
 
 <section class="section surface"><div class="wrap">
+  <div class="head"><h2>{a.nextTitle}</h2><p class="lede">{a.nextLede}</p></div>
+  <table class="next">
+    <thead><tr><th scope="col">{a.nextCols[0]}</th><th scope="col">{a.nextCols[1]}</th></tr></thead>
+    <tbody>{a.next.map(([f, h]) => <tr><td>{f}</td><td class="r">{h}</td></tr>)}</tbody>
+  </table>
+  <p class="more"><a class="textlink" href={href(lang, '/services')}>{a.nextLink} →</a></p>
+</div></section>
+
+<section class="section"><div class="wrap">
   <div class="head faqhead"><h2>{a.faqTitle}</h2></div>
   <div class="list"><Faq items={a.faq} group="audit-faq" /></div>
 </div></section>
 
-<BookOrWrite lang={lang} where="audit" tone="plain" />
+<BookOrWrite lang={lang} where="audit" title={t.book.auditTitle} lede={t.book.auditLede} />
 
 <style>
-  .ahero { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s-64); align-items: center; }
-  .ahero .lede { margin-bottom: var(--s-32); }
-  @media (max-width: 900px) { .ahero { grid-template-columns: 1fr; } .ahero :global(.photo) { max-width: 420px; } }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-64); align-items: start; }
-  .sr { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: var(--s-48); align-items: start; }
   .faqhead { margin-bottom: var(--s-32); }
   .list { max-width: 880px; }
+  .rp-wrap { max-width: 880px; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-32); }
-  @media (max-width: 900px) { .split, .sr { grid-template-columns: 1fr; gap: var(--s-32); } .three { grid-template-columns: 1fr; gap: var(--s-16); } }
+  .big { font-size: var(--fs-18); gap: var(--s-16); }
   .wrong { border-left: 3px solid var(--color-oxblood); align-self: center; }
-  .wrong p { font-weight: 500; }
+  .groups { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-24); align-items: start; }
+  .grp h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-28); margin-bottom: var(--s-16); }
+  .grp dl { margin: 0; display: grid; gap: var(--s-16); }
+  .grp dt { font-weight: 600; }
+  .grp dd { margin: 0; font-size: var(--fs-16); }
+  .grp dd::first-letter { text-transform: uppercase; }
   .steps { list-style: none; margin: 0; padding: 0; }
   .steps li { position: relative; padding: 0 0 var(--s-24) var(--s-32); border-left: 2px solid var(--color-border); margin-left: 6px; }
   .steps li:last-child { border-color: transparent; padding-bottom: 0; }
@@ -75,5 +109,20 @@ const a = t.audit;
   .steps .t { font-size: var(--fs-14); font-weight: 600; color: var(--color-verdigris-deep); margin: 0 0 2px; }
   .steps h3 { margin-bottom: 4px; }
   .steps p.muted { font-size: var(--fs-16); margin: 0; }
-  .big { font-size: var(--fs-18); gap: var(--s-16); }
+  .need { margin: var(--s-32) 0 var(--s-8); }
+  .short { font-size: var(--fs-16); }
+  .price { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s-48); align-items: start; }
+  .pcard { border: 2px solid var(--color-oxblood); padding: var(--s-32); }
+  .pcard h3 { margin-top: var(--s-24); font-size: var(--fs-18); font-weight: 600; }
+  .pcard .exact { font-weight: 600; margin: var(--s-24) 0 var(--s-16); }
+  .why h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-28); }
+  .next { width: 100%; max-width: 900px; border-collapse: collapse; background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: var(--fs-18); }
+  .next th { text-align: left; font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); padding: var(--s-16) var(--s-24); border-bottom: 1px solid var(--color-border); }
+  .next td { padding: var(--s-16) var(--s-24); border-bottom: 1px solid var(--color-border); vertical-align: top; }
+  .next tr:last-child td { border-bottom: 0; }
+  .next .r { font-weight: 600; color: var(--color-oxblood); }
+  .more { margin-top: var(--s-24); }
+  @media (max-width: 960px) { .groups { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .split, .price { grid-template-columns: 1fr; gap: var(--s-32); } .three { grid-template-columns: 1fr; gap: var(--s-16); } }
+  @media (max-width: 640px) { .next thead { display: none; } .next tr { display: grid; padding: var(--s-8) 0; border-bottom: 1px solid var(--color-border); } .next td { border: 0; padding: var(--s-4) var(--s-16); } }
 </style>

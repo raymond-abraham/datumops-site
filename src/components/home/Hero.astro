@@ -13,9 +13,8 @@ const t = copy[lang];
       <p class="lede">{t.hero.sub}</p>
       <div class="actions">
         <a class="btn primary" href="#book" data-track="cta_click" data-location="hero">{t.cta.primary}</a>
-        <a class="textlink" href={href(lang, '/audit')}>{t.cta.secondary} →</a>
+        <a class="textlink" href={href(lang, '/services')}>{t.cta.secondary} →</a>
       </div>
-      <p class="trust muted">{t.hero.trust}</p>
     </div>
     <div class="vis"><SystemDiagram lang={lang} /></div>
   </div>
@@ -26,5 +25,4 @@ const t = copy[lang];
   @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; gap: var(--s-48); } .hero { padding-block: var(--s-48) var(--s-64); } }
   h1 { max-width: 20ch; }
   .lede { margin-bottom: var(--s-32); }
-  .trust { margin-top: var(--s-24); font-size: var(--fs-14); font-weight: 500; }
 </style>

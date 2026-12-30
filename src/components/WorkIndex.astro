@@ -9,8 +9,7 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const w = t.work;
 const items = await getWork(lang);
-const sectors = [...new Set(items.map((i) => i.sector).filter(Boolean))] as string[];
-const types = [...new Set(items.map((i) => i.type).filter(Boolean))] as string[];
+const tags = [...new Set(items.map((i) => i.tag))];
 ---
 <PageHero title={w.title} lede={w.lede} />
 <section class="section" style="padding-top:0">
@@ -25,24 +24,15 @@ const types = [...new Set(items.map((i) => i.type).filter(Boolean))] as string[]
       </div>
     ) : (
       <>
-        {(sectors.length > 1 || types.length > 1) && (
+        {tags.length > 1 && (
           <div class="filters" role="group" aria-label={w.filterLabel}>
-            {sectors.length > 1 && (
-              <div class="fg"><span class="fl">{w.sector}</span>
-                <button type="button" class="chip f" data-k="sector" data-v="" aria-pressed="true">{w.all}</button>
-                {sectors.map((s) => <button type="button" class="chip f" data-k="sector" data-v={s} aria-pressed="false">{s}</button>)}
-              </div>
-            )}
-            {types.length > 1 && (
-              <div class="fg"><span class="fl">{w.type}</span>
-                <button type="button" class="chip f" data-k="type" data-v="" aria-pressed="true">{w.all}</button>
-                {types.map((s) => <button type="button" class="chip f" data-k="type" data-v={s} aria-pressed="false">{w.types[s]}</button>)}
-              </div>
-            )}
+            <span class="fl">{w.tagLabel}</span>
+            <button type="button" class="chip f" data-v="" aria-pressed="true">{w.all}</button>
+            {tags.map((s) => <button type="button" class="chip f" data-v={s} aria-pressed="false">{s}</button>)}
           </div>
         )}
         <div class="grid g3" id="work-grid">
-          {items.map((i) => <div class="it" data-sector={i.sector ?? ''} data-type={i.type ?? ''}><WorkCard lang={lang} item={i} /></div>)}
+          {items.map((i) => <div class="it" data-tag={i.tag}><WorkCard lang={lang} item={i} /></div>)}
         </div>
         <p class="muted nomatch" hidden>{w.noMatch}</p>
       </>
@@ -50,31 +40,25 @@ const types = [...new Set(items.map((i) => i.type).filter(Boolean))] as string[]
   </div>
 </section>
 <script>
-  const state: Record<string, string> = { sector: '', type: '' };
   const btns = document.querySelectorAll<HTMLButtonElement>('.filters .f');
-  const apply = () => {
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.v!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     let shown = 0;
     document.querySelectorAll<HTMLElement>('#work-grid .it').forEach((el) => {
-      const ok = (!state.sector || el.dataset.sector === state.sector) && (!state.type || el.dataset.type === state.type);
+      const ok = !v || el.dataset.tag === v;
       el.hidden = !ok; if (ok) shown++;
     });
     const nm = document.querySelector<HTMLElement>('.nomatch'); if (nm) nm.hidden = shown > 0;
-  };
-  btns.forEach((b) => b.addEventListener('click', () => {
-    state[b.dataset.k!] = b.dataset.v!;
-    btns.forEach((x) => x.dataset.k === b.dataset.k && x.setAttribute('aria-pressed', String(x === b)));
-    apply();
   }));
 </script>
 <style>
   .empty { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--s-64); align-items: center; }
   .empty .lede { margin-bottom: var(--s-24); }
   @media (max-width: 900px) { .empty { grid-template-columns: 1fr; } }
-  .filters { display: grid; gap: var(--s-12); margin-bottom: var(--s-32); }
-  .fg { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; }
-  .fl { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); min-width: 4.5rem; }
-  .f { cursor: pointer; min-height: 40px; font: inherit; font-size: var(--fs-14); font-weight: 600; }
-  .f { border: 1px solid transparent; }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; margin-bottom: var(--s-32); }
+  .fl { font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); min-width: 3.5rem; }
+  .f { cursor: pointer; min-height: 40px; font: inherit; font-size: var(--fs-14); font-weight: 600; border: 1px solid transparent; }
   .f[aria-pressed='true'] { background: var(--color-verdigris-deep); color: var(--color-paper); }
   .it[hidden] { display: none; }
 </style>

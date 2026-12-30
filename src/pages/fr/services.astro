@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServicesPage from '../../components/ServicesPage.astro';
+import { copy, href } from '../../i18n/copy';
+const t = copy.fr;
+---
+<Base lang="fr" title={t.services.metaTitle} description={t.services.lede} crumbs={[{ name: t.services.metaTitle, path: href('fr', '/services') }]}><ServicesPage lang="fr" /></Base>

@@ -1,6 +1,5 @@
 ---
 import { copy, type Lang } from '../../i18n/copy';
-import { FLAGS } from '../../config';
 import { PLATFORMS } from '../../data/platforms';
 interface Props { lang: Lang }
 const t = copy[Astro.props.lang].platforms;
@@ -17,9 +16,6 @@ const t = copy[Astro.props.lang].platforms;
       )))}
     </ul>
   </div>
-  {FLAGS.showClientLogos && t.clients.length > 0 && (
-    <div class="wrap clients"><p class="lbl">{t.clientsTitle}</p><ul>{t.clients.map((c) => <li>{c}</li>)}</ul></div>
-  )}
 </section>
 <style>
   .strip { padding-block: var(--s-32) var(--s-48); }
