@@ -12,7 +12,7 @@ const t = copy[lang].work;
   </p>
   <h3>{item.title}</h3>
   <p class="muted line">{item.card}</p>
-  <p class="who">{t.before} · {item.by}</p>
+  <p class="more">{t.more} <span aria-hidden="true">→</span></p>
 </a>
 <style>
   .wc { display: flex; flex-direction: column; gap: var(--s-12); text-decoration: none; transition: border-color .15s, transform .15s; height: 100%; }
@@ -20,5 +20,7 @@ const t = copy[lang].work;
   .tags { display: flex; gap: var(--s-8); flex-wrap: wrap; margin: 0; }
   h3 { margin: 0; }
   .line { margin: 0; }
-  .who { margin: auto 0 0; padding-top: var(--s-12); border-top: 1px solid var(--color-border); font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); }
+  .more { margin: auto 0 0; padding-top: var(--s-12); font-weight: 600; color: var(--color-primary); display: inline-flex; gap: .35rem; align-items: center; }
+  .more span { transition: transform .15s; }
+  .wc:hover .more span { transform: translateX(3px); }
 </style>

@@ -101,6 +101,7 @@ const en = {
     before: 'Before DatumOps',
     by: 'By',
     code: 'View the code',
+    more: 'See more',
     context: 'Context', problem: 'Problem', did: 'What {name} did', result: 'Result', glance: 'At a glance',
     back: 'All work',
     untranslated: '[[FR]]',
