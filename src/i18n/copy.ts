@@ -48,6 +48,7 @@ const en = {
     },
   },
   platforms: { title: 'Tools we have worked in', list: TOOLS },
+  brands: { title: 'Our team’s experience includes' },
   problem: {
     title: 'You raised. Your CRM didn’t get the memo.',
     items: [
@@ -90,7 +91,7 @@ const en = {
   work: {
     title: 'Work',
     lede: 'Projects our founders worked on before DatumOps. We say who did what, and we leave out anything confidential.',
-    homeTitle: 'Work we did before DatumOps',
+    homeTitle: 'Our work',
     homeLede: 'We are a new company, not new to this. These are projects our founders worked on in previous roles.',
     seeAll: 'See all work',
     all: 'All',
@@ -102,7 +103,7 @@ const en = {
     by: 'By',
     code: 'View the code',
     more: 'See more',
-    context: 'Context', problem: 'Problem', did: 'What {name} did', result: 'Result', glance: 'At a glance',
+    context: 'Context', problem: 'Problem', did: 'What we did', result: 'Result', glance: 'At a glance',
     back: 'All work',
     untranslated: '[[FR]]',
   },
@@ -408,6 +409,7 @@ const fr: Copy = {
     },
   },
   platforms: { title: mx(en.platforms.title), list: TOOLS },
+  brands: mx(en.brands),
   problem: {
     title: 'Vous avez levé des fonds. Votre CRM n’est pas au courant.',
     items: [

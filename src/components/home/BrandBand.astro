@@ -1,0 +1,33 @@
+---
+// "Our team's experience includes": companies where the founders worked before DatumOps.
+// These are past employers, not DatumOps clients. Logos belong to their owners.
+import { copy, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang }
+const t = copy[Astro.props.lang].brands;
+const BRANDS = [
+  { name: 'cozycozy', file: 'cozycozy.svg', h: 28 },
+  { name: 'Bandai Namco', file: 'bandai-namco.svg', h: 30 },
+  { name: 'Danone', file: 'danone.svg', h: 36 },
+  { name: 'BluElement Technologies', file: 'bluelement.svg', h: 38 },
+  { name: 'Classic Global', file: 'classic-global.svg', h: 36 },
+];
+---
+<section class="brands" aria-labelledby="brands-h">
+  <div class="wrap">
+    <p class="lbl" id="brands-h">{t.title}</p>
+    <ul>
+      {BRANDS.map((b) => (
+        <li><img src={`/logos/brands/${b.file}`} alt={b.name} height={b.h} style={`height:${b.h}px`} loading="eager" decoding="async" /></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .brands { padding-block: var(--s-24) 0; }
+  .lbl { margin: 0 0 var(--s-16); font-size: var(--fs-14); font-weight: 600; color: var(--color-muted); }
+  ul { list-style: none; margin: 0; padding: var(--s-24) 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-24) var(--s-48); border-top: 1px solid var(--color-line); border-bottom: 1px solid var(--color-line); }
+  li { display: flex; align-items: center; }
+  img { width: auto; filter: grayscale(1) contrast(1.1); opacity: .7; transition: filter .25s, opacity .25s; }
+  li:hover img { filter: none; opacity: 1; }
+  @media (max-width: 760px) { ul { justify-content: center; gap: var(--s-24) var(--s-32); } img { transform: scale(.85); } }
+</style>
