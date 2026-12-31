@@ -9,7 +9,7 @@ export const BRAND = 'DatumOps';
 export const SITE_URL = 'https://datumops.fr';
 
 /** TODO: confirm this inbox exists before launch. */
-export const CONTACT_EMAIL = 'hello@datumops.fr';
+export const CONTACT_EMAIL = 'contact@datumops.fr';
 
 /** TODO: free key from https://web3forms.com. Empty → the form is replaced by an email button. */
 export const WEB3FORMS_ACCESS_KEY = '';
