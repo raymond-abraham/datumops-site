@@ -133,9 +133,9 @@ const en = {
     lede: 'Three founders. You speak to the people doing the work.',
     linkedin: 'LinkedIn',
     people: [
-      { key: 'raymond', name: 'Raymond Abraham', role: 'Co-founder · CRM and marketing operations', bio: 'Four years in CRM and marketing operations at a travel search platform, a video-game publisher and a B2B tech firm. Focused on measurement, attribution and lead-to-revenue pipelines.', photo: '' },
-      { key: 'ashwini', name: 'Ashwini Iangrai', role: 'Co-founder · Data operations expert', bio: 'Five years in B2B sales, account management and project delivery for international trade shows, then HR data and reporting at a global food company. Personally closed 130+ exhibitor bookings and supported a 76% exhibitor return rate between show editions. Works in Power BI, SQL, HubSpot and Excel.', photo: '' },
-      { key: 'ramya', name: 'Ramya SB', role: 'Co-founder · Growth and demand generation', bio: 'Nearly ten years in B2B marketing across industrial manufacturing, EdTech and deeptech. Runs demand generation end to end: segmentation, funnels, webinars and lead qualification.', photo: '' },
+      { key: 'raymond', name: 'Raymond Abraham', role: 'CRM & Marketing Automation Consultant · Co‑founder', bio: 'Four years in CRM and marketing operations at a travel search platform, a video-game publisher and a B2B tech firm. Focused on measurement, attribution and lead-to-revenue pipelines.', photo: '' },
+      { key: 'ashwini', name: 'Ashwini Iangrai', role: 'CRM & Data Consultant · Co‑founder', bio: 'Five years in B2B sales, account management and project delivery for international trade shows, then HR data and reporting at a global food company. Personally closed 130+ exhibitor bookings and supported a 76% exhibitor return rate between show editions. Works in Power BI, SQL, HubSpot and Excel.', photo: '' },
+      { key: 'ramya', name: 'Ramya SB', role: 'Growth & Demand Generation Consultant · Co‑founder', bio: 'Nearly ten years in B2B marketing across industrial manufacturing, EdTech and deeptech. Runs demand generation end to end: segmentation, funnels, webinars and lead qualification.', photo: '' },
     ],
   },
   faq: {
@@ -458,9 +458,9 @@ const fr: Copy = {
     lede: mx(en.team.lede),
     linkedin: 'LinkedIn',
     people: [
-      { key: 'raymond', name: 'Raymond Abraham', role: 'Cofondateur · CRM et marketing ops', bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
+      { key: 'raymond', name: 'Raymond Abraham', role: mx(en.team.people[0].role), bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
       { key: 'ashwini', name: 'Ashwini Iangrai', role: mx(en.team.people[1].role), bio: mx(en.team.people[1].bio), photo: '' },
-      { key: 'ramya', name: 'Ramya SB', role: 'Cofondatrice · Growth et génération de demande', bio: mx(en.team.people[2].bio), photo: '' },
+      { key: 'ramya', name: 'Ramya SB', role: mx(en.team.people[2].role), bio: mx(en.team.people[2].bio), photo: '' },
     ],
   },
   faq: { title: 'Les questions avant de réserver', items: mx(en.faq.items) },
