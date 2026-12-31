@@ -461,7 +461,7 @@ const fr: Copy = {
     title: 'Avec qui vous travaillez',
     lede: mx(en.team.lede),
     linkedin: 'LinkedIn',
-    more: 'Lire la suite',
+    more: mx('Read more'),
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: mx(en.team.people[0].role), bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
       { key: 'ashwini', name: 'Ashwini Iangrai', role: mx(en.team.people[1].role), bio: mx(en.team.people[1].bio), photo: '' },
