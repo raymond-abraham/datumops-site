@@ -18,12 +18,12 @@ const { lang } = Astro.props;
 const home = (await getWork(lang)).filter((w) => w.home).slice(0, 4);
 ---
 <Hero lang={lang} />
-<BrandBand lang={lang} />
 <PlatformStrip lang={lang} />
 <Problem lang={lang} />
 {home.length > 0 && <WorkPreview lang={lang} items={home} />}
 <Offerings lang={lang} />
 <SampleReport lang={lang} />
+<BrandBand lang={lang} />
 <Comparison lang={lang} />
 <Team lang={lang} />
 <HomeFaq lang={lang} />
