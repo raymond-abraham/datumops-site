@@ -24,7 +24,7 @@ const home = (await getWork(lang)).filter((w) => w.home).slice(0, 4);
 <Offerings lang={lang} />
 <SampleReport lang={lang} />
 <BrandBand lang={lang} />
-<Comparison lang={lang} />
+<Comparison lang={lang} rows={[0, 1, 4]} />
 <Team lang={lang} />
 <HomeFaq lang={lang} />
 <BookOrWrite lang={lang} where="home" />

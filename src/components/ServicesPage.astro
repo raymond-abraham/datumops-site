@@ -1,5 +1,6 @@
 ---
 import BookOrWrite from './BookOrWrite.astro';
+import Comparison from './home/Comparison.astro';
 import { copy, href, type Lang } from '../i18n/copy';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -64,7 +65,9 @@ const a = s.audit;
   </div></section>
 ))}
 
-<section class="section inverse"><div class="wrap split">
+<Comparison lang={lang} id="compare" />
+
+<section class="section surface"><div class="wrap split">
   <div><h2>{s.notTitle}</h2></div>
   <ul class="ticks big">{s.not.map((x) => <li>{x}</li>)}</ul>
 </div></section>

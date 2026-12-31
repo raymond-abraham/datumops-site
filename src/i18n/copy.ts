@@ -77,6 +77,8 @@ const en = {
     title: 'A better hire than a hire',
     lede: 'You need CRM done properly. Here is how the usual options compare.',
     caption: 'Comparison of DatumOps, a full-time hire and a large agency',
+    more: 'See the full comparison',
+    show: 'Compare with',
     rowHead: 'What matters',
     cols: ['DatumOps', 'Full-time hire', 'Large agency'],
     yes: 'Yes', no: 'No', partly: 'Partly',
@@ -112,6 +114,7 @@ const en = {
     lede: 'An example of the findings page. The company is invented; the format is what you would receive.',
     label: 'Illustrative sample, not a client report',
     link: 'See what the audit covers',
+    fullLink: 'See the full sample',
     doc: {
       kicker: 'CRM Audit · Excerpt',
       company: 'Example company · Seed-stage DTC brand',
@@ -132,6 +135,7 @@ const en = {
     title: 'Who you work with',
     lede: 'Three founders. You speak to the people doing the work.',
     linkedin: 'LinkedIn',
+    more: 'Read more',
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: 'CRM & Marketing Automation Consultant · Co‑founder', bio: 'Four years in CRM and marketing operations at a travel search platform, a video-game publisher and a B2B tech firm. Focused on measurement, attribution and lead-to-revenue pipelines.', photo: '' },
       { key: 'ashwini', name: 'Ashwini Iangrai', role: 'CRM & Data Consultant · Co‑founder', bio: 'Five years in B2B sales, account management and project delivery for international trade shows, then HR data and reporting at a global food company. Personally closed 130+ exhibitor bookings and supported a 76% exhibitor return rate between show editions. Works in Power BI, SQL, HubSpot and Excel.', photo: '' },
@@ -141,11 +145,9 @@ const en = {
   faq: {
     title: 'Questions people ask before booking',
     items: [
-      { q: 'Do you need access to our customer data?', a: 'No. We review how your systems are set up. Read-only access or screen-share is enough, and we never export customer records.' },
       { q: 'How much does it cost?', a: 'The audit starts at €900 excl. VAT. It is one fixed price, set by your company size and the number of tools we review. You get the exact figure on the first call, and it doesn’t change once we start.' },
       { q: 'How long does an audit take?', a: '5 to 10 working days, from kick-off to the walkthrough call, depending on how many tools we review.' },
       { q: 'What happens after the audit?', a: 'You keep the report and the fix list. Use them yourselves, or ask us to do the work. There is no obligation.' },
-      { q: 'Do you work in English and French?', a: 'Yes. Calls, reports and documentation in either language.' },
     ],
   },
   insights: {
@@ -355,6 +357,7 @@ const en = {
       { q: 'Can you audit only one tool?', a: 'Yes, but most problems sit between tools, so we recommend looking at the whole path from lead to revenue.' },
       { q: 'We are in the middle of a migration. Is this a bad time?', a: 'No, it is a good checkpoint. We review the old and new set-up and flag what should not move across.' },
       { q: 'Do we have to hire you afterwards?', a: 'No. The report is written so your own team, or anyone else, can use it.' },
+      { q: 'Do you work in English and French?', a: 'Yes. Calls, reports and documentation in either language.' },
     ],
   },
   contact: {
@@ -437,6 +440,7 @@ const fr: Copy = {
     lede: mx(en.sampleReport.lede),
     label: 'Exemple fictif, pas un rapport client',
     link: 'Le contenu de l’audit',
+    fullLink: mx('See the full sample'),
     doc: {
       kicker: 'Audit CRM · Extrait',
       company: 'Entreprise fictive · Marque DTC en phase seed',
@@ -457,6 +461,7 @@ const fr: Copy = {
     title: 'Avec qui vous travaillez',
     lede: mx(en.team.lede),
     linkedin: 'LinkedIn',
+    more: 'Lire la suite',
     people: [
       { key: 'raymond', name: 'Raymond Abraham', role: mx(en.team.people[0].role), bio: 'Quatre ans de CRM et de marketing ops pour un comparateur de voyages, un éditeur de jeux vidéo et une entreprise tech B2B. Spécialiste de la mesure, de l’attribution et des pipelines du lead au chiffre d’affaires.', photo: '' },
       { key: 'ashwini', name: 'Ashwini Iangrai', role: mx(en.team.people[1].role), bio: mx(en.team.people[1].bio), photo: '' },

@@ -1,7 +1,7 @@
 ---
 import { copy, href, type Lang } from '../../i18n/copy';
-interface Props { lang: Lang; showLink?: boolean }
-const { lang, showLink = true } = Astro.props;
+interface Props { lang: Lang; showLink?: boolean; compact?: boolean }
+const { lang, showLink = true, compact = false } = Astro.props;
 const r = copy[lang].sampleReport;
 const d = r.doc;
 const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 'lo' : 'md');
@@ -22,7 +22,7 @@ const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 
       <table>
         <thead><tr>{d.cols.map((c) => <th scope="col">{c}</th>)}</tr></thead>
         <tbody>
-          {d.findings.map((f) => (
+          {(compact ? d.findings.slice(0, 2) : d.findings).map((f) => (
             <tr>
               <td class="area">{f[0]}</td>
               <td>{f[1]}</td>
@@ -35,7 +35,7 @@ const lvl = (v: string) => (/High|Fort/.test(v) ? 'hi' : /Low|Faible/.test(v) ? 
       <footer>DatumOps · {d.page}</footer>
     </article>
   </div>
-  {showLink && <p class="go"><a class="textlink" href={href(lang, '/audit')}>{r.link} →</a></p>}
+  {showLink && <p class="go"><a class="textlink" href={compact ? href(lang, '/audit#sample') : href(lang, '/audit')}>{compact ? r.fullLink : r.link} →</a></p>}
 </div>
 <style>
   .sheets { position: relative; padding: 0 18px 18px 0; }

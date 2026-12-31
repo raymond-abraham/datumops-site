@@ -6,11 +6,14 @@ const { lang } = Astro.props;
 const t = copy[lang].sampleReport;
 ---
 <section class="section surface">
-  <div class="wrap">
+  <div class="wrap sr">
     <div class="head"><h2>{t.title}</h2><p class="lede">{t.lede}</p></div>
-    <div class="rp-wrap"><ReportPreview lang={lang} /></div>
+    <div class="rp-wrap"><ReportPreview lang={lang} compact /></div>
   </div>
 </section>
 <style>
   .rp-wrap { max-width: 880px; }
+  .sr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: var(--s-48); align-items: center; }
+  .sr .head { margin: 0; }
+  @media (max-width: 960px) { .sr { grid-template-columns: 1fr; gap: var(--s-24); } }
 </style>

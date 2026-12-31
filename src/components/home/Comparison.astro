@@ -1,31 +1,48 @@
 ---
-import { copy, type Lang } from '../../i18n/copy';
-interface Props { lang: Lang }
-const c = copy[Astro.props.lang].comparison;
+import { copy, href, type Lang } from '../../i18n/copy';
+interface Props { lang: Lang; rows?: number[]; id?: string; tone?: 'inverse' | 'plain' }
+const { lang, rows, id, tone = 'inverse' } = Astro.props;
+const c = copy[lang].comparison;
+const list = rows ? rows.map((i) => c.rows[i]) : c.rows;
 const mark = (k: number) => (k === 1 ? ['✓', 'y', c.yes] : k === 0 ? ['✗', 'n', c.no] : ['~', 'p', c.partly]);
 ---
-<section class="section inverse">
+<section class={`section ${tone === 'inverse' ? 'inverse' : ''} cmp`} id={id}>
   <div class="wrap">
     <div class="head"><h2>{c.title}</h2><p class="lede">{c.lede}</p></div>
+    <div class="pick" role="group" aria-label={c.show}>
+      <span>{c.show}</span>
+      <button type="button" data-alt="1" aria-pressed="true">{c.cols[1]}</button>
+      <button type="button" data-alt="2" aria-pressed="false">{c.cols[2]}</button>
+    </div>
     <div class="tw">
-      <table>
+      <table data-alt="1">
         <caption class="sr-only">{c.caption}</caption>
         <thead><tr><th scope="col">{c.rowHead}</th>{c.cols.map((h, i) => <th scope="col" class={i === 0 ? 'us' : ''}>{h}</th>)}</tr></thead>
         <tbody>
-          {c.rows.map((r) => (
+          {list.map((r) => (
             <tr>
               <th scope="row">{r.label}</th>
               {r.cells.map(([k, txt], i) => {
                 const [sym, cls, sr] = mark(k);
-                return <td class={i === 0 ? 'us' : ''} data-col={c.cols[i]}><span class={`m ${cls}`} aria-hidden="true">{sym}</span><span class="sr-only">{sr}: </span>{txt}</td>;
+                return <td class={i === 0 ? 'us' : ''} data-i={i} data-col={c.cols[i]}><span class={`m ${cls}`} aria-hidden="true">{sym}</span><span class="sr-only">{sr}: </span>{txt}</td>;
               })}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+    {rows && <p class="more"><a class="textlink" href={href(lang, '/services#compare')}>{c.more} →</a></p>}
   </div>
 </section>
+<script>
+  document.querySelectorAll<HTMLElement>('.cmp').forEach((sec) => {
+    const table = sec.querySelector('table')!;
+    sec.querySelectorAll<HTMLButtonElement>('.pick button').forEach((b, _, all) => b.addEventListener('click', () => {
+      table.dataset.alt = b.dataset.alt!;
+      all.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+  });
+</script>
 <style>
   table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--fs-16); }
   th, td { text-align: left; padding: var(--s-16); border-bottom: 1px solid var(--color-inverse-line); vertical-align: top; }
@@ -40,12 +57,20 @@ const mark = (k: number) => (k === 1 ? ['✓', 'y', c.yes] : k === 0 ? ['✗', '
   .m.y { background: var(--color-verdigris); color: var(--color-ink); }
   .m.n { background: #3A3330; color: var(--color-inverse-muted); }
   .m.p { background: transparent; border: 1.5px solid #6E6460; color: var(--color-inverse-muted); }
+  .more { margin-top: var(--s-24); }
+  .more .textlink { color: var(--color-paper); }
+  .pick { display: none; }
   @media (max-width: 760px) {
+    .pick { display: flex; flex-wrap: wrap; gap: var(--s-8); align-items: center; margin-bottom: var(--s-16); font-size: var(--fs-14); color: var(--color-inverse-muted); }
+    .pick button { font: inherit; font-weight: 600; color: var(--color-paper); background: transparent; border: 1px solid var(--color-inverse-line); border-radius: 99px; padding: .4rem .85rem; min-height: 40px; cursor: pointer; }
+    .pick button[aria-pressed='true'] { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
     thead { display: none; }
-    tr { display: grid; padding: var(--s-16) 0; border-bottom: 1px solid var(--color-inverse-line); }
-    th, td { border: 0; padding: 6px 0; width: auto !important; }
-    tbody th { font-size: var(--fs-18); padding-bottom: var(--s-8); }
-    td::before { content: attr(data-col); display: block; font-size: var(--fs-14); font-weight: 600; color: var(--color-inverse-muted); }
-    td.us { background: var(--color-inverse-raise); padding: 10px 12px; border-radius: var(--radius); }
+    tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); padding: var(--s-16) 0; border-bottom: 1px solid var(--color-inverse-line); }
+    tbody th { grid-column: 1 / -1; font-size: var(--fs-18); padding: 0 0 var(--s-4); border: 0; width: auto !important; }
+    td { border: 0; padding: 10px 12px; font-size: var(--fs-14); border-radius: var(--radius); }
+    td::before { content: attr(data-col); display: block; font-size: var(--fs-12); font-weight: 600; color: var(--color-inverse-muted); margin-bottom: 4px; }
+    td .m { width: 18px; height: 18px; font-size: 11px; margin-right: 6px; }
+    td:not(.us) { background: rgba(255,255,255,.04); }
+    table[data-alt='1'] td[data-i='2'], table[data-alt='2'] td[data-i='1'] { display: none; }
   }
 </style>

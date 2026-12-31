@@ -18,7 +18,7 @@ const o = t.offers;
       </article>
       <div class="then">
         <p class="lbl">{o.then}</p>
-        <ul class="g">
+        <ul class="g swipe">
           {o.items.map((i) => (
             <li class="card it">
               <h3><a href={href(lang, `/services#${i.id}`)}>{i.name}</a></h3>
@@ -57,5 +57,7 @@ const o = t.offers;
   .foot { margin-top: var(--s-32); display: flex; justify-content: space-between; align-items: end; gap: var(--s-16) var(--s-48); flex-wrap: wrap; }
   .fit { margin: 0; max-width: 46rem; font-size: var(--fs-16); }
   @media (max-width: 960px) { .lay { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .g { grid-template-columns: 1fr; } .audit { padding: var(--s-24); } }
+  .lay > * { min-width: 0; }
+  @media (max-width: 760px) { .g.swipe { margin-inline: -20px; padding: 0 20px 12px; scroll-padding-inline: 20px; } }
+  @media (max-width: 560px) { .audit { padding: var(--s-24); } }
 </style>

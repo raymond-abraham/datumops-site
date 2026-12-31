@@ -12,7 +12,7 @@ const t = copy[lang].work;
       <div><h2>{t.homeTitle}</h2><p class="lede">{t.homeLede}</p></div>
       <a class="textlink" href={href(lang, '/work')}>{t.seeAll} →</a>
     </div>
-    <div class="grid g2">{items.map((w) => <div><WorkCard lang={lang} item={w} /></div>)}</div>
+    <div class="grid g4 swipe">{items.map((w) => <div><WorkCard lang={lang} item={w} /></div>)}</div>
   </div>
 </section>
 <style>

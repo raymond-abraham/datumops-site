@@ -1,28 +1,47 @@
 ---
 import { TEAM_LINKS } from '../../config';
-interface Props { person: { key: string; name: string; role: string; bio: string; photo: string }; linkedinLabel: string }
-const { person: p, linkedinLabel } = Astro.props;
+interface Props { person: { key: string; name: string; role: string; bio: string; photo: string }; linkedinLabel: string; moreLabel?: string }
+const { person: p, linkedinLabel, moreLabel = 'Read more' } = Astro.props;
 const link = (TEAM_LINKS as Record<string, string>)[p.key];
 const initials = p.name.split(' ').map((w) => w[0]).join('');
+const cut = p.bio.indexOf('. ');
+const first = cut > 0 ? p.bio.slice(0, cut + 1) : p.bio;
+const rest = cut > 0 ? p.bio.slice(cut + 2) : '';
 ---
 <article class="card person">
-  {p.photo ? (
-    <img src={p.photo} alt={p.name} width="160" height="160" loading="lazy" decoding="async" class="ph" />
-  ) : (
-    <div class="ph ph-empty" role="img" aria-label={p.name}><span aria-hidden="true">{initials}</span></div>
-  )}
-  <div>
-    <h3>{p.name}</h3>
-    <p class="role">{p.role}</p>
-    <p class="muted">{p.bio}</p>
-    {link && <a class="textlink" href={link} rel="noopener">{linkedinLabel} ↗</a>}
+  <div class="top">
+    {p.photo ? (
+      <img src={p.photo} alt={p.name} width="64" height="64" loading="lazy" decoding="async" class="ph" />
+    ) : (
+      <div class="ph ph-empty" role="img" aria-label={p.name}><span aria-hidden="true">{initials}</span></div>
+    )}
+    <div>
+      <h3>{p.name}</h3>
+      <p class="role">{p.role}</p>
+    </div>
   </div>
+  <p class="muted bio">{first}</p>
+  {rest && (
+    <details>
+      <summary>{moreLabel}</summary>
+      <p class="muted bio">{rest}</p>
+    </details>
+  )}
+  {link && <a class="textlink" href={link} rel="noopener">{linkedinLabel} ↗</a>}
 </article>
 <style>
-  .person { display: grid; grid-template-columns: 1fr; gap: var(--s-16); align-content: start; height: 100%; }
-  .ph { width: 112px; height: 112px; border-radius: var(--radius); object-fit: cover; }
-  .ph-empty { display: grid; place-items: center; background: var(--color-oxblood); color: var(--color-paper); font-family: var(--font-serif); font-style: italic; font-size: var(--fs-48); }
-  h3 { margin-bottom: var(--s-4); }
-  .role { font-weight: 600; font-size: var(--fs-16); margin-bottom: var(--s-12); }
-  @media (max-width: 520px) { .ph { width: 96px; height: 96px; } }
+  .person { display: flex; flex-direction: column; gap: var(--s-12); height: 100%; }
+  .top { display: grid; grid-template-columns: 64px 1fr; gap: var(--s-16); align-items: center; }
+  .ph { width: 64px; height: 64px; border-radius: var(--radius); object-fit: cover; }
+  .ph-empty { display: grid; place-items: center; background: var(--color-oxblood); color: var(--color-paper); font-family: var(--font-serif); font-style: italic; font-size: 28px; }
+  h3 { margin: 0 0 2px; }
+  .role { font-weight: 600; font-size: var(--fs-14); margin: 0; line-height: 1.35; }
+  .bio { margin: 0; font-size: var(--fs-16); }
+  summary { cursor: pointer; font-weight: 600; font-size: var(--fs-14); color: var(--color-primary); list-style: none; display: inline-flex; gap: .35rem; align-items: center; min-height: 32px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; font-weight: 700; }
+  details[open] summary::after { content: '–'; }
+  details[open] summary { margin-bottom: var(--s-8); }
+  .textlink { margin-top: auto; }
+  @media (max-width: 520px) { .top { grid-template-columns: 48px 1fr; gap: var(--s-12); } .ph { width: 48px; height: 48px; } .ph-empty { font-size: 22px; } h3 { font-size: var(--fs-18); } }
 </style>
